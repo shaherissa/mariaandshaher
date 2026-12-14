@@ -58,7 +58,24 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--goldL);opacity:0;animation:float 12s linear infinite}
 @keyframes float{0%{transform:translateY(30px);opacity:0}20%{opacity:.6}100%{transform:translateY(-320px);opacity:0}}
 
-section.band{padding:60px 16px}
+section.band{padding:60px 16px;box-sizing:border-box}
+#home-view,#seat-view,#thanks-view{min-height:calc(100svh - 64px)}
+.extras.one{grid-template-columns:minmax(0,520px);justify-content:center}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px}}
+.tiles>.extra{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tile.big{grid-column:span 2;padding:28px 18px 24px;background:radial-gradient(120% 140% at 50% 0%,light-dark(#fbf6ea,#3a2d22),var(--card) 70%);outline-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.tile.big .ic{width:58px;height:58px;background:var(--gilt);color:#fff}
+.tile.big .ic svg{width:27px;height:27px}
+.tile.big b{font-size:30px}
+.tile.big .tc{margin-top:10px;padding:9px 20px;border-radius:999px;background:var(--gilt);color:#fff;font-size:15px;box-shadow:0 6px 16px #a08a5c40}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px 12px 18px;background:var(--card);border-radius:16px;text-decoration:none;color:var(--ink);text-align:center;box-shadow:0 10px 30px #3a2b2212;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-6px;transition:transform .25s,box-shadow .25s}
+.tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 14px 34px #3a2b2220}
+.tile .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--goldT);margin-bottom:4px}
+.tile .ic svg{width:22px;height:22px}
+.tile b{font:400 22px/1.15 "Instrument Serif",serif}
+.tile .tp{font-size:14px;color:var(--soft);line-height:1.3}
+section.band[hidden],header.hero[hidden]{display:none}
 section.band.alt{background:var(--paper),linear-gradient(180deg,light-dark(#f1e9dc,#2a221c),light-dark(#e9dfce,#241c17))}
 .wrap{max-width:860px;margin:auto}
 .kicker{font:italic 400 20px/1 "Instrument Serif",serif;color:var(--goldT);text-align:center}
@@ -266,9 +283,9 @@ h2{font-size:clamp(40px,8vw,56px)!important}
  <a class="tab" href="#home" data-v="home">Home</a>
  <a class="tab" href="#schedule" data-v="schedule">Schedule</a>
  <a class="tab" href="#seat" data-v="seat">Find your seat</a>
- <a class="tab" href="#where" data-v="where">Venues</a>
+ <a class="tab" href="#extras" data-v="extras">Celebrate</a>
+ <a class="tab" href="#registry" data-v="registry">Registry</a>
  <a class="tab" href="#menu" data-v="menu">Menu</a>
- <a class="tab" href="#extras" data-v="extras">Camera &amp; registry</a>
  <a class="tab" href="#thanks" data-v="thanks">Thank you</a>
  </div>
 </div></nav>
@@ -285,6 +302,15 @@ h2{font-size:clamp(40px,8vw,56px)!important}
  <a class="cta" href="#seat">Find your seat
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </header>
+
+<section class="band" id="explore">
+ <div class="wrap">
+  <div class="kicker">Everything for the day</div>
+  <h2>Explore</h2>
+  <svg class="flour orn" viewBox="0 0 240 34" aria-hidden="true"></svg>
+  <div class="tiles" id="tiles"></div>
+ </div>
+</section>
 
 <section class="band" id="schedule">
  <div class="wrap">
@@ -305,6 +331,15 @@ h2{font-size:clamp(40px,8vw,56px)!important}
  </div>
 </section>
 
+<section class="band alt" id="registry">
+ <div class="wrap">
+  <div class="kicker">Gifts</div>
+  <h2>Registry</h2>
+  <svg class="flour orn" viewBox="0 0 240 34" aria-hidden="true"></svg>
+  <div class="extras one" id="registryCard"></div>
+ </div>
+</section>
+
 <section class="band" id="menu">
  <div class="wrap">
   <div class="kicker">Dinner</div>
@@ -316,7 +351,7 @@ h2{font-size:clamp(40px,8vw,56px)!important}
 
 <section class="band alt" id="extras">
  <div class="wrap">
-  <div class="kicker">With love</div>
+  <div class="kicker">Celebrate with us</div>
   <h2>A few more things</h2>
   <svg class="flour orn" viewBox="0 0 240 34" aria-hidden="true"></svg>
   <div class="extras" id="extrasList"></div>
@@ -429,10 +464,18 @@ const ic={
 const linkBtn=(url,label)=>/^https:\/\//.test(url||'')?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`:`<span class="btn off">Link coming soon</span>`;
 const ex=[
  ['camera','Grab a camera','Snap the night like a disposable camera. Every shot lands in our shared album.',linkBtn(LINKS.camera,'Open the camera')],
- ['gift','Registry','Your presence is the greatest gift. If you would like to give something more, our registry is here.',
-  LINKS.registry.length?`<div class="links">${LINKS.registry.map(r=>linkBtn(r.url,r.name)).join('')}</div>`:linkBtn('','')],
  ['song','Request a song','Tell us the song that will get you on the dance floor.',`<form class="inl" data-kind="song" novalidate><label class="sr" for="fSong">Song recommendation</label><input id="fSong" name="s" required maxlength="300" placeholder="Song and artist"><p class="gferr" role="alert"></p><button class="btn" type="submit">Send song</button></form>`],
  ['note','Leave us a note','A wish, a memory or advice for the road ahead. We will treasure every word.',`<form class="inl" data-kind="note" id="noteForm" novalidate><label class="sr" for="fName">Your name</label><input id="fName" name="n" autocomplete="name" required maxlength="120" placeholder="Your name"><label class="sr" for="fNote">Your note</label><textarea id="fNote" name="m" required maxlength="4000" placeholder="Write your note here"></textarea><p class="gferr" role="alert"></p><button class="btn" type="submit">Send note</button></form>`]];
+const exCard=e=>`<div class="extra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`;
+const regCard=exCard(['gift','Our registry','Your presence is the greatest gift. If you would like to give something more, our registry is here.',
+  LINKS.registry.length?`<div class="links">${LINKS.registry.map(r=>linkBtn(r.url,r.name)).join('')}</div>`:linkBtn('','')]);
+$('#registryCard').innerHTML=regCard;
+/* home page buttons to every tab */
+{const I={schedule:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',registry:ic.gift,
+  seat:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>',
+  menu:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 2-3 5-3 8h3v10"/>',extras:ic.camera,thanks:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'};
+ const T=[['schedule','Schedule','Times and places'],['seat','Find your seat','Your table and the room'],['extras','Celebrate','Grab the camera, request a song and leave us a note','Join the fun'],['registry','Registry','Gifts for the couple','View our registry'],['menu','Menu','Dinner and dietary notes'],['thanks','Thank you','A note from us']];
+ $('#tiles').innerHTML=T.map(([k,h,p,c])=>k==='registry'?regCard:`<a class="tile${c?' big':''}" href="#${k}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></span><b>${h}</b><span class="tp">${p}</span>${c?`<span class="tc">${c} →</span>`:''}</a>`).join('')}
 $('#extrasList').innerHTML=ex.map(e=>`<div class="extra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`).join('');
 
 /* Menu: fill in courses as {course:'Starter',dishes:[{name:'',desc:'',tags:['V','GF']}]} */
@@ -505,12 +548,18 @@ function route(){
  const h=location.hash.slice(1);
  const seat=h==='seat',thx=h==='thanks';
  $('#home-view').hidden=seat||thx;$('#seat-view').hidden=!seat;$('#thanks-view').hidden=!thx;
+ /* each tab is its own page: show only that part of the home view */
+ const part=h==='where'?'schedule':['schedule','registry','menu','extras'].includes(h)?h:'home';
+ const SHOW={home:['explore'],schedule:['schedule','where'],registry:['registry'],menu:['menu'],extras:['extras']}[part];
+ $('#home').hidden=part!=='home';
+ document.querySelectorAll('#home-view>section.band').forEach(sec=>sec.hidden=!SHOW.includes(sec.id));
+ document.title=({schedule:'Schedule',registry:'Registry',menu:'Menu',extras:'Celebrate',seat:'Find your seat',thanks:'Thank you'}[seat?'seat':thx?'thanks':part]||'')+(part==='home'&&!seat&&!thx?'':' · ')+'Maria & Shaher';
+ requestAnimationFrame(()=>window.scrollTo(0,0));
  if(thx){window.scrollTo(0,0)}
- const cur=['seat','thanks','schedule','where','menu','extras'].includes(h)?h:'home';
+ const cur=seat?'seat':thx?'thanks':part;
  document.querySelectorAll('nav a.tab').forEach(a=>{const on=a.dataset.v===cur;a.classList.toggle('on',on);if(on){const t=$('#tabs');t.scrollLeft=a.offsetLeft-t.offsetLeft-t.clientWidth/2+a.offsetWidth/2}});
  if(thx){}
  else if(seat){window.scrollTo(0,0);drawMap(false)}
- else if(h&&h!=='home'&&document.getElementById(h))document.getElementById(h).scrollIntoView();
  else window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
