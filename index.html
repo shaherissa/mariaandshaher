@@ -124,6 +124,20 @@ footer a{color:var(--goldL);text-underline-offset:3px}
 .extra .ic svg{width:26px;height:26px}
 .extra h3{font-size:27px}
 .extra p{color:var(--soft);margin:6px 0 0;font-size:15px}
+.inl{margin-top:14px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.inl input,.inl textarea{display:block;width:100%;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:12px;background:light-dark(#fffdf8,#2a211b);color:var(--ink);font:400 17px/1.4 "EB Garamond",Georgia,serif;box-sizing:border-box}
+.inl textarea{min-height:110px;resize:vertical}
+.inl input:focus,.inl textarea:focus{outline:2px solid color-mix(in srgb,var(--gold) 40%,transparent);outline-offset:1px;border-color:var(--gold)}
+.inl .btn{align-self:center;border:0}
+.inl .btn[disabled]{opacity:.6;cursor:wait}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gferr{color:#a3333d;font-size:14px;margin:0;text-align:center;min-height:0}
+.gferr:empty{display:none}
+.sent{margin-top:14px;padding:16px;border-radius:12px;background:light-dark(#f6efe0,#2e2520);display:flex;flex-direction:column;gap:4px;animation:up .4s ease both}
+.sent b{font:400 22px/1.2 "Instrument Serif",serif;color:var(--ink)}
+.sent span{color:var(--soft);font-size:15px}
+.sent .again{margin-top:6px;align-self:center;background:none;border:0;color:var(--goldT);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
+button.btn{font:inherit;cursor:pointer}
 .extra .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 
 .seathead{background:radial-gradient(110% 90% at 50% 0%,var(--h1) 0%,var(--h2) 100%);color:var(--ink);text-align:center;padding:36px 16px 32px}
@@ -357,6 +371,14 @@ const LINKS={
  camera:'',              /* retro camera app link (e.g. POV or Lense) */
  photos:''               /* shared album to view photos afterwards; falls back to camera */
 };
+/* Guest note + song forms: styled on the site, sent quietly to the couple's Google Forms.
+   Field ids are the forms' entry.NNNN names (from each form's pre-filled link). */
+const FORMS={
+ note:{action:'https://docs.google.com/forms/d/e/1FAIpQLSe_i2mPhvOWwaxsP2bp1wnGJIFm8m6qwhx4nj1T1tf805rhhQ/formResponse',
+  name:'entry.192571964',message:'entry.1089616673'},     /* "Name" and "message" */
+ song:{action:'https://docs.google.com/forms/d/e/1FAIpQLSc0ORGvVYg5e8w6MvYnNv4ryHJ_gcERrH3zwXMXTDwTkaiuiw/formResponse',
+  song:'entry.145837084'}  /* "Song recommendation" */
+};
 const PLACES=[
  {when:'Ceremony · 2:00 PM',name:'St. Mary Coptic Orthodox Church',addr:'3405 N New Hope Rd',city:'Raleigh, NC 27604'},
  {when:'Reception · from 4:00 PM',name:'The Carolina Manor House',addr:'312 E Mason St',city:'Franklinton, NC 27525'}];
@@ -409,8 +431,8 @@ const ex=[
  ['camera','Grab a camera','Snap the night like a disposable camera. Every shot lands in our shared album.',linkBtn(LINKS.camera,'Open the camera')],
  ['gift','Registry','Your presence is the greatest gift. If you would like to give something more, our registry is here.',
   LINKS.registry.length?`<div class="links">${LINKS.registry.map(r=>linkBtn(r.url,r.name)).join('')}</div>`:linkBtn('','')],
- ['song','Request a song','Tell us the song that will get you on the dance floor.',linkBtn(LINKS.songs,'Add your song')],
- ['note','Leave us a note','A wish, a memory or advice for the road ahead. We will treasure every word.',linkBtn(LINKS.notes,'Write a note')]];
+ ['song','Request a song','Tell us the song that will get you on the dance floor.',`<form class="inl" data-kind="song" novalidate><label class="sr" for="fSong">Song recommendation</label><input id="fSong" name="s" required maxlength="300" placeholder="Song and artist"><p class="gferr" role="alert"></p><button class="btn" type="submit">Send song</button></form>`],
+ ['note','Leave us a note','A wish, a memory or advice for the road ahead. We will treasure every word.',`<form class="inl" data-kind="note" id="noteForm" novalidate><label class="sr" for="fName">Your name</label><input id="fName" name="n" autocomplete="name" required maxlength="120" placeholder="Your name"><label class="sr" for="fNote">Your note</label><textarea id="fNote" name="m" required maxlength="4000" placeholder="Write your note here"></textarea><p class="gferr" role="alert"></p><button class="btn" type="submit">Send note</button></form>`]];
 $('#extrasList').innerHTML=ex.map(e=>`<div class="extra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`).join('');
 
 /* Menu: fill in courses as {course:'Starter',dishes:[{name:'',desc:'',tags:['V','GF']}]} */
@@ -424,8 +446,25 @@ $('#menuCard').innerHTML=(MENU.length?MENU.map(c=>`<div class="course"><div clas
 const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 $('#thanksActs').innerHTML=[
  /^https:/.test(LINKS.photos||LINKS.camera)?`<a class="btn" href="${esc(LINKS.photos||LINKS.camera)}" target="_blank" rel="noopener">${cam}See the photos</a>`:'<span class="btn off">Photos coming soon</span>',
- /^https:/.test(LINKS.notes)?`<a class="btn" href="${esc(LINKS.notes)}" target="_blank" rel="noopener">Leave us a note</a>`:'',
+ `<a class="btn" href="#extras" data-note>Leave us a note</a>`,
  `<a class="btn" href="${esc(LINKS.registry[0].url)}" target="_blank" rel="noopener">Our registry</a>`].join('');
+
+/* note + song forms, right on the cards */
+{const DONE={note:['Your note is on its way','We will read every word and treasure it.'],song:['Song requested','See you on the dance floor!']};
+ document.addEventListener('submit',async e=>{const frm=e.target.closest('form.inl');if(!frm)return;e.preventDefault();
+  const kind=frm.dataset.kind,F=FORMS[kind],v=n=>(frm.elements[n]?.value||'').trim(),err=frm.querySelector('.gferr'),btn=frm.querySelector('button');
+  const ok=kind==='song'?v('s'):(v('n')&&v('m'));
+  if(!ok){err.textContent=kind==='song'?'Please type a song first.':'Please add your name and a note.';return}
+  err.textContent='';btn.disabled=true;btn.textContent='Sending…';
+  const body=new URLSearchParams();
+  if(kind==='song')body.set(F.song,v('s'));else{body.set(F.name,v('n'));body.set(F.message,v('m'))}
+  try{await fetch(F.action,{method:'POST',mode:'no-cors',body})}catch(x){err.textContent='That did not go through. Please check your connection and try again.';btn.disabled=false;btn.textContent='Try again';return}
+  const d=document.createElement('div');d.className='sent';d.innerHTML=`<b>${DONE[kind][0]}</b><span>${DONE[kind][1]}</span><button type="button" class="again">Send another</button>`;
+  frm.hidden=true;frm.after(d);
+  d.querySelector('.again').onclick=()=>{frm.reset();btn.disabled=false;btn.textContent=kind==='song'?'Send song':'Send note';frm.hidden=false;d.remove();frm.querySelector('input').focus()};
+ });
+ document.addEventListener('click',e=>{if(e.target.closest('[data-note]'))setTimeout(()=>{const f=$('#noteForm');if(f){f.scrollIntoView({block:'center'});$('#fName').focus({preventScroll:true})}},350)});
+}
 
 /* countdown + schedule. Eastern Standard Time = UTC-5 on Jan 10 */
 const U=(h,m)=>Date.UTC(2027,0,10,h+5,m);
