@@ -10,7 +10,7 @@
 <meta property="og:title" content="Maria & Shaher · January 10, 2027">
 <meta property="og:description" content="Our wedding day: schedule, venues, menu and find your seat.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d5a4b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23e9d08f'%3EM%7CS%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="A wedding guest website opened from a QR code on a phone. Guests see a countdown, the day's schedule with the current event lit up, tap-to-open map links for the church and reception, registry, song request and note links, and a Find your seat page where they search their name to see their table, tablemates and a venue map. Calm, elegant look in soft sage, ivory and champagne gold.">
+<meta name="claude:search" content="A wedding guest website opened from a QR code on a phone. Guests see a countdown, the day's schedule with the current event lit up, tap-to-open map links for the church and reception, registry, song request and note links, and a Find your seat page where they search their name to see their table, tablemates and a venue map that zooms onto their table and makes it glow. Calm, elegant look in soft sage, ivory and champagne gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -144,18 +144,34 @@ footer a{color:var(--goldL);text-underline-offset:3px}
 .mapbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
 .maphint{text-align:center;font-size:14px;color:var(--soft);margin:2px 0 6px}
 #map{display:block;width:100%;height:auto;touch-action:manipulation}
+.mapwrap{position:relative;overflow:hidden;border-radius:12px}
+.maprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 8px;min-height:40px}
+.maprow .maphint{margin:0}
+.whole{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font-size:14px;box-shadow:var(--shadow)}
+.mini{flex:none;width:110px;height:auto;background:var(--card);border:1px solid var(--gold);border-radius:8px;box-shadow:var(--shadow);cursor:pointer;animation:up .5s ease both}
+@media(max-width:639px){.mini{width:36px}}
+.mini .mroom{fill:none;stroke:var(--sage);stroke-width:.6}
+.mini .mt{fill:var(--sage);opacity:.55}
+.mini .msel{fill:var(--gold)}
+.mini .mview{fill:none;stroke:var(--goldT);stroke-width:.8}
+@keyframes fadein{from{opacity:0}}
 #map .room{fill:light-dark(#fbf9f3,#1d2723);stroke:var(--gold);stroke-width:.3}
 #map .door{stroke:light-dark(#fbf9f3,#1d2723);stroke-width:.5}
+#map .swing{fill:none;stroke:var(--gold);stroke-width:.15;stroke-dasharray:.5 .35}
+#map .leaf{stroke:var(--goldT);stroke-width:.3;stroke-linecap:round}
+#map .hinge{fill:var(--goldT)}
+#map .ft.ent{fill:var(--goldT);font-size:1.9px}
 #map .tb{cursor:pointer}
 #map .tb .top{fill:light-dark(#ffffff,#2a3832);stroke:var(--sage);stroke-width:.25;transition:fill .3s}
 #map .tb .ch{fill:var(--sage)}
-#map .tb text{fill:var(--ink);font:500 2px Jost,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#map .tb text{fill:var(--ink);font:500 2px Jost,sans-serif;text-anchor:middle;font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
 #map .tb:hover .top,#map .tb:focus .top{fill:var(--mist)}
 #map .tb.sel .top{fill:url(#gg);stroke:var(--goldT);stroke-width:.35}
 #map .tb.sel text{fill:#3b3220}
 #map .tb.sel .ch{fill:var(--goldT)}
 #map .tb.love .top{fill:url(#gg);stroke:var(--goldT)}
-#map .me{fill:#c76b7e;stroke:#fff;stroke-width:.25;animation:beat 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#map .glow{fill:#e9d08f;opacity:.45;filter:blur(.9px);animation:breathe 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{opacity:.85}}
 @keyframes beat{50%{transform:scale(1.45)}}
 #map .feat{fill:light-dark(#eef2ec,#24312b);stroke:var(--sage);stroke-width:.2;stroke-dasharray:.6 .4}
 #map .floor{fill:url(#parq);stroke:var(--gold);stroke-width:.25}
@@ -263,8 +279,10 @@ footer .mono{font:400 34px/1.1 "Cormorant Garamond",serif;display:block;margin-b
 </header>
 <div class="seatgrid">
  <div class="mapbox">
-  <p class="maphint">Tap any table to see who's sitting there</p>
-  <svg id="map" role="group" aria-label="Reception room map"></svg>
+  <div class="maprow"><svg id="mini" class="mini" role="button" aria-label="Show the whole room" hidden></svg><p class="maphint">Tap any table to see who's sitting there</p><button type="button" id="whole" class="whole" hidden>Whole room</button></div>
+  <div class="mapwrap">
+   <svg id="map" role="group" aria-label="Reception room map"></svg>
+  </div>
  </div>
  <aside class="panel" id="panel" aria-live="polite"><p class="empty">Search your name above, or tap a table on the map.</p></aside>
 </div>
@@ -379,7 +397,7 @@ function route(){
  const cur=['seat','thanks','schedule','where','menu','extras'].includes(h)?h:'home';
  document.querySelectorAll('nav a.tab').forEach(a=>{const on=a.dataset.v===cur;a.classList.toggle('on',on);if(on){const t=$('#tabs');t.scrollLeft=a.offsetLeft-t.offsetLeft-t.clientWidth/2+a.offsetWidth/2}});
  if(thx){}
- else if(seat){window.scrollTo(0,0);drawMap()}
+ else if(seat){window.scrollTo(0,0);drawMap(false)}
  else if(h&&h!=='home'&&document.getElementById(h))document.getElementById(h).scrollIntoView();
  else window.scrollTo(0,0);
 }
@@ -393,7 +411,7 @@ function load(){
  fetch('seating.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   DATA=d;DATA.features=d.features||[];byT={};
   for(const g of d.guests){g.n=norm(g.name);(byT[g.table]=byT[g.table]||[]).push(g)}
-  for(const k in byT)byT[k].sort((a,b)=>(a.seat||99)-(b.seat||99));
+  for(const k in byT)byT[k].sort((a,b)=>a.name.localeCompare(b.name));
   $('#note').textContent=d.sample?'Preview with sample guest names. Real names go in before the big day. Try “Maria” or “Haddad”.':'';
   drawMap();
   try{const last=localStorage.getItem('seat-me');if(last){const g=d.guests.find(x=>x.name===last);if(g){$('#q').value=g.name;pick(g,true)}}}catch(e){}
@@ -419,44 +437,73 @@ function showTable(id,scroll){
  const mine=me&&me.table===id;
  $('#panel').innerHTML=`<div class="fade">${mine?`<div class="you">${esc(me.name.split(' ')[0])}, you're at</div>`:'<div class="you">Seated at</div>'}
   <h3>${esc(tname(t))}</h3>${t.label&&t.kind!=='love'?`<div class="seatno">${esc(t.label)}</div>`:''}
-  ${mine&&me.seat?`<div class="seatno">Your seat is number ${esc(me.seat)}, marked with the rose dot on the map</div>`:''}
-  ${list.length?`<ul class="mates">${list.map(g=>`<li class="${mine&&g===me?'mine':''}"><small>${esc(g.seat||'')}</small>${esc(g.name)}</li>`).join('')}</ul>`:'<p class="empty">No one is seated here yet.</p>'}</div>`;
- drawMap();
- if(scroll&&innerWidth<900)$('.mapbox').scrollIntoView({block:'start'});
+  ${mine?'<div class="seatno">Your table is glowing on the map. Sit anywhere at it.</div>':''}
+  ${list.length?`<ul class="mates">${list.map(g=>`<li class="${mine&&g===me?'mine':''}">${esc(g.name)}</li>`).join('')}</ul>`:'<p class="empty">No one is seated here yet.</p>'}</div>`;
+ zoom=true;drawMap(true);
+ if(innerWidth<900){const r=$('.mapbox').getBoundingClientRect();if(scroll||r.top<0||r.top>innerHeight*.4)$('.mapbox').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})}
 }
 
-/* map: room is 93 x 40 ft, x from west wall, y from south wall. Phones get it turned upright. */
+/* map: room is 93 x 40 ft, x from west wall, y from south wall. Phones get it turned upright.
+   Picking a table zooms the map onto it, shows each guest's name at their chair, and a mini map of the room. */
 const W=93,H=40;
-function drawMap(){
+let zoom=false,VB=null,anim=0,lastW=0;
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setVB(v){const svg=$('#map');VB=v;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);svg.style.height=(svg.clientWidth*v.h/v.w)+'px';drawMini()}
+function goTo(t,animate){
+ cancelAnimationFrame(anim);
+ if(!VB||!animate||still){setVB(t);return}
+ const s={...VB},t0=performance.now(),D=700;
+ const step=now=>{const k=ease(Math.min(1,(now-t0)/D));setVB({x:s.x+(t.x-s.x)*k,y:s.y+(t.y-s.y)*k,w:s.w+(t.w-s.w)*k,h:s.h+(t.h-s.h)*k});if(k<1)anim=requestAnimationFrame(step)};
+ anim=requestAnimationFrame(step);
+}
+let GEO={},FULL=null,TALL=false;
+function zoomBox(id){
+ const g=GEO[id];if(!g)return FULL;
+ const xs=g.seats.map(s=>s[0]).concat(g.cx),ys=g.seats.map(s=>s[1]).concat(g.cy);
+ let x1=Math.min(...xs)-4,x2=Math.max(...xs)+4,y1=Math.min(...ys)-4,y2=Math.max(...ys)+4;
+ let w=x2-x1,h=y2-y1;const cx=(x1+x2)/2,cy=(y1+y2)/2;
+ const lo=TALL?.8:1.7,hi=TALL?1.25:2.2;
+ if(!TALL&&w<30){h*=30/w;w=30}
+ if(w/h<lo)w=h*lo;if(w/h>hi)h=w/hi;
+ let x=cx-w/2,y=cy-h/2;
+ if(w<FULL.w+12)x=Math.max(-6,Math.min(FULL.w-w+6,x));if(h<FULL.h)y=Math.max(0,Math.min(FULL.h-h,y));
+ return{x,y,w,h};
+}
+function drawMap(animate){
  const svg=$('#map');if(!svg||$('#seat-view').hidden)return;
- const tall=svg.clientWidth<640;
+ lastW=svg.clientWidth;
+ const tall=TALL=svg.clientWidth<640;
  const P=(x,y)=>tall?[y+1,W-x+1]:[x+1,H-y+1];
- svg.setAttribute('viewBox',`0 0 ${tall?H+2:W+2} ${tall?W+2:H+2}`);
+ FULL={x:0,y:0,w:tall?H+2:W+2,h:tall?W+2:H+2};
  const f=v=>v.toFixed(2);
  const pt=(x,y)=>P(x,y).map(f).join(',');
  const box=(x1,y1,x2,y2)=>{const a=P(x1,y1),b=P(x2,y2);return{x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(a[0]-b[0]),h:Math.abs(a[1]-b[1])}};
  const label=(b,text,cls)=>{const cx=b.x+b.w/2,cy=b.y+b.h/2,rot=b.h>b.w*1.3;return `<text class="ft ${cls||''}" x="${f(cx)}" y="${f(cy)}"${rot?` transform="rotate(-90 ${f(cx)} ${f(cy)})"`:''}>${esc(text)}</text>`};
  const poly=pts=>`<polygon class="top" points="${pts.map(p=>pt(...p)).join(' ')}"/>`;
- const chair=(x,y,isMe)=>{const[a,b]=P(x,y);return `<circle class="${isMe?'me':'ch'}" cx="${f(a)}" cy="${f(b)}" r="${isMe?.75:.55}"/>`};
  let h=`<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ad74"/><stop offset=".5" stop-color="#f1e3bd"/><stop offset="1" stop-color="#cdb27c"/></linearGradient>
   <pattern id="parq" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#f4ead3"/><path d="M0 0h1v1H0zM1 1h1v1H1z" fill="#ecdfc1"/></pattern></defs>`;
  const room=box(0,0,W,H);
  h+=`<rect class="room" x="${f(room.x)}" y="${f(room.y)}" width="${f(room.w)}" height="${f(room.h)}" rx=".6"/>`;
  for(const ft of DATA.features){
-  if(ft.kind==='door'){const[x1,y0,x2]=ft.rects[0],a=P(x1,y0),b=P(x2,y0),lb=P((x1+x2)/2,y0?y0-1.4:1.4);
-   h+=`<line class="door" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`+label({x:lb[0],y:lb[1],w:tall?0:1,h:tall?1:0},ft.name);continue}
+  if(ft.kind==='door'){const[x1,y0,x2]=ft.rects[0],a=P(x1,y0),b=P(x2,y0),L=(x2-x1)/2,dir=y0?-1:1;
+   h+=`<line class="door" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+   for(const[hx,s] of [[x1,1],[x2,-1]]){const arc=[];for(let i=0;i<=16;i++){const t=i/16*Math.PI/2;arc.push(pt(hx+s*L*Math.cos(t),y0+dir*L*Math.sin(t)))}
+    h+=`<polyline class="swing" points="${arc.join(' ')}"/><line class="leaf" x1="${f(P(hx,y0)[0])}" y1="${f(P(hx,y0)[1])}" x2="${f(P(hx,y0+dir*L)[0])}" y2="${f(P(hx,y0+dir*L)[1])}"/>`;
+    const k=P(hx,y0);h+=`<circle class="hinge" cx="${f(k[0])}" cy="${f(k[1])}" r=".35"/>`}
+   const lb=P((x1+x2)/2,y0+dir*(L+1.6));h+=label({x:lb[0],y:lb[1],w:tall?0:1,h:tall?1:0},ft.name,'ent');continue}
   for(const r of ft.rects){const b=box(...r);h+=`<rect class="${ft.kind==='floor'?'floor':'feat'}" x="${f(b.x)}" y="${f(b.y)}" width="${f(b.w)}" height="${f(b.h)}" rx=".3"/>`}
   h+=label(box(...ft.rects[0]),ft.name,ft.kind==='floor'?'big':'');
  }
+ GEO={};
  for(const t of DATA.tables){
-  const list=byT[t.id]||[];const meSeat=me&&me.table===t.id?me.seat:null;
-  let g='',cx,cy,seats=[];
+  let g='',cx,cy,seats=[],axis=null;
   if(t.kind==='round'){
    [cx,cy]=P(t.x,t.y);
    g+=`<circle class="top" cx="${f(cx)}" cy="${f(cy)}" r="2.5"/>`;
    for(let i=0;i<t.seats;i++){const a=i/t.seats*2*Math.PI;seats.push([t.x+3.4*Math.sin(a),t.y+3.4*Math.cos(a)])}
   }else if(t.kind==='long'){
-   const y=t.y,x1=t.x,x2=t.x2,n=(t.seats-2)/2,step=(x2-x1)/n;
+   const y=t.y,x1=t.x,x2=t.x2,n=(t.seats-2)/2,step=(x2-x1)/n;axis=tall?'v':'h';
    g+=poly([[x1,y+1.25],[x2,y+1.25],[x2,y-1.25],[x1,y-1.25]]);
    [cx,cy]=P((x1+x2)/2,y);
    for(let i=0;i<n;i++)seats.push([x1+step*(i+.5),y+2]);
@@ -468,17 +515,41 @@ function drawMap(){
    [cx,cy]=P(t.x+t.w/2,t.y+t.h/2);
    seats.push([t.x+t.w+.9,t.y+t.h*.33],[t.x+t.w+.9,t.y+t.h*.67]);
   }
-  seats.forEach((s,i)=>g+=chair(s[0],s[1],meSeat===i+1));
-  g+=`<text x="${f(cx)}" y="${f(cy)}">${t.kind==='love'?'♥':t.number}</text>`;
-  h+=`<g class="tb ${t.kind==='love'?'love':''} ${sel===t.id?'sel':''}" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(tname(t))}, ${list.length} guests">${g}</g>`;
+  const sp=seats.map(s=>P(s[0],s[1]));
+  GEO[t.id]={cx,cy,seats:sp,axis,kind:t.kind};
+  if(me&&me.table===t.id){const xs=sp.map(p=>p[0]),ys=sp.map(p=>p[1]),x1=Math.min(...xs)-1.6,x2=Math.max(...xs)+1.6,y1=Math.min(...ys)-1.6,y2=Math.max(...ys)+1.6;
+   h+=t.kind==='round'?`<circle class="glow" cx="${f(cx)}" cy="${f(cy)}" r="5.2"/>`:`<rect class="glow" x="${f(x1)}" y="${f(y1)}" width="${f(x2-x1)}" height="${f(y2-y1)}" rx="2.4"/>`}
+  h+=`<g class="tb ${t.kind==='love'?'love':''} ${sel===t.id?'sel':''}" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(tname(t))}, ${(byT[t.id]||[]).length} guests">${g}<text x="${f(cx)}" y="${f(cy)}" dy=".36em"${t.kind==='long'&&tall?' style="font-size:1.45px"':''}>${t.kind==='love'?'♥':t.number}</text>`;
+  const focus=zoom&&sel===t.id;
+  sp.forEach(s=>{h+=`<circle class="ch" cx="${f(s[0])}" cy="${f(s[1])}" r="${focus?.7:.55}"/>`});
+  h+='</g>';
  }
+ const target=zoom&&sel&&GEO[sel]?zoomBox(sel):FULL;
  const lt=DATA.tables.find(t=>t.kind==='love');
  if(lt)h+=label(box(lt.x-3.2,lt.y,lt.x-.6,lt.y+lt.h),'Love table');
  svg.innerHTML=h;
+ svg.classList.toggle('zoomed',zoom);
+ $('#whole').hidden=!zoom;
+ $('.maphint').textContent=zoom?'Tap another table to look around':'Tap any table to see who\'s sitting there';
+ goTo(target,animate);
 }
+function drawMini(){
+ const m=$('#mini');if(!m)return;
+ m.toggleAttribute('hidden',!zoom);if(!zoom||!FULL)return;
+ m.setAttribute('viewBox',`0 0 ${FULL.w} ${FULL.h}`);
+ let h=`<rect x="1" y="1" width="${FULL.w-2}" height="${FULL.h-2}" class="mroom"/>`;
+ for(const id in GEO){const g=GEO[id];const c=id===sel?'msel':'mt';
+  if(g.kind==='round')h+=`<circle class="${c}" cx="${g.cx}" cy="${g.cy}" r="2.8"/>`;
+  else{const xs=g.seats.map(s=>s[0]),ys=g.seats.map(s=>s[1]);h+=`<rect class="${c}" x="${Math.min(...xs)}" y="${Math.min(...ys)}" width="${Math.max(...xs)-Math.min(...xs)||2}" height="${Math.max(...ys)-Math.min(...ys)||2}"/>`}}
+ if(VB)h+=`<rect class="mview" x="${VB.x}" y="${VB.y}" width="${VB.w}" height="${VB.h}"/>`;
+ m.innerHTML=h;
+}
+function zoomOut(){zoom=false;drawMap(true)}
+$('#mini').addEventListener('click',zoomOut);
+$('#whole').addEventListener('click',zoomOut);
 $('#map').addEventListener('click',e=>{const g=e.target.closest('.tb');if(g)showTable(g.dataset.id,false)});
 $('#map').addEventListener('keydown',e=>{const g=e.target.closest('.tb');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showTable(g.dataset.id,false)}});
-const ro=new ResizeObserver(()=>drawMap());ro.observe($('#map'));
+const ro=new ResizeObserver(()=>{if($('#map').clientWidth!==lastW)drawMap(false)});ro.observe($('#map'));
 
 route();load();
 }
