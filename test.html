@@ -85,18 +85,32 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .cam-go{margin-top:16px;padding:14px 30px;border-radius:999px;border:0;background:var(--gilt);color:#fff;font:500 18px "EB Garamond",serif;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px #0006}
 .cam-small{font-size:14px!important;opacity:.75;margin-top:8px!important}
 .cam-live{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 12px 14px;gap:12px;min-height:0}
-.cam-vf{position:relative;width:min(100%,calc((100svh - 260px)*.75),520px);aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #2e241d,0 0 0 7px #a08a5c55;flex:none}
+.cam-vf{position:relative;width:min(100%,calc((100svh - 300px)*.75),520px);aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #2e241d,0 0 0 7px #a08a5c55;flex:none}
 .cam-vf video{width:100%;height:100%;object-fit:cover;transition:filter .3s}
 .cam-vf video.mirror{transform:scaleX(-1)}
-.cam-vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .3s}
+#camStill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .3s}
 .cam-ph{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:#d9c9a3;font-size:17px}
-.cam-ph[hidden],.cam-vf img[hidden]{display:none}
+.cam-ph[hidden],#camStill[hidden]{display:none}
 .cam-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#0007 100%)}
 .cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .cam-flash.go{animation:flash .45s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.cam-ov{position:absolute;inset:0;pointer-events:none}
+.cam-ov .nm{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff;font:400 34px/1 "Pinyon Script",cursive;text-shadow:0 2px 10px #0009}
+.cam-ov .nm small{display:block;font:400 11px/1 Cinzel,serif;letter-spacing:.3em;margin-top:6px}
+.cam-ov .em{position:absolute;right:12px;bottom:12px;width:24%;filter:drop-shadow(0 2px 6px #0008)}
+.cam-ov.pol{box-shadow:inset 0 0 0 12px #f8f1e2,inset 0 -64px 0 0 #f8f1e2}
+.cam-ov .pb{position:absolute;left:0;right:0;bottom:8px;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:#3a2b22;font:400 22px/1 "Pinyon Script",cursive}
+.cam-ov .pb img{height:40px}
+.cam-ov .pb small{font:400 10px Cinzel,serif;letter-spacing:.2em;color:#86704a}
 .cam-stamp{position:absolute;right:14px;bottom:12px;font:700 17px/1 "Courier New",monospace;color:#ff9a3c;text-shadow:0 0 6px #ff6a00aa;letter-spacing:.06em;pointer-events:none}
-.cam-filters{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px 4px;scrollbar-width:none;flex:none}
+.cam-filters{display:flex;justify-content:safe center;gap:8px;overflow-x:auto;width:100%;max-width:560px;padding:2px 6px;box-sizing:border-box;scrollbar-width:none;flex:none}
+.cam-filters::-webkit-scrollbar{display:none}
+.cam-filters .lb{flex:none;align-self:center;font:400 11px Cinzel,serif;letter-spacing:.2em;color:#c9a55a;padding-right:2px}
+.cam-filters#camFrames button{padding:6px 12px;font-size:14px}
+@media(max-width:430px){.cam-filters .lb{display:none}.cam-filters button{padding:7px 12px}}
+.cam-live{justify-content:flex-start}
+.cam-bar{margin:0 auto}
 .cam-filters button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid #a08a5c88;background:#2a201a;color:#f3e6c4;font:400 15px "EB Garamond",serif;cursor:pointer}
 .cam-filters button[aria-checked=true]{background:#f3e6c4;color:#2a201a;border-color:#f3e6c4}
 .cam-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(100%,420px);flex:none}
@@ -476,8 +490,9 @@ h2{font-size:clamp(40px,8vw,56px)!important}
   <p class="cam-small" id="camTest"></p>
  </div>
  <div class="cam-live" id="camLive" hidden>
-  <div class="cam-vf"><video id="camVideo" playsinline muted autoplay></video><img id="camStill" alt="Your photo" hidden><div class="cam-ph" id="camPh" hidden>Tap the shutter to open your camera</div><div class="cam-vig"></div><div class="cam-flash" id="camFlash"></div><div class="cam-stamp">01 10 '27</div></div>
+  <div class="cam-vf"><video id="camVideo" playsinline muted autoplay></video><img id="camStill" alt="Your photo" hidden><div class="cam-ph" id="camPh" hidden>Tap the shutter to open your camera</div><div class="cam-vig"></div><div class="cam-ov" id="camOv"></div><div class="cam-flash" id="camFlash"></div></div>
   <div class="cam-filters" id="camFilters" role="radiogroup" aria-label="Film"></div>
+  <div class="cam-filters" id="camFrames" role="radiogroup" aria-label="Frame"></div>
   <div class="cam-bar">
    <button class="cam-roll" id="camRoll" type="button" aria-label="Your photos"></button>
    <button class="cam-shut" id="camShut" type="button" aria-label="Take photo"><i></i></button>
@@ -675,9 +690,11 @@ if(location.hostname!=='shaherissa.github.io'){
 const CAM={shots:12,key:'cam-used-v1'};
 const FILMS=[
  {id:'disp',name:'Disposable',css:'contrast(1.08) saturate(1.18) sepia(.18) brightness(1.03)',m:[1.10,.05,0,0,1.0,.02,0,.02,.86],add:[14,6,-8],con:1.10,grain:18,leak:true,vig:.55},
- {id:'gold',name:'Golden hour',css:'sepia(.45) saturate(1.25) brightness(1.05) contrast(1.02)',m:[1.12,.08,0,.03,1.0,0,0,.05,.72],add:[18,8,-14],con:1.04,grain:12,leak:true,vig:.45},
- {id:'bw',name:'Black & white',css:'grayscale(1) contrast(1.25) brightness(1.02)',bw:true,con:1.25,add:[4,4,4],grain:24,vig:.6},
- {id:'fade',name:'Faded film',css:'contrast(.88) saturate(.85) brightness(1.08) sepia(.12)',m:[.96,.04,0,0,1.0,.04,0,.06,.98],add:[22,20,26],con:.86,grain:14,vig:.35}];
+ {id:'gold',name:'Golden',css:'sepia(.45) saturate(1.25) brightness(1.05) contrast(1.02)',m:[1.12,.08,0,.03,1.0,0,0,.05,.72],add:[18,8,-14],con:1.04,grain:12,leak:true,vig:.45},
+ {id:'bw',name:'B&W',css:'grayscale(1) contrast(1.25) brightness(1.02)',bw:true,con:1.25,add:[4,4,4],grain:24,vig:.6},
+ {id:'fade',name:'Faded',css:'contrast(.88) saturate(.85) brightness(1.08) sepia(.12)',m:[.96,.04,0,0,1.0,.04,0,.06,.98],add:[22,20,26],con:.86,grain:14,vig:.35}];
+const FRAMES=[{id:'none',name:'None'},{id:'date',name:'Date'},{id:'names',name:'Names'},{id:'emblem',name:'Monogram'},{id:'pol',name:'Keepsake'}];
+let camFrame=FRAMES[1];const camEm=new Image();camEm.src='monogram.webp';
 let camPending=null,camFilm=FILMS[0],camStream=null,camFacing='environment',camQ=[],camBusy=false;const camShots=[];
 const camUsed=()=>{try{return +localStorage.getItem(CAM.key)||0}catch(e){return 0}};
 const camSetUsed=n=>{try{localStorage.setItem(CAM.key,n)}catch(e){}};
@@ -709,7 +726,10 @@ async function camStart(){
   $('#camStart').hidden=true;$('#camLive').hidden=false;camStill(null);camRender();
  }catch(e){camStream=null;$('#camStart').hidden=true;$('#camLive').hidden=false;camStill(null);camRender();$('#camFile').click()}   /* no live camera (blocked or in-app browser): use the phone's own camera */
 }
-function camFilters(){$('#camFilters').innerHTML=FILMS.map(f=>`<button type="button" role="radio" aria-checked="${f===camFilm}" data-f="${f.id}">${f.name}</button>`).join('');$('#camVideo').style.filter=camFilm.css;$('#camStill').style.filter=camFilm.css}
+function camFilters(){$('#camFilters').innerHTML='<span class="lb">FILM</span>'+FILMS.map(f=>`<button type="button" role="radio" aria-checked="${f===camFilm}" data-f="${f.id}">${f.name}</button>`).join('');
+ $('#camFrames').innerHTML='<span class="lb">FRAME</span>'+FRAMES.map(f=>`<button type="button" role="radio" aria-checked="${f===camFrame}" data-fr="${f.id}">${f.name}</button>`).join('');
+ const ov=$('#camOv'),k=camFrame.id;ov.className='cam-ov'+(k==='pol'?' pol':'');
+ ov.innerHTML=k==='date'?`<div class="cam-stamp">01 10 '27</div>`:k==='names'?`<div class="nm">Maria &amp; Shaher<small>01 · 10 · 27</small></div>`:k==='emblem'?`<img class="em" src="monogram.webp" alt="">`:k==='pol'?`<div class="pb"><img src="monogram.webp" alt=""><span>Maria &amp; Shaher<br><small>01 · 10 · 27</small></span></div>`:'';$('#camVideo').style.filter=camFilm.css;$('#camStill').style.filter=camFilm.css}
 /* phone-camera mode (no live viewfinder): show the photo, let guests try films, keep with the shutter */
 function camStill(file,bm){const im=$('#camStill');if(im.src)URL.revokeObjectURL(im.src);
  if(file){camPending=bm;im.src=URL.createObjectURL(file);im.hidden=false;$('#camPh').hidden=true;$('#camStatus').textContent='Try a film below, then tap the shutter to keep it.';$('#camFlip').setAttribute('aria-label','Retake')}
@@ -726,7 +746,22 @@ function camDevelop(src,sw,sh,mirror,vf){
   d[i]=R*v+n;d[i+1]=G*v+n;d[i+2]=B*v+n}
  x.putImageData(img,0,0);
  if(f.leak){const lx=Math.random()<.5?0:W,ly=Math.random()*H*.6,lg=x.createRadialGradient(lx,ly,0,lx,ly,W*.55);lg.addColorStop(0,'rgba(255,120,40,.55)');lg.addColorStop(.5,'rgba(255,170,60,.18)');lg.addColorStop(1,'rgba(255,170,60,0)');x.globalCompositeOperation='screen';x.fillStyle=lg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
- const fs=Math.round(W*.045);x.font=`700 ${fs}px "Courier New",monospace`;x.textAlign='right';x.shadowColor='rgba(255,100,0,.8)';x.shadowBlur=fs*.35;x.fillStyle='#ff9a3c';x.fillText("01 10 '27",W-fs*.9,H-fs*.9);x.shadowBlur=0;
+ return camFrameDraw(c,x,W,H);
+}
+async function camFrameDraw(c,x,W,H){
+ const k=camFrame.id,em=camEm.complete&&camEm.naturalWidth?camEm:null;
+ try{await Promise.all([document.fonts.load(`80px "Pinyon Script"`),document.fonts.load(`30px Cinzel`)])}catch(e){}
+ if(k==='date'){const fs=Math.round(W*.045);x.font=`700 ${fs}px "Courier New",monospace`;x.textAlign='right';x.shadowColor='rgba(255,100,0,.8)';x.shadowBlur=fs*.35;x.fillStyle='#ff9a3c';x.fillText("01 10 '27",W-fs*.9,H-fs*.9);x.shadowBlur=0}
+ else if(k==='names'){const g=x.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=g;x.fillRect(0,H*.72,W,H*.28);
+  const fs=Math.round(W*.085);x.textAlign='center';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=fs*.3;x.font=`400 ${fs}px "Pinyon Script",cursive`;x.fillText('Maria & Shaher',W/2,H-fs*.95);
+  x.font=`400 ${Math.round(fs*.3)}px Cinzel,serif`;x.fillText('0 1  ·  1 0  ·  2 7',W/2,H-fs*.42);x.shadowBlur=0}
+ else if(k==='emblem'&&em){const s=W*.26;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=s*.06;x.drawImage(em,W-s-W*.035,H-s-W*.035,s,s);x.shadowBlur=0}
+ else if(k==='pol'){const b=Math.round(W*.05),bb=Math.round(W*.24),C=document.createElement('canvas');C.width=W+2*b;C.height=H+b+bb;const y=C.getContext('2d');
+  y.fillStyle='#f8f1e2';y.fillRect(0,0,C.width,C.height);y.drawImage(c,b,b);y.strokeStyle='rgba(160,138,92,.45)';y.lineWidth=2;y.strokeRect(b,b,W,H);
+  const cy=H+b+bb/2,es=bb*.72,fs=Math.round(bb*.3);y.font=`400 ${fs}px "Pinyon Script",cursive`;const tw=y.measureText('Maria & Shaher').width,tot=(em?es+fs*.6:0)+tw,x0=(C.width-tot)/2;
+  if(em)y.drawImage(em,x0,cy-es/2,es,es);y.fillStyle='#3a2b22';y.textAlign='left';y.textBaseline='middle';y.fillText('Maria & Shaher',x0+(em?es+fs*.6:0),cy-fs*.18);
+  y.font=`400 ${Math.round(fs*.32)}px Cinzel,serif`;y.fillStyle='#86704a';y.textAlign='center';y.fillText('0 1  ·  1 0  ·  2 7',x0+(em?es+fs*.6:0)+tw/2,cy+fs*.55);
+  return new Promise(ok=>C.toBlob(ok,'image/jpeg',.86))}
  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.86));
 }
 async function camKeep(blob){
@@ -757,6 +792,7 @@ function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`
  camFilters();
  $('#camGo').onclick=camStart;
  $('#camFilters').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;camFilm=FILMS.find(f=>f.id===b.dataset.f);camFilters()};
+ $('#camFrames').onclick=e=>{const b=e.target.closest('[data-fr]');if(!b)return;camFrame=FRAMES.find(f=>f.id===b.dataset.fr);camFilters()};
  $('#camFlip').onclick=()=>{if(!camStream){camStill(null);$('#camFile').click();return}camFacing=camFacing==='user'?'environment':'user';camStart()};
  $('#camShut').onclick=async()=>{
   if(!camLeft())return;const vd=$('#camVideo');
