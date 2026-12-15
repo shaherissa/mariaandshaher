@@ -15,17 +15,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---sageD:#574638;--sageM:#7c6a58;--sage:#c8bfb0;--mist:light-dark(#e8dfd0,#2e2520);
---bg:light-dark(#eeede8,#201914);--card:light-dark(#f8f7f3,#2a211b);--ink:light-dark(#3a2b22,#efe7da);--soft:light-dark(#574638,#c4b6a4);
---gold:#a08a5c;--goldL:#c9b48a;--goldT:light-dark(#86704a,#c9b48a);
+--sageD:#574638;--sageM:#7c6a58;--sage:#c8bfb0;--mist:#e8dfd0;
+--bg:#eeede8;--card:#f8f7f3;--ink:#3a2b22;--soft:#574638;
+--gold:#a08a5c;--goldL:#c9b48a;--goldT:#86704a;
 --gilt:linear-gradient(120deg,#8f7a4f,#cdb98f 50%,#a08a5c);
---h1:light-dark(#fbf7f0,#3a2d24);--h2:light-dark(#eadfcc,#1c1612);--blush:#e3bfb0;--blushL:#f3e2d9;--rose:#c4907f;--leaf:#9ba387;--leafL:#bfc5ab;
+--h1:#fbf7f0;--h2:#eadfcc;
 --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
---line:light-dark(#dcd6c9,#3d3229);--shadow:0 10px 30px light-dark(#3a2b2214,#0005)}
+--line:#dcd6c9;--shadow:0 10px 30px #3a2b2214}
+@supports (color:light-dark(#000,#fff)){:root{--mist:light-dark(#e8dfd0,#2e2520);--bg:light-dark(#eeede8,#201914);--card:light-dark(#f8f7f3,#2a211b);--ink:light-dark(#3a2b22,#efe7da);--soft:light-dark(#574638,#c4b6a4);--goldT:light-dark(#86704a,#c9b48a);--h1:light-dark(#fbf7f0,#3a2d24);--h2:light-dark(#eadfcc,#1c1612);--line:light-dark(#dcd6c9,#3d3229);--shadow:0 10px 30px light-dark(#3a2b2214,#0005)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--paper),var(--bg);color:var(--ink);font:400 17.5px/1.6 "EB Garamond",Georgia,serif;color:var(--soft);overflow-x:clip}
+body{margin:0;background:var(--paper),var(--bg);color:var(--ink);font:400 17.5px/1.6 "EB Garamond",Georgia,serif;color:var(--soft);overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--ink);line-height:1.05;margin:0}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
@@ -33,7 +34,7 @@ button{font:inherit;cursor:pointer}
 .gilt{background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent}
 .amp{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold);padding:0 .12em}
 
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
 nav .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}
 nav .tabs::-webkit-scrollbar{display:none}
@@ -45,18 +46,128 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 @media(max-width:420px){nav a.tab{padding:10px 8px;font-size:14px}nav .mono{font-size:19px}}
 
 .hero{position:relative;background:radial-gradient(110% 90% at 50% 0%,var(--h1) 0%,var(--h2) 100%);color:var(--ink);text-align:center;padding:44px 16px 58px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:14px;border:1px solid #a08a5c73;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;pointer-events:none}
 .crest{width:min(190px,48vw);margin:0 auto 10px;display:block}
 .hero .names{font-size:clamp(52px,13vw,104px);font-weight:400;letter-spacing:-.01em;line-height:1}
 .hero .date{font:italic 400 clamp(21px,4.8vw,27px)/1.2 "Instrument Serif",serif;color:var(--goldT);margin-top:12px}
 .hero .sub{color:var(--soft);margin:4px 0 0;font-size:17px}
+.live{display:block;max-width:440px;margin:22px auto 0;padding:18px 20px;border-radius:16px;background:var(--card);background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid #a08a5c7f;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);box-shadow:0 10px 28px #3a2b2214;text-decoration:none;color:var(--ink);text-align:center}
+.live .lk{display:inline-flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldT)}
+.live .lk i{width:8px;height:8px;border-radius:50%;background:#c9a55a;box-shadow:0 0 0 0 #c9a55a88;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #c9a55a00}100%{box-shadow:0 0 0 0 #c9a55a00}}
+.live b{display:block;font:400 clamp(30px,8vw,38px)/1.1 "Instrument Serif",serif;margin:6px 0 2px}
+.live .lt{color:var(--soft);font-size:16px}
+.live .ln{display:block;margin-top:12px;padding-top:12px;border-top:1px solid #a08a5c4c;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent);font-size:16px;color:var(--soft)}
+.live .ln em{font-style:normal;color:var(--ink)}
+.live .ld{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:14px;color:var(--goldT)}
+.live .ld svg{width:14px;height:14px}
+.moments{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:520px}
+.moments .btn{border:0}
+.daytest{position:fixed;left:50%;bottom:14px;white-space:nowrap;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-radius:999px;background:#3a2b22;color:#f3e6c4;font-size:14px;box-shadow:0 10px 26px #0004}
+.daytest select{font:inherit;font-size:14px;padding:6px 8px;border-radius:999px;border:1px solid #a08a5c;background:#4a3a2e;color:#fff}
+@media(prefers-reduced-motion:reduce){.live .lk i{animation:none}}
+.cam{position:fixed;inset:0;z-index:100;background:#1e1611;color:#f3e6c4;display:flex;flex-direction:column;overflow:auto;font-family:"EB Garamond",Georgia,serif}
+.cam[hidden]{display:none}
+.cam-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;gap:10px;flex:none}
+.cam-x{width:42px;height:42px;display:grid;place-items:center;flex:none;color:#f3e6c4;text-decoration:none;border-radius:50%;background:#ffffff12}
+.cam-t{text-align:center;font:400 24px/1 "Instrument Serif",serif}
+.cam-t small{display:block;font:400 11px/1.6 Cinzel,serif;letter-spacing:.2em;color:#c9a55a;margin-top:3px}
+.cam-left{min-width:42px;text-align:right;font:600 13px/1.1 "Courier New",monospace;color:#ffb347;letter-spacing:.05em}
+.cam-left b{display:block;font-size:22px}
+.cam-start,.cam-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 26px 40px;gap:8px}
+.cam-box svg{width:120px;filter:drop-shadow(0 12px 24px #0008);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.cam h3{font:400 34px/1.1 "Instrument Serif",serif;margin:10px 0 0;color:#fff8e8}
+.cam p{color:#d9c9a3;max-width:340px;margin:0;font-size:17px}
+.cam-name{display:block;margin-top:14px;font-size:15px;color:#d9c9a3;text-align:left;width:min(320px,100%)}
+.cam-name span{opacity:.7}
+.cam-name input{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid #a08a5c;background:#2a201a;color:#fff8e8;font:400 17px "EB Garamond",serif;box-sizing:border-box}
+.cam-go{margin-top:16px;padding:14px 30px;border-radius:999px;border:0;background:var(--gilt);color:#fff;font:500 18px "EB Garamond",serif;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px #0006}
+.cam-small{font-size:14px!important;opacity:.75;margin-top:8px!important}
+.cam-live{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 12px 14px;gap:12px;min-height:0}
+.cam-vf{position:relative;width:min(100%,calc((100svh - 280px)*.75),520px);aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #2e241d,0 0 0 7px #a08a5c55;flex:none}
+.cam-vf video{width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.cam-vf video.mirror{transform:scaleX(-1)}
+.cam-vf .ghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden;pointer-events:none}
+.cam-vf .ghost.on{visibility:visible}
+.cam-vf video.ghost.mirror{transform:scaleX(-1)}
+.cam-ovw{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#camStill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.cam-ph{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:#d9c9a3;font-size:17px}
+.cam-ph[hidden],#camStill[hidden]{display:none}
+.cam-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#0007 100%)}
+.cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.cam-fl{position:absolute;left:10px;top:8px;z-index:4;width:38px;height:38px;border-radius:50%;border:0;padding:8px;background:#1e1611b3;color:#f3e6c4;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cam-fl.rv{display:none}
+.cam-fl svg{width:100%;height:100%;display:block}
+.cam-fl[aria-pressed=true]{background:#e8c977;color:#2a201a}.cam-fl[aria-pressed=true] .sl{display:none}
+.cam-focus{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border:1.5px solid #e8c977;border-radius:12px;pointer-events:none;z-index:3;box-shadow:0 0 0 1px #0004;animation:camfocus .9s ease-out forwards}
+.cam-focus::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#e8c977}
+@keyframes camfocus{0%{transform:scale(1.45);opacity:0}25%{transform:scale(1);opacity:1}45%{transform:scale(1.06)}65%{transform:scale(1)}100%{opacity:.0}}
+.cam-sflash{position:fixed;inset:0;z-index:200;background:#fffaf0;opacity:0;pointer-events:none;transition:opacity .12s}
+.cam-sflash.on{opacity:1}
+.cam-flash.go{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.cam-ov{position:absolute;inset:0;pointer-events:none}
+.cam-ov .nm{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff;font:400 34px/1 "Pinyon Script",cursive;text-shadow:0 2px 10px #0009}
+.cam-ov .nm small{display:block;font:400 11px/1 Cinzel,serif;letter-spacing:.3em;margin-top:6px}
+.cam-ov .em{position:absolute;right:12px;bottom:12px;width:24%;filter:drop-shadow(0 2px 6px #0008)}
+.cam-ov.pol{box-shadow:inset 0 0 0 12px #f8f1e2,inset 0 -78px 0 0 #f8f1e2}
+.cam button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cam-ov .pb{position:absolute;left:0;right:0;bottom:4px;height:72px;display:flex;align-items:center;justify-content:center;gap:10px;color:#3a2b22;font:400 31px/1 "Pinyon Script",cursive;text-align:center}
+.cam-ov .pb img{height:62px}
+.cam-ov .pb span{display:block;line-height:1.05}
+.cam-ov .pb small{display:block;margin-top:5px;font:400 10px Cinzel,serif;letter-spacing:.2em;color:#86704a}
+.cam-modes{display:flex;justify-content:center;gap:10px;width:100%;flex:none}
+.cam-modes button{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid #a08a5c88;background:#2a201a;color:#f3e6c4;font:400 15px "EB Garamond",serif;cursor:pointer}
+.cam-modes button svg{width:18px;height:18px}
+.cam-modes button[aria-pressed=true]{background:#f3e6c4;color:#2a201a;border-color:#f3e6c4}
+.cam-vf{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cam-pick{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;background:#1e1611c7;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff8e8;z-index:2}
+.cam-pick[hidden],.cam-hint[hidden]{display:none}
+.cam-pick span{display:flex;justify-content:center;gap:2px}
+.cam-pick button{width:18px;height:20px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.cam-pick button i{width:6px;height:6px;border-radius:50%;background:#f3e6c466;transition:transform .2s,background .2s}
+.cam-pick button[aria-checked=true] i{background:#f3e6c4;transform:scale(1.25)}
+.cam-review{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:min(100%,420px);margin:0 auto;flex:none;min-height:78px}
+.cam-review[hidden],.cam-bar[hidden],.cam-ov[hidden]{display:none}
+.cam-keep{padding:14px 20px;border-radius:999px;border:0;background:var(--gilt);color:#fff;font:500 16px "EB Garamond",serif;cursor:pointer;box-shadow:0 8px 20px #0006;white-space:nowrap}
+.cam-sm{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#f3e6c4;font:400 13px "EB Garamond",serif;cursor:pointer;padding:6px}
+.cam-sm svg{width:24px;height:24px}
+.cam-hint{position:absolute;left:0;right:0;top:50%;text-align:center;color:#fff;font-size:17px;text-shadow:0 2px 10px #000a;animation:hint 1.6s ease forwards;pointer-events:none}
+@keyframes hint{0%,60%{opacity:1}100%{opacity:0}}
+.cam-live{justify-content:flex-start}
+.cam-bar{margin:0 auto}
+.cam-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(100%,420px);flex:none}
+.cam-roll{justify-self:start;width:54px;height:54px;border-radius:12px;border:2px solid #f3e6c4aa;background:#2a201a center/cover;cursor:pointer;color:#f3e6c4;font-size:12px;padding:0;position:relative}
+.cam-roll.up::after{content:"";position:absolute;inset:-6px;border-radius:16px;border:2px solid transparent;border-top-color:#e8c977;border-right-color:#e8c977;animation:camspin 1s linear infinite}
+@keyframes camspin{to{transform:rotate(360deg)}}
+.cam-shut{width:78px;height:78px;border-radius:50%;border:4px solid #f3e6c4;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
+.cam-shut i{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd28a,#e07b2e);transition:transform .12s}
+.cam-shut:active i{transform:scale(.88)}
+.cam-shut[disabled]{opacity:.4}
+.cam-flip{justify-self:end;width:50px;height:50px;border-radius:50%;border:0;background:#ffffff14;color:#f3e6c4;display:grid;place-items:center;cursor:pointer}
+.cam-flip svg{width:26px;height:26px}
+.cam-reset{margin-top:10px;background:none;border:1px dashed #a08a5c;border-radius:999px;padding:7px 14px;color:#d9c9a3;font:400 14px "EB Garamond",serif;cursor:pointer}
+.cam-reset[hidden]{display:none}
+.cam-status{min-height:20px;font-size:14px;color:#d9c9a3;text-align:center}
+.cam-up{min-height:20px;font-size:14px;color:#e8c977;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+.cam-up.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #e8c97755;border-top-color:#e8c977;animation:camspin .9s linear infinite;flex:none}
+.cam-up.bad{color:#f0b48a}
+.cam-sheet{position:fixed;inset:0;z-index:101;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.cam-sheet[hidden]{display:none}
+.cam-sheet-in{width:min(100%,560px);max-height:80svh;overflow:auto;background:#2a201a;border-radius:20px 20px 0 0;padding:16px 16px 26px}
+.cam-sheet-h{display:flex;justify-content:space-between;align-items:center;font:400 24px "Instrument Serif",serif;margin-bottom:12px}
+.cam-sheet-h button{background:none;border:0;color:#f3e6c4;font-size:30px;cursor:pointer}
+.cam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cam-grid a{display:block;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#000;position:relative;box-shadow:0 0 0 3px #f8f1e2}
+.cam-grid img{width:100%;height:100%;object-fit:cover}
+.cam-grid a i{position:absolute;right:5px;bottom:5px;font-style:normal;font-size:11px;background:#000a;color:#fff;padding:2px 6px;border-radius:999px}
+body.camopen{overflow:hidden}
 .count{display:flex;justify-content:center;gap:clamp(6px,2.5vw,16px);margin:26px auto 0;flex-wrap:wrap}
 .count div{width:clamp(70px,20vw,98px);padding:12px 4px 10px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
 .count b{display:block;font:400 clamp(34px,9vw,50px)/1 "Instrument Serif",serif;color:var(--ink)}
 .count span{font-size:14px;color:var(--soft)}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:13px 28px;min-height:48px;border-radius:999px;background:var(--gold);color:#fbfaf6;font-weight:500;font-size:17px;text-decoration:none;box-shadow:0 8px 22px #3a2b2222;border:0}
-.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--goldL);opacity:0;animation:float 12s linear infinite}
-@keyframes float{0%{transform:translateY(30px);opacity:0}20%{opacity:.6}100%{transform:translateY(-320px);opacity:0}}
 
 section.band{padding:60px 16px;box-sizing:border-box}
 #home-view,#seat-view,#thanks-view{min-height:calc(100svh - 64px)}
@@ -64,19 +175,19 @@ section.band{padding:60px 16px;box-sizing:border-box}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px}}
 .tiles>.extra{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tile.big{grid-column:span 2;padding:28px 18px 24px;background:radial-gradient(120% 140% at 50% 0%,light-dark(#fbf6ea,#3a2d22),var(--card) 70%);outline-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.tile.big{grid-column:span 2;padding:28px 18px 24px;background:radial-gradient(120% 140% at 50% 0%,#fbf6ea,var(--card) 70%);background:radial-gradient(120% 140% at 50% 0%,light-dark(#fbf6ea,#3a2d22),var(--card) 70%);outline-color:#a08a5c8c;outline-color:color-mix(in srgb,var(--gold) 55%,transparent)}
 .tile.big .ic{width:58px;height:58px;background:var(--gilt);color:#fff}
 .tile.big .ic svg{width:27px;height:27px}
 .tile.big b{font-size:30px}
 .tile.big .tc{margin-top:10px;padding:9px 20px;border-radius:999px;background:var(--gilt);color:#fff;font-size:15px;box-shadow:0 6px 16px #a08a5c40}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px 12px 18px;background:var(--card);border-radius:16px;text-decoration:none;color:var(--ink);text-align:center;box-shadow:0 10px 30px #3a2b2212;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-6px;transition:transform .25s,box-shadow .25s}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px 12px 18px;background:var(--card);border-radius:16px;text-decoration:none;color:var(--ink);text-align:center;box-shadow:0 10px 30px #3a2b2212;outline:1px solid #a08a5c47;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-6px;transition:transform .25s,box-shadow .25s}
 .tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 14px 34px #3a2b2220}
 .tile .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--goldT);margin-bottom:4px}
 .tile .ic svg{width:22px;height:22px}
 .tile b{font:400 22px/1.15 "Instrument Serif",serif}
 .tile .tp{font-size:14px;color:var(--soft);line-height:1.3}
 section.band[hidden],header.hero[hidden]{display:none}
-section.band.alt{background:var(--paper),linear-gradient(180deg,light-dark(#f1e9dc,#2a221c),light-dark(#e9dfce,#241c17))}
+section.band.alt{background:var(--paper),linear-gradient(180deg,#f1e9dc,#e9dfce);background:var(--paper),linear-gradient(180deg,light-dark(#f1e9dc,#2a221c),light-dark(#e9dfce,#241c17))}
 .wrap{max-width:860px;margin:auto}
 .kicker{font:italic 400 20px/1 "Instrument Serif",serif;color:var(--goldT);text-align:center}
 h2{font-size:clamp(36px,7vw,48px);text-align:center;margin:8px 0 10px}
@@ -108,7 +219,7 @@ a.body:hover{border-color:var(--gold)}
 .menu .soon{font:italic 400 20px "Instrument Serif",serif;color:var(--soft);margin:4px 0 0}
 .menu .care{font-size:14px;color:var(--soft);margin:16px auto 0;max-width:30em}
 .thanks{text-align:center;padding:70px 32px;background:radial-gradient(110% 90% at 50% 0%,var(--h1) 0%,var(--h2) 100%);color:var(--ink);position:relative}
-.thanks::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;pointer-events:none}
+.thanks::before{content:"";position:absolute;inset:14px;border:1px solid #a08a5c73;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;pointer-events:none}
 .thanks h1{font:400 clamp(64px,16vw,120px)/1 "Pinyon Script",cursive;color:var(--gold)}
 .thanks .msg{max-width:30em;margin:18px auto 0;font:400 clamp(20px,4.4vw,24px)/1.5 "Instrument Serif",serif}
 .thanks .sig{margin-top:16px;font:italic 400 24px "Instrument Serif",serif;color:var(--goldT)}
@@ -140,17 +251,37 @@ footer a{color:var(--goldL);text-underline-offset:3px}
 .extra .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--goldT)}
 .extra .ic svg{width:26px;height:26px}
 .extra h3{font-size:27px}
+.camx .ic{width:84px;height:84px;margin-bottom:12px;background:radial-gradient(circle at 50% 40%,var(--card),var(--mist));transform:rotate(-6deg);animation:camBob 4.5s ease-in-out infinite}
+.camx .ic svg.insta,.tile .ic svg.insta{width:56px;height:56px;overflow:visible}
+.tile .ic svg.insta{width:30px;height:30px}
+.tile .fun{display:flex;gap:10px;justify-content:center;margin-bottom:2px}
+.tile .fun i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--gilt);color:#fff;box-shadow:0 6px 14px #8f7a4f33;animation:funHop 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.tile .fun i:nth-child(even){background:var(--mist);color:var(--goldT);box-shadow:none;outline:1px solid #a08a5c55}
+.tile .fun svg{width:27px;height:27px}
+@keyframes funHop{0%,60%,100%{transform:translateY(0) rotate(0)}70%{transform:translateY(-5px) rotate(-6deg)}80%{transform:translateY(0) rotate(4deg)}}
+.tile .insta rect[fill]{fill:none}
+.insta .pic{transform-box:fill-box;transform-origin:50% 100%;animation:camPic 4.5s ease-in-out infinite}
+.insta .spk{transform-box:fill-box;transform-origin:center;animation:camSpk 4.5s ease-in-out infinite}
+@keyframes camBob{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-3px)}}
+@keyframes camPic{0%,55%,100%{transform:translateY(3px)}70%,90%{transform:translateY(-1.5px)}}
+@keyframes camSpk{0%,60%,100%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.15)}82%{opacity:.9;transform:scale(1)}}
+.btn.snap{position:relative;background:var(--gilt);color:#fffdf8;border:0;box-shadow:0 8px 20px #8f7a4f40,inset 0 1px 0 #ffffff55;transition:transform .15s}
+.btn.snap:active{transform:scale(.96)}
+.btn.snap .sh{width:20px;height:20px;border-radius:50%;border:2px solid #fffdf8;display:inline-grid;place-items:center;flex:none}
+.btn.snap .sh::after{content:"";width:10px;height:10px;border-radius:50%;background:#fffdf8;animation:snapPulse 2.4s ease-in-out infinite}
+@keyframes snapPulse{0%,70%,100%{transform:scale(1)}78%{transform:scale(.55)}86%{transform:scale(1.05)}}
+.btn.snap:hover .sh::after{animation-duration:.9s}
 .extra p{color:var(--soft);margin:6px 0 0;font-size:15px}
 .inl{margin-top:14px;display:flex;flex-direction:column;gap:10px;text-align:left}
-.inl input,.inl textarea{display:block;width:100%;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:12px;background:light-dark(#fffdf8,#2a211b);color:var(--ink);font:400 17px/1.4 "EB Garamond",Georgia,serif;box-sizing:border-box}
+.inl input,.inl textarea{display:block;width:100%;padding:12px 14px;border:1px solid #a08a5c7f;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:12px;background:#fffdf8;background:light-dark(#fffdf8,#2a211b);color:var(--ink);font:400 17px/1.4 "EB Garamond",Georgia,serif;box-sizing:border-box}
 .inl textarea{min-height:110px;resize:vertical}
-.inl input:focus,.inl textarea:focus{outline:2px solid color-mix(in srgb,var(--gold) 40%,transparent);outline-offset:1px;border-color:var(--gold)}
+.inl input:focus,.inl textarea:focus{outline:2px solid #a08a5c66;outline:2px solid color-mix(in srgb,var(--gold) 40%,transparent);outline-offset:1px;border-color:var(--gold)}
 .inl .btn{align-self:center;border:0}
 .inl .btn[disabled]{opacity:.6;cursor:wait}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .gferr{color:#a3333d;font-size:14px;margin:0;text-align:center;min-height:0}
 .gferr:empty{display:none}
-.sent{margin-top:14px;padding:16px;border-radius:12px;background:light-dark(#f6efe0,#2e2520);display:flex;flex-direction:column;gap:4px;animation:up .4s ease both}
+.sent{margin-top:14px;padding:16px;border-radius:12px;background:#f6efe0;background:light-dark(#f6efe0,#2e2520);display:flex;flex-direction:column;gap:4px;animation:up .4s ease both}
 .sent b{font:400 22px/1.2 "Instrument Serif",serif;color:var(--ink)}
 .sent span{color:var(--soft);font-size:15px}
 .sent .again{margin-top:6px;align-self:center;background:none;border:0;color:var(--goldT);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
@@ -175,7 +306,7 @@ button.btn{font:inherit;cursor:pointer}
 .mapwrap{position:relative;overflow:hidden;border-radius:12px}
 .maprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 8px;min-height:40px}
 .maprow .maphint{margin:0}
-.whole{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font-size:14px;box-shadow:var(--shadow)}
+.whole{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font-size:14px;box-shadow:var(--shadow)}
 .mini{flex:none;width:110px;height:auto;background:var(--card);border:1px solid var(--gold);border-radius:8px;box-shadow:var(--shadow);cursor:pointer;animation:up .5s ease both}
 @media(max-width:639px){.mini{width:36px}}
 .mini .mroom{fill:none;stroke:var(--sage);stroke-width:.6}
@@ -183,17 +314,17 @@ button.btn{font:inherit;cursor:pointer}
 .mini .msel{fill:var(--gold)}
 .mini .mview{fill:none;stroke:var(--goldT);stroke-width:.8}
 @keyframes fadein{from{opacity:0}}
-#map .room{fill:light-dark(#faf9f6,#2a211b);stroke:var(--gold);stroke-width:.3}
-#map .door{stroke:light-dark(#faf9f6,#2a211b);stroke-width:.5}
+#map .room{fill:#faf9f6;fill:light-dark(#faf9f6,#2a211b);stroke:var(--gold);stroke-width:.3}
+#map .door{stroke:#faf9f6;stroke:light-dark(#faf9f6,#2a211b);stroke-width:.5}
 #map .swing{fill:none;stroke:var(--gold);stroke-width:.15;stroke-dasharray:.5 .35}
 #map .leaf{stroke:var(--goldT);stroke-width:.3;stroke-linecap:round}
 #map .hinge{fill:var(--goldT)}
 #map .ft.ent{fill:var(--goldT);font-size:1.9px}
 #map .tb{cursor:pointer}
-#map .tb .top{fill:light-dark(#fffdf8,#3a2d24);stroke:#c2a86f;stroke-width:.28;transition:fill .3s}
+#map .tb .top{fill:#fffdf8;fill:light-dark(#fffdf8,#3a2d24);stroke:#c2a86f;stroke-width:.28;transition:fill .3s}
 #map .tb .ch{fill:#d9c9a3;transition:fill .3s}
 #map .tb text{fill:var(--ink);font:400 2.3px "Instrument Serif",Georgia,serif;text-anchor:middle;font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
-#map .tb:hover .top,#map .tb:focus .top{fill:light-dark(#f6ecd6,#4a3a2c)}
+#map .tb:hover .top,#map .tb:focus .top{fill:#f6ecd6;fill:light-dark(#f6ecd6,#4a3a2c)}
 #map .tb:hover .ch{fill:#c2a86f}
 #map .tb.sel .top{fill:url(#gg);stroke:#a8884c;stroke-width:.3}
 #map .tb.sel text{fill:#3a2b22}
@@ -211,8 +342,8 @@ button.btn{font:inherit;cursor:pointer}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes breathe{50%{opacity:.85}}
 @keyframes beat{50%{transform:scale(1.45)}}
-#map .feat{fill:light-dark(#e7ecdf,#2c3326);stroke:#9aa889;stroke-width:.2}
-#map .feat.dj{fill:light-dark(#fffdf8,#3a2d24);stroke:#c2a86f}
+#map .feat{fill:#e7ecdf;fill:light-dark(#e7ecdf,#2c3326);stroke:#9aa889;stroke-width:.2}
+#map .feat.dj{fill:#fffdf8;fill:light-dark(#fffdf8,#3a2d24);stroke:#c2a86f}
 #map .mixer .pl,#map .mixer .mx{fill:none;stroke:#b39f74;stroke-width:.1}
 #map .mixer .gv{fill:none;stroke:#d9c9a3;stroke-width:.06}
 #map .mixer .arm,#map .mixer .fd{stroke:#b39f74;stroke-width:.08;stroke-linecap:round}
@@ -220,7 +351,7 @@ button.btn{font:inherit;cursor:pointer}
 #map .mixer{pointer-events:none}
 #map .ft.bf{fill:#5f6e50}
 #map .dishes{pointer-events:none}
-#map .dsh{fill:light-dark(#fbfaf5,#2c3326);stroke:#a9b39a;stroke-width:.08}
+#map .dsh{fill:#fbfaf5;fill:light-dark(#fbfaf5,#2c3326);stroke:#a9b39a;stroke-width:.08}
 #map .dsh.in{fill:none;stroke:#c3cbb5;stroke-width:.06}
 #map .dk{fill:#a9b39a}
 #map .rest{opacity:.75}
@@ -230,12 +361,10 @@ button.btn{font:inherit;cursor:pointer}
 #map .floor{fill:url(#wood);stroke:#cdb98f;stroke-width:.22}
 #map .floor2{fill:none;stroke:#d9c9a6;stroke-width:.1}
 #map .spot{fill:url(#spot);animation:breathe 4s ease-in-out infinite}
-#map .twk{fill:#f6e6b8;animation:twk 2.6s ease-in-out infinite;opacity:0}
-@keyframes twk{50%{opacity:.95}}
 #map .ft.fl{fill:#e3cf9f;font-size:1.5px;letter-spacing:.25px;font-style:normal;font-family:Cinzel,serif}
 .confetti{position:absolute;left:50%;top:45%;width:7px;height:11px;border-radius:2px;pointer-events:none;z-index:3;animation:conf 1.6s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
-@media(prefers-reduced-motion:reduce){#map .ripple,#map .spin,#map .twk,#map .spot{animation:none}#map .ripple{display:none}.confetti{display:none}}
+@media(prefers-reduced-motion:reduce){#map .ripple,#map .spin,#map .spot{animation:none}#map .ripple{display:none}.confetti{display:none}}
 #map .ft{font:italic 500 1.7px "Instrument Serif",serif;fill:var(--soft);text-anchor:middle;dominant-baseline:central}
 #map .ft.big{font-size:2.4px;fill:var(--goldT)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden;position:relative}
@@ -256,28 +385,18 @@ footer .mono{font:400 40px/1.1 "Instrument Serif",serif;display:block;margin-bot
 
 .floral{position:relative;overflow:hidden;isolation:isolate}
 .floral>*{position:relative;z-index:1}
-.floral>.spray{position:absolute;z-index:0;width:clamp(120px,30vw,300px);height:auto;pointer-events:none;animation:sway 9s ease-in-out infinite}
-.spray.tl{left:0;top:0}
-.spray.tr{right:0;top:0;left:auto;transform:scaleX(-1)}
-.spray.bl{left:0;bottom:0;top:auto;transform:scaleY(-1);width:clamp(90px,20vw,210px)}
-.spray.br{right:0;bottom:0;top:auto;left:auto;transform:scale(-1,-1);width:clamp(90px,20vw,210px)}
-@keyframes sway{50%{rotate:1.2deg}}
 .hero,.seathead,.thanks{background:var(--paper),radial-gradient(120% 90% at 50% 0%,var(--h1) 0%,var(--h2) 100%)!important}
-.hero::before,.thanks::before{inset:12px!important;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)!important;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--h1) 70%,transparent),inset 0 0 0 5px color-mix(in srgb,var(--gold) 30%,transparent);border-radius:6px!important;z-index:1}
+.hero::before,.thanks::before{inset:12px!important;border:1px solid #a08a5c8c!important;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)!important;box-shadow:inset 0 0 0 4px var(--h1),inset 0 0 0 5px #a08a5c4c;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--h1) 70%,transparent),inset 0 0 0 5px color-mix(in srgb,var(--gold) 30%,transparent);border-radius:6px!important;z-index:1}
 .crest{width:min(260px,64vw)!important;height:auto;margin:0 auto 6px!important;filter:drop-shadow(0 6px 14px rgba(90,70,40,.12))}
-.count div{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)!important;border-radius:12px;box-shadow:0 6px 18px #3a2b2210}
-.cta{background:var(--gilt)!important;color:#fffdf8!important;text-shadow:0 1px 1px #5a4a2a55;box-shadow:0 10px 26px #8f7a4f44,inset 0 1px 0 #ffffff55!important}
+.count div{background:var(--card);background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid #a08a5c73!important;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)!important;border-radius:12px;box-shadow:0 6px 18px #3a2b2210}
 .btn:not(.off){background:var(--gilt);box-shadow:0 6px 16px #8f7a4f33,inset 0 1px 0 #ffffff44}
 .flour.orn{width:240px;height:34px;margin:2px auto 26px}
-.place,.extra,.menu,.ev .body,.panel,.mapbox{box-shadow:0 10px 30px #3a2b2212;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-7px}
+.place,.extra,.menu,.ev .body,.panel,.mapbox{box-shadow:0 10px 30px #3a2b2212;outline:1px solid #a08a5c47;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-7px}
 .ev .dot{background:var(--card);border:1px solid var(--gold);box-shadow:0 0 0 4px var(--bg)}
-.spark{width:9px!important;height:12px!important;border-radius:80% 0 80% 0!important;background:linear-gradient(135deg,var(--blushL),var(--blush))!important;opacity:0;animation:petal 14s linear infinite!important;top:-20px;bottom:auto!important}
-.spark.g{background:linear-gradient(135deg,#efe2c0,#c9b48a)!important;width:6px!important;height:8px!important}
-@keyframes petal{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.85}50%{transform:translate(30px,260px) rotate(200deg)}90%{opacity:.7}100%{transform:translate(-10px,560px) rotate(420deg);opacity:0}}
 .kicker{letter-spacing:.01em}
 h2{font-size:clamp(40px,8vw,56px)!important}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.spark{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -300,9 +419,11 @@ h2{font-size:clamp(40px,8vw,56px)!important}
  <h1 class="names">Maria<span class="amp">&amp;</span>Shaher</h1>
  <div class="date">Sunday, the tenth of January, 2027</div>
  <p class="sub" id="countLabel">We can’t wait to celebrate with you</p>
+ <div class="live" id="live" hidden aria-live="polite"></div>
  <div class="count" id="count" aria-live="polite">
   <div><b id="cd">–</b><span>days</span></div><div><b id="ch">–</b><span>hours</span></div><div><b id="cm">–</b><span>minutes</span></div><div><b id="cs">–</b><span>seconds</span></div>
  </div>
+ <div class="moments" id="moments" hidden></div>
 </header>
 
 <section class="band" id="explore">
@@ -393,6 +514,40 @@ h2{font-size:clamp(40px,8vw,56px)!important}
 </header>
 </main>
 
+<div id="camera-view" class="cam" hidden role="dialog" aria-label="Disposable camera"><div class="cam-sflash" id="camSFlash"></div>
+ <div class="cam-top"><a class="cam-x" href="#extras" aria-label="Close camera"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a><div class="cam-t">The Disposable<small>Maria &amp; Shaher · 01 10 27</small></div><div class="cam-left" id="camLeft"></div></div>
+ <div class="cam-start" id="camStart">
+  <div class="cam-box"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="6" width="60" height="36" rx="5" fill="#f3e6c4" stroke="#3a2b22" stroke-width="2"/><rect x="2" y="6" width="20" height="36" rx="5" fill="#c9a55a"/><circle cx="40" cy="25" r="11" fill="#3a2b22"/><circle cx="40" cy="25" r="6" fill="#5b4a3d"/><circle cx="37" cy="22" r="2" fill="#f3e6c4" opacity=".7"/><rect x="48" y="2" width="9" height="6" rx="1.5" fill="#3a2b22"/><rect x="7" y="12" width="10" height="6" rx="1" fill="#fff8e8"/></svg></div>
+  <h3>Your disposable camera</h3>
+  <p id="camIntro"></p>
+  <label class="cam-name">Who's shooting? <span>(optional)</span><input id="camName" maxlength="40" autocomplete="name" placeholder="Your name"></label>
+  <button class="cam-go" id="camGo" type="button">Open the camera</button>
+  <p class="cam-small" id="camTest"></p>
+ </div>
+ <div class="cam-live" id="camLive" hidden>
+  <div class="cam-vf"><video id="camVideo" playsinline muted autoplay></video><video id="camGhostV" class="ghost" playsinline muted autoplay aria-hidden="true"></video><img id="camStill" alt="Your photo" hidden><img id="camGhostI" class="ghost" alt="" aria-hidden="true"><div class="cam-ph" id="camPh" hidden>Tap the shutter to open your camera</div><div class="cam-vig"></div><div class="cam-ovw"><div class="cam-ov" id="camOv"></div><div class="cam-ov" id="camOv2" hidden></div></div><div class="cam-flash" id="camFlash"></div><div class="cam-focus" id="camFocus" hidden></div>
+   <button type="button" class="cam-fl" id="camFl" aria-pressed="false" aria-label="Flash off" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/><path class="sl" d="M3 3l18 18"/></svg></button>
+   <div class="cam-pick" id="camPick" hidden><span id="camPickDots" role="radiogroup"></span></div>
+   <div class="cam-hint" id="camHint" hidden>Swipe to see more</div></div>
+  <div class="cam-modes"><button type="button" data-mode="film" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="10" r="5"/><circle cx="15" cy="10" r="5"/><circle cx="12" cy="15" r="5"/></svg>Add filter</button><button type="button" data-mode="frame" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M8 6v12M16 6v12M4 18h16"/></svg>Add a keepsake touch</button></div>
+  <div class="cam-review" id="camReview" hidden>
+   <button type="button" class="cam-sm" id="camRetake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg>Retake</button>
+   <button type="button" class="cam-keep" id="camKeepBtn">Keep &amp; take another</button>
+   <button type="button" class="cam-sm" id="camSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save</button>
+  </div>
+  <div class="cam-bar" id="camBar">
+   <button class="cam-roll" id="camRoll" type="button" aria-label="Your photos"></button>
+   <button class="cam-shut" id="camShut" type="button" aria-label="Take photo"><i></i></button>
+   <button class="cam-flip" id="camFlip" type="button" aria-label="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2M14 9v2h-2M10 17v-2h2"/></svg></button>
+  </div>
+  <div class="cam-status" id="camStatus" aria-live="polite"></div>
+  <div class="cam-up" id="camUp" aria-live="polite"></div>
+  <button type="button" class="cam-reset" hidden>Start a new roll (test only)</button>
+ </div>
+ <div class="cam-done" id="camDone" hidden><h3>That's a wrap!</h3><p>You've used every shot on your roll. Thank you for capturing our day. We can't wait to see them.</p><a class="cam-go" href="#extras">Back to the celebration</a><button type="button" class="cam-reset" hidden>Start a new roll (test only)</button></div>
+ <div class="cam-sheet" id="camSheet" hidden><div class="cam-sheet-in"><div class="cam-sheet-h"><b>Your roll</b><button type="button" id="camSheetX" aria-label="Close">&times;</button></div><div class="cam-grid" id="camGrid"></div><p class="cam-small">Tap a photo to save it to your phone.</p></div></div>
+ <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+</div>
 <footer><span class="mono">Maria <span class="amp" style="color:var(--goldL)">&amp;</span> Shaher</span>Thank you for celebrating with us. <a href="#thanks">Read our note</a></footer>
 
 <script>
@@ -405,7 +560,8 @@ const LINKS={
  registry:[{name:'View our registry',url:'https://www.zola.com/registry/mariaandshaher'}],
  songs:'',               /* song request form or collaborative playlist */
  notes:'',               /* form for notes to the couple */
- camera:'',              /* retro camera app link (e.g. POV or Lense) */
+ camera:'',              /* leave empty to use the built-in disposable camera (#camera) */
+ upload:'https://script.google.com/macros/s/AKfycbzHphD5iJ9PW7MXZxvFigzYKl3bf9QRWlTrmY8OE6XMilr8JwqpsSakjRVIx6wOEbEDtA/exec',              /* Google Apps Script web app URL that saves camera photos to Drive */              /* retro camera app link (e.g. POV or Lense) */
  photos:''               /* shared album to view photos afterwards; falls back to camera */
 };
 /* Guest note + song forms: styled on the site, sent quietly to the couple's Google Forms.
@@ -419,32 +575,6 @@ const FORMS={
 const PLACES=[
  {when:'Ceremony · 2:00 PM',name:'St. Mary Coptic Orthodox Church',addr:'3405 N New Hope Rd',city:'Raleigh, NC 27604'},
  {when:'Reception · from 4:00 PM',name:'The Carolina Manor House',addr:'312 E Mason St',city:'Franklinton, NC 27525'}];
-
-/* hand-drawn florals: leaves, peonies, buds and baby's breath in the palette */
-const leafP=(x,y,a,L,w,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M0 0Q${L/2} ${-w} ${L} 0Q${L/2} ${w} 0 0Z" fill="${c}" stroke="#a08a5c" stroke-width=".6"/><path d="M1 0Q${L/2} ${-w*.15} ${L*.88} 0" fill="none" stroke="#a08a5c" stroke-width=".45" opacity=".75"/></g>`;
-const flowerP=(x,y,R,rot=0)=>{let h=`<g transform="translate(${x} ${y}) rotate(${rot})">`;
- for(let k=0;k<8;k++)h+=`<ellipse cx="0" cy="${-R*.52}" rx="${R*.42}" ry="${R*.58}" transform="rotate(${k*45+10})" fill="#e3bfb0" stroke="#c4907f" stroke-width=".6"/>`;
- for(let k=0;k<6;k++)h+=`<ellipse cx="0" cy="${-R*.32}" rx="${R*.3}" ry="${R*.42}" transform="rotate(${k*60+35})" fill="#f3e2d9" stroke="#c4907f" stroke-width=".5"/>`;
- h+=`<circle r="${R*.26}" fill="#f8ece5" stroke="#c4907f" stroke-width=".5"/><path d="M${-R*.12} 0a${R*.12} ${R*.12} 0 1 1 ${R*.12} ${R*.12}" fill="none" stroke="#c4907f" stroke-width=".6"/>`;
- for(let k=0;k<7;k++){const a=k/7*Math.PI*2;h+=`<circle cx="${(Math.cos(a)*R*.17).toFixed(1)}" cy="${(Math.sin(a)*R*.17).toFixed(1)}" r="${(R*.035+.4).toFixed(1)}" fill="#a08a5c"/>`}
- return h+'</g>'};
-const budP=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#ecd0c4" stroke="#c4907f" stroke-width=".5"/><path d="M${-r} 0Q0 ${-r*1.6} ${r} 0" fill="none" stroke="#c4907f" stroke-width=".5"/></g>`;
-const breath=(x,y,n)=>{let h='';for(let i=0;i<n;i++){const a=i*2.4,r=4+i*1.6;h+=`<circle cx="${(x+Math.cos(a)*r).toFixed(1)}" cy="${(y+Math.sin(a)*r).toFixed(1)}" r="${i%2?1.3:1.8}" fill="#fbf7f0" stroke="#a08a5c" stroke-width=".5"/>`}return h};
-function stemLeaves(P0,P1,P2,n,size,flip){let h=`<path d="M${P0} Q${P1} ${P2}" fill="none" stroke="#a08a5c" stroke-width="1.1"/>`;
- for(let i=1;i<=n;i++){const t=i/(n+1),q=(a,b,c)=>(1-t)**2*a+2*(1-t)*t*b+t*t*c;
-  const x=q(P0[0],P1[0],P2[0]),y=q(P0[1],P1[1],P2[1]),dx=2*(1-t)*(P1[0]-P0[0])+2*t*(P2[0]-P1[0]),dy=2*(1-t)*(P1[1]-P0[1])+2*t*(P2[1]-P1[1]);
-  const ang=Math.atan2(dy,dx)*180/Math.PI,side=i%2?1:-1;h+=leafP(x,y,ang+side*(flip?-38:38),size*(1-t*.45),size*.32,i%3?'#9ba387':'#bfc5ab')}
- return h}
-const SPRAY=(()=>{let h='';
- h+=stemLeaves([0,8],[120,-4],[250,30],9,30);
- h+=stemLeaves([8,0],[-4,120],[28,250],9,30,true);
- h+=stemLeaves([40,40],[110,70],[170,140],5,22);
- h+=breath(196,52,7)+breath(58,196,7)+breath(150,96,5);
- h+=budP(214,24,7)+budP(22,214,7)+budP(132,118,6);
- h+=flowerP(118,30,22,20)+flowerP(30,112,20,-30)+flowerP(58,58,36,0)+flowerP(100,92,15,40);
- return h})();
-
-
 
 /* ornamental dividers */
 {const o=`<path d="M20 17H104M136 17H220" stroke="#a08a5c" stroke-width=".8"/><path d="M120 9l8 8-8 8-8-8z" fill="none" stroke="#a08a5c" stroke-width="1"/><path d="M120 13l4 4-4 4-4-4z" fill="#a08a5c"/><circle cx="108" cy="17" r="1.5" fill="#a08a5c"/><circle cx="132" cy="17" r="1.5" fill="#a08a5c"/><circle cx="20" cy="17" r="1.2" fill="#a08a5c"/><circle cx="220" cy="17" r="1.2" fill="#a08a5c"/>`;
@@ -463,9 +593,15 @@ const ic={
  song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
  note:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
  camera:'<path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'};
+const INSTA=`<svg class="insta" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pic"><rect x="9.5" y="1.8" width="13" height="10" rx="1" transform="rotate(-7 16 7)" fill="var(--card)"/><rect x="11.3" y="3.4" width="9.4" height="5.6" rx=".4" transform="rotate(-7 16 7)" fill="currentColor" fill-opacity=".18" stroke="none"/></g><rect x="3" y="9" width="26" height="19" rx="4" fill="var(--card)"/><path d="M3 15.2h5.2M24.8 15.2H29" opacity=".55"/><rect x="5.8" y="11.4" width="5" height="2.6" rx=".8"/><rect x="22.6" y="7.4" width="3.4" height="1.6" rx=".6"/><circle cx="16.5" cy="19" r="6.2"/><circle cx="16.5" cy="19" r="3.3"/><path d="M14.9 17.6a2 2 0 0 1 1.6-.9" opacity=".8"/><path class="spk" d="M28.5 2.2v3.2M26.9 3.8h3.2" stroke-width="1.2"/></svg>`;
+const FUN=(()=>{const P={camera:'<path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.3" r="3.3"/>',
+  music:'<path d="M9 17.5V5.5l10-2v12"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="16.6" cy="15.5" r="2.4"/>',
+  dance:'<circle cx="13.5" cy="3.8" r="1.8"/><path d="M13 6.6l-1.2 6 3.2 3-1.2 5.4M11.8 12.6l-3.6 2.2-2.2 4.2M12.8 8.2l3.8-1.6 2.6-2.4M12.8 8.2 8.6 9.4 6.2 7.2"/>',
+  cheers:'<path d="M5.2 3.5 9.6 4.6 8.4 9.4a2.3 2.3 0 0 1-4.4-1.1z"/><path d="M6.2 10.3 4.8 16M3 15.5l3.6.9"/><path d="M18.8 3.5 14.4 4.6l1.2 4.8a2.3 2.3 0 0 0 4.4-1.1z"/><path d="M17.8 10.3 19.2 16M21 15.5l-3.6.9"/><path d="M12 1.5v1.6M10.4 2.6l.8.8M13.6 2.6l-.8.8"/>'};
+ return '<span class="fun">'+['camera','music','dance','cheers'].map((k,i)=>`<i style="--d:${i*.18}s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg></i>`).join('')+'</span>'})();
 const linkBtn=(url,label)=>/^https:\/\//.test(url||'')?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`:`<span class="btn off">Link coming soon</span>`;
 const ex=[
- ['camera','Grab a camera','Snap the night like a disposable camera. Every shot lands in our shared album.',linkBtn(LINKS.camera,'Open the camera')],
+ ['camera','Catch the moment','Snap the night like a disposable camera. Every shot goes straight to the bride and groom to enjoy.','<a class="btn snap" href="#camera">Start snapping</a>'],
  ['song','Request a song','Tell us the song that will get you on the dance floor.',`<form class="inl" data-kind="song" novalidate><label class="sr" for="fSong">Song recommendation</label><input id="fSong" name="s" required maxlength="300" placeholder="Song and artist"><p class="gferr" role="alert"></p><button class="btn" type="submit">Send song</button></form>`],
  ['note','Leave us a note','A wish, a memory or advice for the road ahead. We will treasure every word.',`<form class="inl" data-kind="note" id="noteForm" novalidate><label class="sr" for="fName">Your name</label><input id="fName" name="n" autocomplete="name" required maxlength="120" placeholder="Your name"><label class="sr" for="fNote">Your note</label><textarea id="fNote" name="m" required maxlength="4000" placeholder="Write your note here"></textarea><p class="gferr" role="alert"></p><button class="btn" type="submit">Send note</button></form>`]];
 const exCard=e=>`<div class="extra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`;
@@ -477,8 +613,8 @@ $('#registryCard').innerHTML=regCard;
   seat:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>',
   menu:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 2-3 5-3 8h3v10"/>',extras:ic.camera,thanks:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'};
  const T=[['schedule','Schedule','Times and places'],['seat','Find your seat','Your table and the room'],['extras','Celebrate','Grab the camera, request a song and leave us a note','Join the fun'],['registry','Registry','Gifts for the couple','View our registry'],['menu','Menu','Dinner and dietary notes'],['thanks','Thank you','A note from us']];
- $('#tiles').innerHTML=T.map(([k,h,p,c])=>k==='registry'?regCard:`<a class="tile${c?' big':''}" href="#${k}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></span><b>${h}</b><span class="tp">${p}</span>${c?`<span class="tc">${c} →</span>`:''}</a>`).join('')}
-$('#extrasList').innerHTML=ex.map(e=>`<div class="extra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`).join('');
+ $('#tiles').innerHTML=T.map(([k,h,p,c])=>k==='registry'?regCard:`<a class="tile${c?' big':''}" href="#${k}">${k==='extras'?FUN:`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></span>`}<b>${h}</b><span class="tp">${p}</span>${c?`<span class="tc">${c} →</span>`:''}</a>`).join('')}
+$('#extrasList').innerHTML=ex.map(e=>`<div class="extra${e[0]==='camera'?' camx':''}"><div class="ic">${e[0]==='camera'?INSTA:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg>`}</div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`).join('');
 
 /* Menu: fill in courses as {course:'Starter',dishes:[{name:'',desc:'',tags:['V','GF']}]} */
 const MENU=[];
@@ -528,13 +664,34 @@ const EV=[
  ['Cake cutting','6:45 – 7:00 PM',U(18,45),U(19,0),'cake','Gather round for the first slice.',1],
  ['Party','7:00 – 9:00 PM',U(19,0),U(21,0),'music','The dance floor opens.',1],
  ['Send-off','9:00 – 9:15 PM',U(21,0),U(21,15),'star','Help us leave in style.',1]];
+let OFF=0;const NOW=()=>Date.now()+OFF;
+const hhmm=ms=>{const d=new Date(ms-5*36e5),h=d.getUTCHours(),m=d.getUTCMinutes();return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+function dayOf(t){
+ const live=$('#live'),mo=$('#moments'),dir='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+ const show=t>=DAY+8*36e5&&t<END,after=t>=END&&t<END+30*864e5;
+ if(show){const now=EV.find(e=>t>=e[2]&&t<e[3]),nx=EV.find(e=>t<e[2]);const f=now||nx,pl=PLACES[f[6]];
+  const html=now?`<span class="lk"><i></i>Happening now</span><b>${now[0]}</b><span class="lt">until ${hhmm(now[3])} · ${pl.name}</span>${nx?`<span class="ln">Up next: <em>${nx[0]}</em> at ${hhmm(nx[2])}</span>`:''}`
+   :`<span class="lk"><i></i>Up next</span><b>${nx[0]}</b><span class="lt">at ${hhmm(nx[2])} · ${pl.name}</span>`;
+  const h2=html+`<span class="ld">${dir}Tap for directions</span>`;
+  if(live.dataset.h!==h2){live.innerHTML=h2;live.dataset.h=h2}
+  if(live.tagName!=='A'){const a=document.createElement('a');a.className='live';a.id='live';a.target='_blank';a.rel='noopener';a.setAttribute('aria-live','polite');live.replaceWith(a);return dayOf(t)}
+  live.href=mapUrl(pl);live.hidden=false}
+ else live.hidden=true;
+ const cam=/^https:/.test(LINKS.camera)?LINKS.camera:'#camera',pho=LINKS.photos||LINKS.camera,ext=u=>/^https:/.test(u)?' target="_blank" rel="noopener"':'';
+ let b=[];
+ if(show&&t<EV[0][3])b=[[mapUrl(PLACES[0]),'Directions to church'],['#schedule','Order of the day'],['#seat','Find your seat']];
+ else if(show)b=[['#seat','Find your seat'],[cam,'Grab the camera'],['#extras','Request a song']];
+ else if(after)b=[...(/^https:/.test(pho)?[[pho,'See the photos']]:[]),['#thanks','Read our thank-you'],['#extras','Leave us a note']];
+ const mh=b.map(([u,l])=>`<a class="btn" href="${esc(u)}"${ext(u)}>${l}</a>`).join('');
+ if(mo.dataset.h!==mh){mo.innerHTML=mh;mo.dataset.h=mh}
+ mo.hidden=!b.length;
+}
 function tick(){
- const t=Date.now();
+ const t=NOW();dayOf(t);
  let d=Math.max(0,START-t);
  const p=[864e5,36e5,6e4,1e3].map(u=>{const v=Math.floor(d/u);d-=v*u;return v});
  ['#cd','#ch','#cm','#cs'].forEach((s,i)=>$(s).textContent=i?String(p[i]).padStart(2,'0'):p[i]);
- if(t>=START){$('#count').hidden=true;$('#countLabel').textContent=t<END?'Today is the day. We are so glad you are here.':'Thank you for celebrating with us.';
-  if(t>=END+6*36e5){const c=$('.hero .cta');if(c){c.href='#thanks';c.firstChild.textContent='Read our thank-you '}}}
+ if(t>=START){$('#count').hidden=true;$('#countLabel').textContent=t<END?'Today is the day. We are so glad you are here.':'Thank you for celebrating with us.'}
  const onDay=t>=DAY&&t<END+36e5;
  let nextSet=false;
  const rows=EV.map(e=>{let c='',chip='';
@@ -544,25 +701,332 @@ function tick(){
  $('#today').textContent=onDay?'Live today. All times are Eastern.':'Sunday, January 10. All times are Eastern.';
 }
 tick();setInterval(tick,1000);
+/* preview-only control to test the wedding day; never shown on the live site */
+if(location.hostname!=='shaherissa.github.io'){
+ const T=[['Real time',0],['Wedding morning, 11:00 AM',U(11,0)],['Ceremony, 2:30 PM',U(14,30)],['Between, 3:45 PM',U(15,45)],['Cocktail hour, 4:20 PM',U(16,20)],['Dinner, 6:00 PM',U(18,0)],['Cake cutting, 6:50 PM',U(18,50)],['Party, 8:00 PM',U(20,0)],['Send-off, 9:05 PM',U(21,5)],['Next morning',U(33,0)]];
+ const d=document.createElement('div');d.className='daytest';d.innerHTML=`<span>Test the day</span><select aria-label="Pretend it is">${T.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select>`;
+ document.body.appendChild(d);d.querySelector('select').onchange=e=>{const v=T[e.target.value][1];OFF=v?v-Date.now():0;tick()};
+}
+
+/* ---------- disposable camera ---------- */
+const CAM={shots:12,key:'cam-used-v1',short:1440,long:1920,q:.88};   /* full-HD photos, sharp but light enough to send fast */
+const FILMS=[
+ {id:'none',name:'No filter',css:'none',plain:true},
+ {id:'disp',name:'Disposable',css:'contrast(1.08) saturate(1.18) sepia(.18) brightness(1.03)',m:[1.10,.05,0,0,1.0,.02,0,.02,.86],add:[14,6,-8],con:1.10,grain:18,leak:true,vig:.55},
+ {id:'gold',name:'Golden',css:'sepia(.45) saturate(1.25) brightness(1.05) contrast(1.02)',m:[1.12,.08,0,.03,1.0,0,0,.05,.72],add:[18,8,-14],con:1.04,grain:12,leak:true,vig:.45},
+ {id:'bw',name:'B&W',css:'grayscale(1) contrast(1.25) brightness(1.02)',bw:true,con:1.25,add:[4,4,4],grain:24,vig:.6},
+ {id:'fade',name:'Faded',css:'contrast(.88) saturate(.85) brightness(1.08) sepia(.12)',m:[.96,.04,0,0,1.0,.04,0,.06,.98],add:[22,20,26],con:.86,grain:14,vig:.35}];
+const FRAMES=[{id:'none',name:'None'},{id:'names',name:'Our names'},{id:'emblem',name:'Monogram'},{id:'pol',name:'Instant photo'}];
+let camFrame=FRAMES[0],camMode=null;const camEm=new Image();camEm.src='monogram.webp';
+let camPending=null,camFilm=FILMS[1],camStream=null,camFacing='environment';const camShots=[];
+const camUsed=()=>{try{return +localStorage.getItem(CAM.key)||0}catch(e){return 0}};
+const camSetUsed=n=>{try{localStorage.setItem(CAM.key,n)}catch(e){}};
+const camLeft=()=>Math.max(0,CAM.shots-camUsed());
+const CAM_TEST=location.hostname!=='shaherissa.github.io'||/test\.html$/.test(location.pathname);
+const UPLOAD_ON=()=>/^https:\/\/script\.google\.com\//.test(LINKS.upload||'');
+/* tiny IndexedDB queue so photos survive a closed tab until they are sent */
+const camDB=(()=>{let d;const open=()=>d||(d=new Promise((ok,no)=>{const r=indexedDB.open('ms-cam',2);r.onupgradeneeded=()=>{const db=r.result;for(const n of['q','roll'])if(!db.objectStoreNames.contains(n))db.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+ const tx=(mode,fn,n='q')=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction(n,mode),st=t.objectStore(n),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}));
+ return{put:v=>tx('readwrite',s=>s.put(v)),del:id=>tx('readwrite',s=>s.delete(id)),all:()=>tx('readonly',s=>s.getAll()),
+  rollPut:v=>tx('readwrite',s=>s.put(v),'roll'),rollAll:()=>tx('readonly',s=>s.getAll(),'roll')}})();   /* roll = the guest's own photos, kept on their phone so the Roll survives a reload */
+function camRender(){
+ const left=camLeft();$('#camLeft').innerHTML=`<b>${left}</b>left`;
+ $('#camIntro').textContent=`${CAM.shots} shots on your roll, just like the real thing. Every photo goes straight to Maria & Shaher.`;
+ $('#camTest').textContent=UPLOAD_ON()?'':'Test mode: photos stay on this phone until the upload link is connected.';
+ const s=[...camShots].reverse().find(x=>x.url);$('#camRoll').style.backgroundImage=s?`url(${s.url})`:'';$('#camRoll').textContent=s?'':'Roll';
+ $('#camShut').disabled=!left;
+}
+function camShow(on){
+ const v=$('#camera-view');v.hidden=!on;document.body.classList.toggle('camopen',on);
+ if(!on){if(camPending)camKeepNow();camStop();return}
+ camRender();const done=!camLeft();if(done)camStop();$('#camDone').hidden=!done;$('#camStart').hidden=done||!!camStream;$('#camLive').hidden=done||!camStream;
+}
+function camStop(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}}
+/* flash: the phone's real light where the browser allows it, a bright screen flash for selfies */
+let camFlashOn=false,camTrack=null,camCaps={};
+function camFlashSetup(){camTrack=camStream&&camStream.getVideoTracks()[0];try{camCaps=camTrack&&camTrack.getCapabilities?camTrack.getCapabilities():{}}catch(e){camCaps={}}
+ const b=$('#camFl');b.hidden=!(camCaps.torch||camFacing==='user');b.setAttribute('aria-pressed',camFlashOn);b.setAttribute('aria-label',camFlashOn?'Flash on':'Flash off')}
+const camWait=ms=>new Promise(r=>setTimeout(r,ms));
+async function camFlashFire(take){
+ if(!camFlashOn||$('#camFl').hidden)return take();
+ if(camFacing==='user'){const f=$('#camSFlash');f.classList.add('on');await camWait(320);try{return await take()}finally{f.classList.remove('on')}}
+ try{await camTrack.applyConstraints({advanced:[{torch:true}]});await camWait(450)}catch(e){}
+ try{return await take()}finally{camTrack.applyConstraints({advanced:[{torch:false}]}).catch(()=>{})}}
+/* tap to focus: ring where tapped; focus, exposure and white balance follow it where the phone supports it */
+let camFocusT=0;
+function camFocusAt(px,py){
+ const vf=$('.cam-vf'),ring=$('#camFocus');ring.hidden=true;void ring.offsetWidth;ring.style.left=px+'px';ring.style.top=py+'px';ring.hidden=false;
+ const vd=$('#camVideo'),vw=vd.videoWidth,vh=vd.videoHeight;if(!camTrack||!vw)return;
+ const rw=vf.clientWidth,rh=vf.clientHeight,k=Math.max(rw/vw,rh/vh),dw=vw*k,dh=vh*k;
+ let nx=(px-(rw-dw)/2)/dw,ny=(py-(rh-dh)/2)/dh;if(camFacing==='user')nx=1-nx;nx=Math.min(1,Math.max(0,nx));ny=Math.min(1,Math.max(0,ny));
+ const c=camCaps,a={},has=(m,v)=>Array.isArray(m)&&m.includes(v);
+ if('pointsOfInterest' in c||camTrack.getSettings&&'pointsOfInterest' in camTrack.getSettings())a.pointsOfInterest=[{x:nx,y:ny}];
+ if(has(c.focusMode,'single-shot'))a.focusMode='single-shot';else if(has(c.focusMode,'continuous'))a.focusMode='continuous';
+ if(has(c.exposureMode,'continuous'))a.exposureMode='continuous';
+ if(has(c.whiteBalanceMode,'continuous'))a.whiteBalanceMode='continuous';
+ if(!Object.keys(a).length)return;   /* phone handles focus and light on its own */
+ camTrack.applyConstraints({advanced:[a]}).catch(()=>{});
+ clearTimeout(camFocusT);if(a.focusMode==='single-shot')camFocusT=setTimeout(()=>camTrack&&camTrack.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{}),5000)}
+async function camStart(){
+ camStop();camWake();
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('none');
+  camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:camFacing},width:{ideal:1920},height:{ideal:1440}},audio:false});
+  const vd=$('#camVideo'),gv=$('#camGhostV');vd.srcObject=camStream;gv.srcObject=camStream;vd.classList.toggle('mirror',camFacing==='user');gv.classList.toggle('mirror',camFacing==='user');await vd.play().catch(()=>{});gv.play().catch(()=>{});
+  $('#camStart').hidden=true;$('#camLive').hidden=false;camStill(null);camRender();camFlashSetup();
+ }catch(e){camStream=null;$('#camStart').hidden=true;$('#camLive').hidden=false;camStill(null);camRender();$('#camFile').click()}   /* no live camera (blocked or in-app browser): use the phone's own camera */
+}
+const ovHTML=k=>k==='names'?`<div class="nm">Maria &amp; Shaher<small>01 · 10 · 27</small></div>`:k==='emblem'?`<img class="em" src="monogram.webp" alt="">`:k==='pol'?`<div class="pb"><img src="monogram.webp" alt=""><span>Maria &amp; Shaher<br><small>01 · 10 · 27</small></span></div>`:'';
+function camPaintOv(el,fr){el.className='cam-ov'+(fr.id==='pol'?' pol':'');el.innerHTML=ovHTML(fr.id)}
+function camFilters(){
+ document.querySelectorAll('.cam-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===camMode));
+ const L=camMode==='film'?FILMS:FRAMES,cur=camMode==='film'?camFilm:camFrame;$('#camPick').hidden=!camMode;
+ if(camMode)$('#camPickDots').innerHTML=L.map((f,i)=>`<button type="button" role="radio" aria-checked="${f===cur}" aria-label="${esc(f.name)}" data-i="${i}"><i></i></button>`).join('');
+ camPaintOv($('#camOv'),camFrame);$('#camOv').style.transform='';$('#camOv2').hidden=true;
+ $('#camVideo').style.filter=camFilm.css;$('#camStill').style.filter=camFilm.css;
+ 
+}
+/* review: the photo just taken (or picked) waits here so guests can try films and touches before keeping it */
+let camDev=null;
+function camStill(file,bm,kept){const im=$('#camStill');if(im.src)URL.revokeObjectURL(im.src);if(!kept&&camPending&&camPending!==bm){if(camDev&&camDev.bm===camPending)camDev=null;camFree(camPending)}
+ const on=!!file;camPending=on?bm:null;
+ if(on){im.src=URL.createObjectURL(file);im.hidden=false;$('#camPh').hidden=true;$('#camStatus').textContent='Add a filter or keepsake touch, then keep it.'}
+ else{im.removeAttribute('src');im.hidden=true;$('#camPh').hidden=!!camStream}
+ $('#camReview').hidden=!on;$('#camBar').hidden=on;$('#camFl').classList.toggle('rv',on);
+}
+/* developing (film look, keepsake, JPEG) happens one photo at a time, only while the guest isn't tapping,
+   so the shutter and buttons always answer at once. Canvases are freed right after use: iPhones have a
+   small canvas memory budget and return empty images once it is used up. */
+const camFree=c=>{try{if(c&&c.getContext){c.width=0;c.height=0}else if(c&&c.close)c.close()}catch(e){}};
+const camIdle=()=>new Promise(r=>setTimeout(r,0));
+let camLastTap=0;document.addEventListener('pointerdown',()=>{camLastTap=performance.now()},true);
+function camDevFor(bm,film,frame){const key=film.id+'|'+frame.id;if(camDev&&camDev.bm===bm&&camDev.key===key)return camDev.p;
+ const d={bm,key,blob:null};d.p=camDevelop(bm,film,frame).then(b=>(d.blob=b));camDev=d;return d.p}
+function camDevelopPending(){return camDevFor(camPending,camFilm,camFrame)}
+function camDevReady(){const key=camFilm.id+'|'+camFrame.id;return camDev&&camDev.bm===camPending&&camDev.key===key?camDev.blob:null}
+async function camSaveBlob(blob){const f=new File([blob],'maria-and-shaher.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='maria-and-shaher.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+/* the film look, pixel by pixel (same result on every phone) */
+function camFxRun(d,W,H,f){
+ const cx=W/2,cy=H/2,k2=(f.vig||0)/(cx*cx+cy*cy),m=f.m,a=f.add||[0,0,0],con=f.con||1,g=f.grain||0;
+ let seed=12345;const rnd=()=>((seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff)-.5;
+ for(let y=0;y<H;y++){const dy2=(y-cy)*(y-cy);for(let X=0;X<W;X++){const i=(y*W+X)*4;let R=d[i],G=d[i+1],B=d[i+2];
+  if(f.bw){const l=.3*R+.59*G+.11*B;R=G=B=l}else if(m){const r0=R,g0=G,b0=B;R=m[0]*r0+m[1]*g0+m[2]*b0;G=m[3]*r0+m[4]*g0+m[5]*b0;B=m[6]*r0+m[7]*g0+m[8]*b0}
+  R=(R-128)*con+128+a[0];G=(G-128)*con+128+a[1];B=(B-128)*con+128+a[2];
+  const v=1-k2*((X-cx)*(X-cx)+dy2),n=g?rnd()*g:0;
+  d[i]=R*v+n;d[i+1]=G*v+n;d[i+2]=B*v+n}}
+ return d}
+/* background worker: film look and, if the browser can't make a JPEG itself, a backup JPEG encoder */
+const camW=(()=>{let w=null,n=0;const wait=new Map(),enc=new URL('cam-jpeg.js',location.href).href;
+ try{w=new Worker(URL.createObjectURL(new Blob([`var Buffer;try{importScripts(${JSON.stringify(enc)})}catch(e){}
+const fx=${camFxRun};
+onmessage=e=>{const m=e.data;try{if(m.op==='fx'){fx(m.d,m.W,m.H,m.f);postMessage({id:m.id,d:m.d},[m.d.buffer])}
+ else{const r=encode({data:m.d,width:m.W,height:m.H},m.q);postMessage({id:m.id,d:r.data},[r.data.buffer])}}catch(err){postMessage({id:m.id,err:String(err)})}}`],{type:'text/javascript'})));
+  w.onmessage=e=>{const r=wait.get(e.data.id);if(r){wait.delete(e.data.id);r(e.data.err?null:e.data.d)}};
+  w.onerror=()=>{w=null;const rs=[...wait.values()];wait.clear();rs.forEach(r=>r(null))}}catch(e){w=null}
+ /* resolves with the result, or null if the worker is unavailable or failed (the data sent is then gone) */
+ return(msg)=>new Promise(ok=>{if(!w)return ok(null);const id=++n,t=setTimeout(()=>{if(wait.delete(id))ok(null)},20000);
+  wait.set(id,r=>{clearTimeout(t);ok(r)});try{w.postMessage({...msg,id},[msg.d.buffer])}catch(e){wait.delete(id);clearTimeout(t);ok(null)}})})();
+/* one reusable drawing canvas instead of a new one per photo: iPhones have a small canvas memory budget */
+let camCv=null;
+function camCanvas(W,H){if(!camCv)camCv=document.createElement('canvas');camCv.width=W;camCv.height=H;const x=camCv.getContext('2d');if(!x)throw new Error('canvas unavailable');return[camCv,x]}
+const camRelease=()=>{if(camCv){camCv.width=1;camCv.height=1}};
+const camBad=b=>!b||b.size<1000;
+async function camIsJpeg(b){if(camBad(b))return false;const h=new Uint8Array(await b.slice(0,2).arrayBuffer());return h[0]===0xFF&&h[1]===0xD8}
+/* canvas to checked JPEG: the browser's own encoder first, then toDataURL, then the backup encoder in the worker */
+async function camJpeg(c,x,W,H,steps){
+ let b=await new Promise(ok=>{try{c.toBlob(ok,'image/jpeg',CAM.q)}catch(e){ok(null)}});
+ if(await camIsJpeg(b))return b;steps.push('toBlob '+(b?b.size+'B':'null'));
+ try{const u=c.toDataURL('image/jpeg',CAM.q);if(u.startsWith('data:image/jpeg')&&u.length>1400){const s=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);b=new Blob([a],{type:'image/jpeg'});if(await camIsJpeg(b))return b}steps.push('toDataURL '+u.length)}catch(e){steps.push('toDataURL '+e.name)}
+ try{const px=x.getImageData(0,0,W,H).data;const out=await camW({op:'enc',d:px,W,H,q:Math.round(CAM.q*100)});if(out){b=new Blob([out],{type:'image/jpeg'});if(await camIsJpeg(b))return b}steps.push('backup encoder failed')}catch(e){steps.push('pixels '+e.name)}
+ return null}
+/* one photo at a time on the shared canvas */
+let camLock=Promise.resolve();
+function camDevelop(src,film,frame){const p=camLock.then(()=>camDevelop1(src,film,frame));camLock=p.catch(()=>{});return p}
+async function camDevelop1(src,film,frame,scale=1){
+ const steps=[],sw=src.width,sh=src.height,land=sw>sh,W=Math.round((land?CAM.long:CAM.short)*scale),H=Math.round((land?CAM.short:CAM.long)*scale);
+ if(!sw||!sh)throw new Error('photo source is empty');
+ const pol=frame.id==='pol',b=pol?Math.round(W*.05):0,bb=pol?Math.round(W*.26):0,OW=W+2*b,OH=H+(pol?b+bb:0);
+ const[c,x]=camCanvas(OW,OH);
+ if(pol){x.fillStyle='#f8f1e2';x.fillRect(0,0,OW,OH)}
+ const r=Math.max(W/sw,H/sh),dw=sw*r,dh=sh*r;x.save();x.beginPath();x.rect(b,b,W,H);x.clip();x.imageSmoothingQuality='high';x.drawImage(src,b+(W-dw)/2,b+(H-dh)/2,dw,dh);
+ if(!film.plain){await camIdle();const fp={bw:film.bw,m:film.m,add:film.add,con:film.con,grain:film.grain,vig:film.vig};
+  let px=x.getImageData(b,b,W,H).data,out=await camW({op:'fx',d:px,W,H,f:fp});
+  if(!out){px=x.getImageData(b,b,W,H).data;out=camFxRun(px,W,H,fp)}   /* no worker: do it here */
+  await camIdle();x.putImageData(new ImageData(new Uint8ClampedArray(out.buffer),W,H),b,b);
+  if(film.leak){const lx=b+(Math.random()<.5?0:W),ly=b+Math.random()*H*.6,lg=x.createRadialGradient(lx,ly,0,lx,ly,W*.55);lg.addColorStop(0,'rgba(255,120,40,.55)');lg.addColorStop(.5,'rgba(255,170,60,.18)');lg.addColorStop(1,'rgba(255,170,60,0)');x.globalCompositeOperation='screen';x.fillStyle=lg;x.fillRect(b,b,W,H);x.globalCompositeOperation='source-over'}}
+ x.restore();
+ await camFrameDraw(x,W,H,frame,b,bb,OW);await camIdle();
+ const blob=await camJpeg(c,x,OW,OH,steps);
+ if(blob)return blob;
+ camRelease();if(scale>.55)return camDevelop1(src,film,frame,scale*.7);   /* low on memory: a slightly smaller photo beats no photo */
+ throw new Error('could not make the photo ('+steps.join(', ')+')')}
+async function camFrameDraw(x,W,H,frame,b,bb,OW){
+ const k=frame.id,em=camEm.complete&&camEm.naturalWidth?camEm:null,D='0 1  ·  1 0  ·  2 7';
+ try{await Promise.all([document.fonts.load(`80px "Pinyon Script"`),document.fonts.load(`30px Cinzel`)])}catch(e){}
+ if(k==='names'){const g=x.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=g;x.fillRect(0,H*.72,W,H*.28);
+  const fs=Math.round(W*.085);x.textAlign='center';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=fs*.3;x.font=`400 ${fs}px "Pinyon Script",cursive`;x.fillText('Maria & Shaher',W/2,H-fs*.95);
+  x.font=`400 ${Math.round(fs*.3)}px Cinzel,serif`;x.fillText(D,W/2,H-fs*.42);x.shadowBlur=0}
+ else if(k==='emblem'&&em){const s=W*.26;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=s*.06;x.drawImage(em,W-s-W*.035,H-s-W*.035,s,s);x.shadowBlur=0}
+ else if(k==='pol'){   /* instant photo: big monogram on the left, big names with the date centered under them */
+  x.strokeStyle='rgba(160,138,92,.45)';x.lineWidth=2;x.strokeRect(b,b,W,H);
+  const cy=H+b+bb/2,es=em?bb*.84:0,gap=em?bb*.12:0;let fs=Math.round(bb*.36);x.font=`400 ${fs}px "Pinyon Script",cursive`;let tw=x.measureText('Maria & Shaher').width;
+  const maxW=OW*.9-es-gap;if(tw>maxW){fs=Math.floor(fs*maxW/tw);x.font=`400 ${fs}px "Pinyon Script",cursive`;tw=x.measureText('Maria & Shaher').width}
+  const x0=(OW-(es+gap+tw))/2,tx=x0+es+gap+tw/2;
+  if(em)x.drawImage(em,x0,cy-es/2,es,es);
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#3a2b22';x.fillText('Maria & Shaher',tx,cy-fs*.22);
+  x.fillStyle='#86704a';x.font=`400 ${Math.round(fs*.34)}px Cinzel,serif`;x.fillText(D,tx,cy+fs*.58);x.textBaseline='alphabetic'}
+}
+/* Keep: counted and ready for the next shot instantly; the photo develops in the queue */
+let camDeveloping=0;const camJobs=[];let camJobOn=false;
+function camKeepNow(){
+ if(!camPending)return;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),name=($('#camName').value||'').trim();
+ try{localStorage.setItem('cam-name',name)}catch(e){}
+ const shot={id,url:'',ts:Date.now(),sent:UPLOAD_ON()?false:null},ready=camDevReady();
+ camJobs.push({shot,name,bm:camPending,film:camFilm,frame:camFrame,ready});camShots.push(shot);camSetUsed(camUsed()+1);camDeveloping++;
+ camDev=null;camPending=null;camStill(null,null,true);$('#camStatus').textContent='';camRender();camUpStatus();camKeptAt=performance.now();
+ setTimeout(camPump,0);
+ if(!camLeft())setTimeout(()=>camShow(true),900);
+}
+let camKeptAt=0;
+async function camPump(){
+ if(camJobOn||!camJobs.length)return;
+ if(performance.now()-camLastTap<900){setTimeout(camPump,350);return}   /* wait for a pause in tapping */
+ camJobOn=true;const j=camJobs.shift();
+ try{const blob=j.ready||await camDevelop(j.bm,j.film,j.frame);
+  j.shot.url=URL.createObjectURL(blob);camRender();
+  const data=await b64(blob);
+  if(isJpeg(data)){camIDB(()=>camDB.rollPut({id:j.shot.id,data,ts:j.shot.ts}));if(UPLOAD_ON())camQueue({id:j.shot.id,name:j.name,data,ts:Date.now()})}
+  else{camWhy='photo came out empty';console.warn('camera: not a jpeg after develop')}}
+ catch(e){console.warn('camera: develop failed',e);camWhy=String(e&&e.message||e)}
+ finally{if(camDev&&camDev.bm===j.bm)camDev=null;if(j.bm!==camPending)camFree(j.bm);camDeveloping--;camJobOn=false;if(!camJobs.length)camRelease();camUpStatus();setTimeout(camPump,0)}
+}
+const b64=async blob=>{if(!blob)return'';try{const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}catch(e){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ok('');r.readAsDataURL(blob)})}};
+const isJpeg=d=>typeof d==='string'&&d.startsWith('/9j/');
+/* sending: photos wait in memory (and in the phone's storage, in case the page closes) and go out 2 at a time */
+const camOut=new Map(),camFly=new Set();let camHold=0,camRetryT=0,camSentN=0,camWhy='';
+const camIDB=fn=>Promise.race([fn(),new Promise((_,no)=>setTimeout(()=>no(new Error('storage timeout')),2500))]).catch(()=>null);
+function camQueue(it){camOut.set(it.id,it);camIDB(()=>camDB.put(it));camHold=0;camSend()}
+function camUpStatus(){
+ const n=camOut.size+camDeveloping,el=$('#camUp');$('#camRoll').classList.toggle('up',n>0);
+ el.classList.toggle('busy',n>0&&!camWhy);el.classList.toggle('bad',!!camWhy&&n>0);
+ el.textContent=camWhy&&n?(CAM_TEST?`Upload problem (test info): ${camWhy}`:'No signal right now. Your photos are safe on this phone and will send automatically.')
+  :n?(n>1?`Sending ${n} photos to Maria & Shaher…`:'Sending your photo to Maria & Shaher…')
+  :camSentN?(camSentN>1?`All ${camSentN} photos sent to Maria & Shaher ✓`:'Sent to Maria & Shaher ✓'):''}
+async function camUp(it){
+ const body=JSON.stringify({id:it.id,name:it.name,data:it.data}),opt={method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'}};let ok=false,why='';
+ const ac=window.AbortController?new AbortController():null,t=ac&&setTimeout(()=>ac.abort(),60000);
+ try{const r=await fetch(LINKS.upload,{...opt,signal:ac&&ac.signal});const j=await r.json().catch(()=>({ok:r.ok}));ok=r.ok&&j.ok!==false;if(!ok)why=j.error||('HTTP '+r.status)}
+ catch(e){why=String(e&&e.name==='AbortError'?'timed out':(e&&e.message||e));
+  if(e&&e.name!=='AbortError'){try{await fetch(LINKS.upload,{...opt,mode:'no-cors'});ok=true}catch(e2){why+=' / '+(e2&&e2.message||e2)}}}   /* some browsers block reading the reply: send blind */
+ clearTimeout(t);
+ if(ok){camWhy='';camSentN++;camOut.delete(it.id);camIDB(()=>camDB.del(it.id));const s=camShots.find(x=>x.id===it.id);if(s)s.sent=true}
+ else{console.warn('camera upload failed:',why);camWhy=why;camHold=Date.now()+10000;clearTimeout(camRetryT);camRetryT=setTimeout(camSend,10000)}
+}
+function camSend(){
+ if(!UPLOAD_ON()||Date.now()<camHold)return;
+ for(const it of camOut.values()){if(camFly.size>=2)break;if(camFly.has(it.id))continue;
+  camFly.add(it.id);camUp(it).finally(()=>{camFly.delete(it.id);camUpStatus();camSend()})}
+ camUpStatus();
+}
+/* photos left over from an earlier visit (page closed before they sent) */
+const camB64Blob=d=>{const s=atob(d),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})};
+async function camRollLoad(){
+ const list=(await camIDB(()=>camDB.rollAll()))||[],pend=(await camIDB(()=>camDB.all()))||[],wait=new Set(pend.map(x=>x.id));
+ list.sort((a,b)=>a.ts-b.ts);const old=[];
+ for(const it of list){if(!isJpeg(it.data)||camShots.some(x=>x.id===it.id))continue;old.push({id:it.id,ts:it.ts,url:URL.createObjectURL(camB64Blob(it.data)),sent:UPLOAD_ON()?!wait.has(it.id):null});await camIdle()}
+ camShots.unshift(...old);camRender()}
+function camResume(){camRollLoad().catch(()=>{});camIDB(()=>camDB.all()).then(list=>{for(const it of list||[]){if(!isJpeg(it.data)){camIDB(()=>camDB.del(it.id));continue}if(!camOut.has(it.id))camOut.set(it.id,it)}camSend()})}
+let camWarm=false;function camWake(){if(camWarm||!UPLOAD_ON())return;camWarm=true;fetch(LINKS.upload,{mode:'no-cors'}).catch(()=>{})}   /* wakes Google's script so the first photo sends faster */
+function camGrid(){const S=camShots.filter(s=>s.url);$('#camGrid').innerHTML=S.length?S.map((s,i)=>`<a href="${s.url}" download="maria-shaher-${i+1}.jpg"><img src="${s.url}" alt="Photo ${i+1}">${s.sent===false?'<i>sending</i>':''}</a>`).join(''):'<p>No photos yet. Go take some!</p>'}
+{
+ /* test copies only (Claude preview, test.html): a button to reload the roll; never on the guests' site */
+ if(location.hostname!=='shaherissa.github.io'||/test\.html$/.test(location.pathname))document.querySelectorAll('.cam-reset').forEach(b=>{b.hidden=false;b.onclick=()=>{camSetUsed(0);$('#camStatus').textContent='New roll loaded: 12 shots.';camShow(true);if(!camStream){$('#camStart').hidden=false;$('#camLive').hidden=true}}});
+ try{$('#camName').value=localStorage.getItem('cam-name')||''}catch(e){}
+ camFilters();
+ $('#camGo').onclick=camStart;
+ const list=()=>camMode==='film'?FILMS:FRAMES,curI=()=>list().indexOf(camMode==='film'?camFilm:camFrame);
+ const setI=i=>{const L=list();if(camMode==='film')camFilm=L[i];else camFrame=L[i]};
+ const ease='cubic-bezier(.2,.8,.2,1)';
+ let drag=null;
+ const ghost=()=>$('#camStill').hidden?$('#camGhostV'):$('#camGhostI');
+ function dragPaint(dx){const vf=$('.cam-vf'),W=vf.clientWidth,L=list(),n=(curI()+(dx<0?1:-1)+L.length)%L.length;
+  if(camMode==='film'){const g=ghost();if(g.tagName==='IMG'&&g.src!==$('#camStill').src)g.src=$('#camStill').src;g.style.filter=L[n].css;g.classList.add('on');
+   g.style.clipPath=dx<0?`inset(0 0 0 ${Math.max(0,W+dx)}px)`:`inset(0 ${Math.max(0,W-dx)}px 0 0)`}
+  else{const o2=$('#camOv2');if(drag.n!==n){camPaintOv(o2,L[n]);drag.n=n}o2.hidden=false;$('#camOv').style.transform=`translateX(${dx}px)`;o2.style.transform=`translateX(${dx+(dx<0?W:-W)}px)`}
+  drag.target=n}
+ function dragEnd(commit,dx){const W=$('.cam-vf').clientWidth,d=dx<0?-1:1,dur=260;
+  if(commit&&drag&&drag.target!=null)setI(drag.target);   /* the choice counts right away, even mid-animation */
+  if(camMode==='film'){const g=ghost(),from=g.style.clipPath,to=commit?'inset(0 0 0 0)':(d<0?'inset(0 0 0 100%)':'inset(0 100% 0 0)');
+   const fin=()=>{if(commit)camFilters();g.classList.remove('on');g.style.clipPath=''};
+   g.animate([{clipPath:from},{clipPath:to}],{duration:dur,easing:ease}).onfinish=fin}
+  else{const o=$('#camOv'),o2=$('#camOv2'),end=commit?d*W:0;
+   o.animate([{transform:`translateX(${dx}px)`},{transform:`translateX(${end}px)`}],{duration:dur,easing:ease});
+   o2.animate([{transform:`translateX(${dx-d*W}px)`},{transform:`translateX(${end-d*W}px)`}],{duration:dur,easing:ease}).onfinish=()=>camFilters()}
+ }
+ function jump(i){if(!camMode||i===curI())return;const d=i>curI()?-1:1,W=$('.cam-vf').clientWidth;drag={n:null,target:i};
+  if(camMode==='film'){const g=ghost();if(g.tagName==='IMG')g.src=$('#camStill').src;g.style.filter=list()[i].css;g.classList.add('on');g.style.clipPath=d<0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'}
+  else{const o2=$('#camOv2');camPaintOv(o2,list()[i]);o2.hidden=false;o2.style.transform=`translateX(${-d*W}px)`}
+  dragEnd(true,d*1)}
+ document.querySelector('.cam-modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;camMode=camMode===b.dataset.mode?null:b.dataset.mode;camFilters();
+  if(camMode){const h=$('#camHint');h.hidden=false;h.style.animation='none';void h.offsetWidth;h.style.animation=''}};
+ $('#camPick').onclick=e=>{const b=e.target.closest('[data-i]');if(b)jump(+b.dataset.i)};
+ {const vf=$('.cam-vf');let sx=0,sy=0,down=false,t0=0;
+  vf.addEventListener('pointerdown',e=>{if(e.target.closest('.cam-pick,button'))return;down=true;sx=e.clientX;sy=e.clientY;t0=performance.now();drag=null});
+  vf.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+   if(!drag){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;if(!camMode){camMode='film';camFilters()}drag={n:null,target:null};try{vf.setPointerCapture(e.pointerId)}catch(x){}}
+   e.preventDefault();dragPaint(dx)});
+  const up=e=>{if(!down)return;down=false;if(!drag){if(e.type==='pointerup'&&camStream&&!camPending&&Math.hypot(e.clientX-sx,e.clientY-sy)<10){const r=vf.getBoundingClientRect();camFocusAt(e.clientX-r.left,e.clientY-r.top)}return}const dx=e.clientX-sx,W=vf.clientWidth,v=Math.abs(dx)/Math.max(1,performance.now()-t0);
+   dragEnd(e.type==='pointerup'&&(Math.abs(dx)>W*.22||v>.5),dx)};
+  vf.addEventListener('pointerup',up);vf.addEventListener('pointercancel',up)}
+ $('#camFlip').onclick=()=>{if(!camStream){camStill(null);$('#camFile').click();return}camFacing=camFacing==='user'?'environment':'user';camStart()};
+ let camShooting=false;
+ $('#camShut').onclick=async()=>{
+  if(!camLeft()||performance.now()-camKeptAt<250)return;   /* a double-tap on Keep shouldn't fire the shutter */const vd=$('#camVideo');
+  if(!camStream||!vd.videoWidth){$('#camFile').click();return}
+  if(camShooting)return;camShooting=true;navigator.vibrate?.(25);
+  try{await camFlashFire(async()=>{const fl=$('#camFlash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+  const PW=CAM.short,PH=CAM.long,c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d'),sw=vd.videoWidth,sh=vd.videoHeight,r=Math.max(PW/sw,PH/sh);
+  x.imageSmoothingQuality='high';if(camFacing==='user'){x.translate(PW,0);x.scale(-1,1)}x.drawImage(vd,(PW-sw*r)/2,(PH-sh*r)/2,sw*r,sh*r);
+  const pv=document.createElement('canvas');pv.width=540;pv.height=720;pv.getContext('2d').drawImage(c,0,0,540,720);
+  const raw=await new Promise(ok=>pv.toBlob(ok,'image/jpeg',.8));camFree(pv);camStill(raw,c)})}finally{camShooting=false}
+ };
+ /* open a picked photo: createImageBitmap where available, a plain <img> on older phones */
+ const camDecode=f=>(window.createImageBitmap?createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f)):Promise.reject()).catch(()=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>ok(im);im.onerror=no;im.src=u}));
+ $('#camFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camLeft())return;
+  try{const bm=await camDecode(f);
+   if($('#camLive').hidden){$('#camStart').hidden=true;$('#camLive').hidden=false}camStill(f,bm)}
+  catch(x){$('#camStatus').textContent='That photo could not be opened. Please try again.'}};
+ $('#camFl').onclick=()=>{camFlashOn=!camFlashOn;camFlashSetup()};
+ $('#camKeepBtn').onclick=()=>{camKeepNow();
+  if(!camStream&&camLeft())$('#camPh').hidden=false};
+ $('#camRetake').onclick=()=>{camStill(null);$('#camStatus').textContent='';if(!camStream)$('#camFile').click()};
+ $('#camSave').onclick=async()=>{if(!camPending)return;const ready=camDevReady();
+  if(ready){camSaveBlob(ready);return}
+  $('#camStatus').textContent='Getting your photo ready…';await camDevelopPending();$('#camStatus').textContent='Ready. Tap Save again.'};
+ $('#camRoll').onclick=()=>{camGrid();$('#camSheet').hidden=false};
+ $('#camSheetX').onclick=()=>$('#camSheet').hidden=true;
+ $('#camSheet').onclick=e=>{if(e.target.id==='camSheet')$('#camSheet').hidden=true};
+ addEventListener('online',()=>{camHold=0;camSend()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)camSend()});
+ camResume();
+}
 
 /* routing */
 function route(){
  const h=location.hash.slice(1);
- const seat=h==='seat',thx=h==='thanks';
+ const seat=h==='seat',thx=h==='thanks';camShow(h==='camera');
  $('#home-view').hidden=seat||thx;$('#seat-view').hidden=!seat;$('#thanks-view').hidden=!thx;
  /* each tab is its own page: show only that part of the home view */
- const part=h==='where'?'schedule':['schedule','registry','menu','extras'].includes(h)?h:'home';
+ const part=h==='where'?'schedule':h==='camera'?'extras':['schedule','registry','menu','extras'].includes(h)?h:'home';
  const SHOW={home:['explore'],schedule:['schedule','where'],registry:['registry'],menu:['menu'],extras:['extras']}[part];
  $('#home').hidden=part!=='home';
  document.querySelectorAll('#home-view>section.band').forEach(sec=>sec.hidden=!SHOW.includes(sec.id));
  document.title=({schedule:'Schedule',registry:'Registry',menu:'Menu',extras:'Celebrate',seat:'Find your seat',thanks:'Thank you'}[seat?'seat':thx?'thanks':part]||'')+(part==='home'&&!seat&&!thx?'':' · ')+'Maria & Shaher';
- requestAnimationFrame(()=>window.scrollTo(0,0));
- if(thx){window.scrollTo(0,0)}
+ window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));
  const cur=seat?'seat':thx?'thanks':part;
  document.querySelectorAll('nav a.tab').forEach(a=>{const on=a.dataset.v===cur;a.classList.toggle('on',on);if(on){const t=$('#tabs');t.scrollLeft=a.offsetLeft-t.offsetLeft-t.clientWidth/2+a.offsetWidth/2}});
- if(thx){}
- else if(seat){window.scrollTo(0,0);drawMap(false)}
- else window.scrollTo(0,0);
+ if(seat)drawMap(false);
 }
 addEventListener('hashchange',route);
 
