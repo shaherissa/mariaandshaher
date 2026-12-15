@@ -16,17 +16,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---sageD:#574638;--sageM:#7c6a58;--sage:#c8bfb0;--mist:light-dark(#e8dfd0,#2e2520);
---bg:light-dark(#eeede8,#201914);--card:light-dark(#f8f7f3,#2a211b);--ink:light-dark(#3a2b22,#efe7da);--soft:light-dark(#574638,#c4b6a4);
---gold:#a08a5c;--goldL:#c9b48a;--goldT:light-dark(#86704a,#c9b48a);
+--sageD:#574638;--sageM:#7c6a58;--sage:#c8bfb0;--mist:#e8dfd0;
+--bg:#eeede8;--card:#f8f7f3;--ink:#3a2b22;--soft:#574638;
+--gold:#a08a5c;--goldL:#c9b48a;--goldT:#86704a;
 --gilt:linear-gradient(120deg,#8f7a4f,#cdb98f 50%,#a08a5c);
---h1:light-dark(#fbf7f0,#3a2d24);--h2:light-dark(#eadfcc,#1c1612);--blush:#e3bfb0;--blushL:#f3e2d9;--rose:#c4907f;--leaf:#9ba387;--leafL:#bfc5ab;
+--h1:#fbf7f0;--h2:#eadfcc;
 --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
---line:light-dark(#dcd6c9,#3d3229);--shadow:0 10px 30px light-dark(#3a2b2214,#0005)}
+--line:#dcd6c9;--shadow:0 10px 30px #3a2b2214}
+@supports (color:light-dark(#000,#fff)){:root{--mist:light-dark(#e8dfd0,#2e2520);--bg:light-dark(#eeede8,#201914);--card:light-dark(#f8f7f3,#2a211b);--ink:light-dark(#3a2b22,#efe7da);--soft:light-dark(#574638,#c4b6a4);--goldT:light-dark(#86704a,#c9b48a);--h1:light-dark(#fbf7f0,#3a2d24);--h2:light-dark(#eadfcc,#1c1612);--line:light-dark(#dcd6c9,#3d3229);--shadow:0 10px 30px light-dark(#3a2b2214,#0005)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--paper),var(--bg);color:var(--ink);font:400 17.5px/1.6 "EB Garamond",Georgia,serif;color:var(--soft);overflow-x:clip}
+body{margin:0;background:var(--paper),var(--bg);color:var(--ink);font:400 17.5px/1.6 "EB Garamond",Georgia,serif;color:var(--soft);overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--ink);line-height:1.05;margin:0}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
@@ -34,7 +35,7 @@ button{font:inherit;cursor:pointer}
 .gilt{background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent}
 .amp{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold);padding:0 .12em}
 
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
 nav .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}
 nav .tabs::-webkit-scrollbar{display:none}
@@ -46,18 +47,18 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 @media(max-width:420px){nav a.tab{padding:10px 8px;font-size:14px}nav .mono{font-size:19px}}
 
 .hero{position:relative;background:radial-gradient(110% 90% at 50% 0%,var(--h1) 0%,var(--h2) 100%);color:var(--ink);text-align:center;padding:44px 16px 58px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:14px;border:1px solid #a08a5c73;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;pointer-events:none}
 .crest{width:min(190px,48vw);margin:0 auto 10px;display:block}
 .hero .names{font-size:clamp(52px,13vw,104px);font-weight:400;letter-spacing:-.01em;line-height:1}
 .hero .date{font:italic 400 clamp(21px,4.8vw,27px)/1.2 "Instrument Serif",serif;color:var(--goldT);margin-top:12px}
 .hero .sub{color:var(--soft);margin:4px 0 0;font-size:17px}
-.live{display:block;max-width:440px;margin:22px auto 0;padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);box-shadow:0 10px 28px #3a2b2214;text-decoration:none;color:var(--ink);text-align:center}
+.live{display:block;max-width:440px;margin:22px auto 0;padding:18px 20px;border-radius:16px;background:var(--card);background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid #a08a5c7f;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);box-shadow:0 10px 28px #3a2b2214;text-decoration:none;color:var(--ink);text-align:center}
 .live .lk{display:inline-flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldT)}
 .live .lk i{width:8px;height:8px;border-radius:50%;background:#c9a55a;box-shadow:0 0 0 0 #c9a55a88;animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px #c9a55a00}100%{box-shadow:0 0 0 0 #c9a55a00}}
 .live b{display:block;font:400 clamp(30px,8vw,38px)/1.1 "Instrument Serif",serif;margin:6px 0 2px}
 .live .lt{color:var(--soft);font-size:16px}
-.live .ln{display:block;margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent);font-size:16px;color:var(--soft)}
+.live .ln{display:block;margin-top:12px;padding-top:12px;border-top:1px solid #a08a5c4c;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent);font-size:16px;color:var(--soft)}
 .live .ln em{font-style:normal;color:var(--ink)}
 .live .ld{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:14px;color:var(--goldT)}
 .live .ld svg{width:14px;height:14px}
@@ -107,13 +108,12 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .cam-ov .pb{position:absolute;left:0;right:0;bottom:8px;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:#3a2b22;font:400 22px/1 "Pinyon Script",cursive}
 .cam-ov .pb img{height:40px}
 .cam-ov .pb small{font:400 10px Cinzel,serif;letter-spacing:.2em;color:#86704a}
-.cam-stamp{position:absolute;right:14px;bottom:12px;font:700 17px/1 "Courier New",monospace;color:#ff9a3c;text-shadow:0 0 6px #ff6a00aa;letter-spacing:.06em;pointer-events:none}
 .cam-modes{display:flex;justify-content:center;gap:10px;width:100%;flex:none}
 .cam-modes button{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid #a08a5c88;background:#2a201a;color:#f3e6c4;font:400 15px "EB Garamond",serif;cursor:pointer}
 .cam-modes button svg{width:18px;height:18px}
 .cam-modes button[aria-pressed=true]{background:#f3e6c4;color:#2a201a;border-color:#f3e6c4}
 .cam-vf{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.cam-pick{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;background:#1e1611c7;backdrop-filter:blur(6px);color:#fff8e8;z-index:2}
+.cam-pick{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;background:#1e1611c7;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff8e8;z-index:2}
 .cam-pick[hidden],.cam-hint[hidden]{display:none}
 .cam-pick span{display:flex;justify-content:center;gap:2px}
 .cam-pick button{width:18px;height:20px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
@@ -126,17 +126,12 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .cam-sm svg{width:24px;height:24px}
 .cam-hint{position:absolute;left:0;right:0;top:50%;text-align:center;color:#fff;font-size:17px;text-shadow:0 2px 10px #000a;animation:hint 1.6s ease forwards;pointer-events:none}
 @keyframes hint{0%,60%{opacity:1}100%{opacity:0}}
-.cam-filters{display:flex;justify-content:safe center;gap:8px;overflow-x:auto;width:100%;max-width:560px;padding:2px 6px;box-sizing:border-box;scrollbar-width:none;flex:none}
-.cam-filters::-webkit-scrollbar{display:none}
-.cam-filters .lb{flex:none;align-self:center;font:400 11px Cinzel,serif;letter-spacing:.2em;color:#c9a55a;padding-right:2px}
-.cam-filters#camFrames button{padding:6px 12px;font-size:14px}
-@media(max-width:430px){.cam-filters .lb{display:none}.cam-filters button{padding:7px 12px}}
 .cam-live{justify-content:flex-start}
 .cam-bar{margin:0 auto}
-.cam-filters button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid #a08a5c88;background:#2a201a;color:#f3e6c4;font:400 15px "EB Garamond",serif;cursor:pointer}
-.cam-filters button[aria-checked=true]{background:#f3e6c4;color:#2a201a;border-color:#f3e6c4}
 .cam-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(100%,420px);flex:none}
-.cam-roll{justify-self:start;width:54px;height:54px;border-radius:12px;border:2px solid #f3e6c4aa;background:#2a201a center/cover;cursor:pointer;color:#f3e6c4;font-size:12px;padding:0}
+.cam-roll{justify-self:start;width:54px;height:54px;border-radius:12px;border:2px solid #f3e6c4aa;background:#2a201a center/cover;cursor:pointer;color:#f3e6c4;font-size:12px;padding:0;position:relative}
+.cam-roll.up::after{content:"";position:absolute;inset:-6px;border-radius:16px;border:2px solid transparent;border-top-color:#e8c977;border-right-color:#e8c977;animation:camspin 1s linear infinite}
+@keyframes camspin{to{transform:rotate(360deg)}}
 .cam-shut{width:78px;height:78px;border-radius:50%;border:4px solid #f3e6c4;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
 .cam-shut i{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd28a,#e07b2e);transition:transform .12s}
 .cam-shut:active i{transform:scale(.88)}
@@ -160,9 +155,6 @@ body.camopen{overflow:hidden}
 .count div{width:clamp(70px,20vw,98px);padding:12px 4px 10px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
 .count b{display:block;font:400 clamp(34px,9vw,50px)/1 "Instrument Serif",serif;color:var(--ink)}
 .count span{font-size:14px;color:var(--soft)}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:13px 28px;min-height:48px;border-radius:999px;background:var(--gold);color:#fbfaf6;font-weight:500;font-size:17px;text-decoration:none;box-shadow:0 8px 22px #3a2b2222;border:0}
-.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--goldL);opacity:0;animation:float 12s linear infinite}
-@keyframes float{0%{transform:translateY(30px);opacity:0}20%{opacity:.6}100%{transform:translateY(-320px);opacity:0}}
 
 section.band{padding:60px 16px;box-sizing:border-box}
 #home-view,#seat-view,#thanks-view{min-height:calc(100svh - 64px)}
@@ -170,19 +162,19 @@ section.band{padding:60px 16px;box-sizing:border-box}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px}}
 .tiles>.extra{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tile.big{grid-column:span 2;padding:28px 18px 24px;background:radial-gradient(120% 140% at 50% 0%,light-dark(#fbf6ea,#3a2d22),var(--card) 70%);outline-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.tile.big{grid-column:span 2;padding:28px 18px 24px;background:radial-gradient(120% 140% at 50% 0%,#fbf6ea,var(--card) 70%);background:radial-gradient(120% 140% at 50% 0%,light-dark(#fbf6ea,#3a2d22),var(--card) 70%);outline-color:#a08a5c8c;outline-color:color-mix(in srgb,var(--gold) 55%,transparent)}
 .tile.big .ic{width:58px;height:58px;background:var(--gilt);color:#fff}
 .tile.big .ic svg{width:27px;height:27px}
 .tile.big b{font-size:30px}
 .tile.big .tc{margin-top:10px;padding:9px 20px;border-radius:999px;background:var(--gilt);color:#fff;font-size:15px;box-shadow:0 6px 16px #a08a5c40}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px 12px 18px;background:var(--card);border-radius:16px;text-decoration:none;color:var(--ink);text-align:center;box-shadow:0 10px 30px #3a2b2212;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-6px;transition:transform .25s,box-shadow .25s}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px 12px 18px;background:var(--card);border-radius:16px;text-decoration:none;color:var(--ink);text-align:center;box-shadow:0 10px 30px #3a2b2212;outline:1px solid #a08a5c47;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-6px;transition:transform .25s,box-shadow .25s}
 .tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 14px 34px #3a2b2220}
 .tile .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--goldT);margin-bottom:4px}
 .tile .ic svg{width:22px;height:22px}
 .tile b{font:400 22px/1.15 "Instrument Serif",serif}
 .tile .tp{font-size:14px;color:var(--soft);line-height:1.3}
 section.band[hidden],header.hero[hidden]{display:none}
-section.band.alt{background:var(--paper),linear-gradient(180deg,light-dark(#f1e9dc,#2a221c),light-dark(#e9dfce,#241c17))}
+section.band.alt{background:var(--paper),linear-gradient(180deg,#f1e9dc,#e9dfce);background:var(--paper),linear-gradient(180deg,light-dark(#f1e9dc,#2a221c),light-dark(#e9dfce,#241c17))}
 .wrap{max-width:860px;margin:auto}
 .kicker{font:italic 400 20px/1 "Instrument Serif",serif;color:var(--goldT);text-align:center}
 h2{font-size:clamp(36px,7vw,48px);text-align:center;margin:8px 0 10px}
@@ -214,7 +206,7 @@ a.body:hover{border-color:var(--gold)}
 .menu .soon{font:italic 400 20px "Instrument Serif",serif;color:var(--soft);margin:4px 0 0}
 .menu .care{font-size:14px;color:var(--soft);margin:16px auto 0;max-width:30em}
 .thanks{text-align:center;padding:70px 32px;background:radial-gradient(110% 90% at 50% 0%,var(--h1) 0%,var(--h2) 100%);color:var(--ink);position:relative}
-.thanks::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;pointer-events:none}
+.thanks::before{content:"";position:absolute;inset:14px;border:1px solid #a08a5c73;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;pointer-events:none}
 .thanks h1{font:400 clamp(64px,16vw,120px)/1 "Pinyon Script",cursive;color:var(--gold)}
 .thanks .msg{max-width:30em;margin:18px auto 0;font:400 clamp(20px,4.4vw,24px)/1.5 "Instrument Serif",serif}
 .thanks .sig{margin-top:16px;font:italic 400 24px "Instrument Serif",serif;color:var(--goldT)}
@@ -248,15 +240,15 @@ footer a{color:var(--goldL);text-underline-offset:3px}
 .extra h3{font-size:27px}
 .extra p{color:var(--soft);margin:6px 0 0;font-size:15px}
 .inl{margin-top:14px;display:flex;flex-direction:column;gap:10px;text-align:left}
-.inl input,.inl textarea{display:block;width:100%;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:12px;background:light-dark(#fffdf8,#2a211b);color:var(--ink);font:400 17px/1.4 "EB Garamond",Georgia,serif;box-sizing:border-box}
+.inl input,.inl textarea{display:block;width:100%;padding:12px 14px;border:1px solid #a08a5c7f;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:12px;background:#fffdf8;background:light-dark(#fffdf8,#2a211b);color:var(--ink);font:400 17px/1.4 "EB Garamond",Georgia,serif;box-sizing:border-box}
 .inl textarea{min-height:110px;resize:vertical}
-.inl input:focus,.inl textarea:focus{outline:2px solid color-mix(in srgb,var(--gold) 40%,transparent);outline-offset:1px;border-color:var(--gold)}
+.inl input:focus,.inl textarea:focus{outline:2px solid #a08a5c66;outline:2px solid color-mix(in srgb,var(--gold) 40%,transparent);outline-offset:1px;border-color:var(--gold)}
 .inl .btn{align-self:center;border:0}
 .inl .btn[disabled]{opacity:.6;cursor:wait}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .gferr{color:#a3333d;font-size:14px;margin:0;text-align:center;min-height:0}
 .gferr:empty{display:none}
-.sent{margin-top:14px;padding:16px;border-radius:12px;background:light-dark(#f6efe0,#2e2520);display:flex;flex-direction:column;gap:4px;animation:up .4s ease both}
+.sent{margin-top:14px;padding:16px;border-radius:12px;background:#f6efe0;background:light-dark(#f6efe0,#2e2520);display:flex;flex-direction:column;gap:4px;animation:up .4s ease both}
 .sent b{font:400 22px/1.2 "Instrument Serif",serif;color:var(--ink)}
 .sent span{color:var(--soft);font-size:15px}
 .sent .again{margin-top:6px;align-self:center;background:none;border:0;color:var(--goldT);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
@@ -281,7 +273,7 @@ button.btn{font:inherit;cursor:pointer}
 .mapwrap{position:relative;overflow:hidden;border-radius:12px}
 .maprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 8px;min-height:40px}
 .maprow .maphint{margin:0}
-.whole{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font-size:14px;box-shadow:var(--shadow)}
+.whole{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font-size:14px;box-shadow:var(--shadow)}
 .mini{flex:none;width:110px;height:auto;background:var(--card);border:1px solid var(--gold);border-radius:8px;box-shadow:var(--shadow);cursor:pointer;animation:up .5s ease both}
 @media(max-width:639px){.mini{width:36px}}
 .mini .mroom{fill:none;stroke:var(--sage);stroke-width:.6}
@@ -289,17 +281,17 @@ button.btn{font:inherit;cursor:pointer}
 .mini .msel{fill:var(--gold)}
 .mini .mview{fill:none;stroke:var(--goldT);stroke-width:.8}
 @keyframes fadein{from{opacity:0}}
-#map .room{fill:light-dark(#faf9f6,#2a211b);stroke:var(--gold);stroke-width:.3}
-#map .door{stroke:light-dark(#faf9f6,#2a211b);stroke-width:.5}
+#map .room{fill:#faf9f6;fill:light-dark(#faf9f6,#2a211b);stroke:var(--gold);stroke-width:.3}
+#map .door{stroke:#faf9f6;stroke:light-dark(#faf9f6,#2a211b);stroke-width:.5}
 #map .swing{fill:none;stroke:var(--gold);stroke-width:.15;stroke-dasharray:.5 .35}
 #map .leaf{stroke:var(--goldT);stroke-width:.3;stroke-linecap:round}
 #map .hinge{fill:var(--goldT)}
 #map .ft.ent{fill:var(--goldT);font-size:1.9px}
 #map .tb{cursor:pointer}
-#map .tb .top{fill:light-dark(#fffdf8,#3a2d24);stroke:#c2a86f;stroke-width:.28;transition:fill .3s}
+#map .tb .top{fill:#fffdf8;fill:light-dark(#fffdf8,#3a2d24);stroke:#c2a86f;stroke-width:.28;transition:fill .3s}
 #map .tb .ch{fill:#d9c9a3;transition:fill .3s}
 #map .tb text{fill:var(--ink);font:400 2.3px "Instrument Serif",Georgia,serif;text-anchor:middle;font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
-#map .tb:hover .top,#map .tb:focus .top{fill:light-dark(#f6ecd6,#4a3a2c)}
+#map .tb:hover .top,#map .tb:focus .top{fill:#f6ecd6;fill:light-dark(#f6ecd6,#4a3a2c)}
 #map .tb:hover .ch{fill:#c2a86f}
 #map .tb.sel .top{fill:url(#gg);stroke:#a8884c;stroke-width:.3}
 #map .tb.sel text{fill:#3a2b22}
@@ -317,8 +309,8 @@ button.btn{font:inherit;cursor:pointer}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes breathe{50%{opacity:.85}}
 @keyframes beat{50%{transform:scale(1.45)}}
-#map .feat{fill:light-dark(#e7ecdf,#2c3326);stroke:#9aa889;stroke-width:.2}
-#map .feat.dj{fill:light-dark(#fffdf8,#3a2d24);stroke:#c2a86f}
+#map .feat{fill:#e7ecdf;fill:light-dark(#e7ecdf,#2c3326);stroke:#9aa889;stroke-width:.2}
+#map .feat.dj{fill:#fffdf8;fill:light-dark(#fffdf8,#3a2d24);stroke:#c2a86f}
 #map .mixer .pl,#map .mixer .mx{fill:none;stroke:#b39f74;stroke-width:.1}
 #map .mixer .gv{fill:none;stroke:#d9c9a3;stroke-width:.06}
 #map .mixer .arm,#map .mixer .fd{stroke:#b39f74;stroke-width:.08;stroke-linecap:round}
@@ -326,7 +318,7 @@ button.btn{font:inherit;cursor:pointer}
 #map .mixer{pointer-events:none}
 #map .ft.bf{fill:#5f6e50}
 #map .dishes{pointer-events:none}
-#map .dsh{fill:light-dark(#fbfaf5,#2c3326);stroke:#a9b39a;stroke-width:.08}
+#map .dsh{fill:#fbfaf5;fill:light-dark(#fbfaf5,#2c3326);stroke:#a9b39a;stroke-width:.08}
 #map .dsh.in{fill:none;stroke:#c3cbb5;stroke-width:.06}
 #map .dk{fill:#a9b39a}
 #map .rest{opacity:.75}
@@ -336,12 +328,10 @@ button.btn{font:inherit;cursor:pointer}
 #map .floor{fill:url(#wood);stroke:#cdb98f;stroke-width:.22}
 #map .floor2{fill:none;stroke:#d9c9a6;stroke-width:.1}
 #map .spot{fill:url(#spot);animation:breathe 4s ease-in-out infinite}
-#map .twk{fill:#f6e6b8;animation:twk 2.6s ease-in-out infinite;opacity:0}
-@keyframes twk{50%{opacity:.95}}
 #map .ft.fl{fill:#e3cf9f;font-size:1.5px;letter-spacing:.25px;font-style:normal;font-family:Cinzel,serif}
 .confetti{position:absolute;left:50%;top:45%;width:7px;height:11px;border-radius:2px;pointer-events:none;z-index:3;animation:conf 1.6s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
-@media(prefers-reduced-motion:reduce){#map .ripple,#map .spin,#map .twk,#map .spot{animation:none}#map .ripple{display:none}.confetti{display:none}}
+@media(prefers-reduced-motion:reduce){#map .ripple,#map .spin,#map .spot{animation:none}#map .ripple{display:none}.confetti{display:none}}
 #map .ft{font:italic 500 1.7px "Instrument Serif",serif;fill:var(--soft);text-anchor:middle;dominant-baseline:central}
 #map .ft.big{font-size:2.4px;fill:var(--goldT)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden;position:relative}
@@ -362,28 +352,18 @@ footer .mono{font:400 40px/1.1 "Instrument Serif",serif;display:block;margin-bot
 
 .floral{position:relative;overflow:hidden;isolation:isolate}
 .floral>*{position:relative;z-index:1}
-.floral>.spray{position:absolute;z-index:0;width:clamp(120px,30vw,300px);height:auto;pointer-events:none;animation:sway 9s ease-in-out infinite}
-.spray.tl{left:0;top:0}
-.spray.tr{right:0;top:0;left:auto;transform:scaleX(-1)}
-.spray.bl{left:0;bottom:0;top:auto;transform:scaleY(-1);width:clamp(90px,20vw,210px)}
-.spray.br{right:0;bottom:0;top:auto;left:auto;transform:scale(-1,-1);width:clamp(90px,20vw,210px)}
-@keyframes sway{50%{rotate:1.2deg}}
 .hero,.seathead,.thanks{background:var(--paper),radial-gradient(120% 90% at 50% 0%,var(--h1) 0%,var(--h2) 100%)!important}
-.hero::before,.thanks::before{inset:12px!important;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)!important;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--h1) 70%,transparent),inset 0 0 0 5px color-mix(in srgb,var(--gold) 30%,transparent);border-radius:6px!important;z-index:1}
+.hero::before,.thanks::before{inset:12px!important;border:1px solid #a08a5c8c!important;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)!important;box-shadow:inset 0 0 0 4px var(--h1),inset 0 0 0 5px #a08a5c4c;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--h1) 70%,transparent),inset 0 0 0 5px color-mix(in srgb,var(--gold) 30%,transparent);border-radius:6px!important;z-index:1}
 .crest{width:min(260px,64vw)!important;height:auto;margin:0 auto 6px!important;filter:drop-shadow(0 6px 14px rgba(90,70,40,.12))}
-.count div{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)!important;border-radius:12px;box-shadow:0 6px 18px #3a2b2210}
-.cta{background:var(--gilt)!important;color:#fffdf8!important;text-shadow:0 1px 1px #5a4a2a55;box-shadow:0 10px 26px #8f7a4f44,inset 0 1px 0 #ffffff55!important}
+.count div{background:var(--card);background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid #a08a5c73!important;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)!important;border-radius:12px;box-shadow:0 6px 18px #3a2b2210}
 .btn:not(.off){background:var(--gilt);box-shadow:0 6px 16px #8f7a4f33,inset 0 1px 0 #ffffff44}
 .flour.orn{width:240px;height:34px;margin:2px auto 26px}
-.place,.extra,.menu,.ev .body,.panel,.mapbox{box-shadow:0 10px 30px #3a2b2212;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-7px}
+.place,.extra,.menu,.ev .body,.panel,.mapbox{box-shadow:0 10px 30px #3a2b2212;outline:1px solid #a08a5c47;outline:1px solid color-mix(in srgb,var(--gold) 28%,transparent);outline-offset:-7px}
 .ev .dot{background:var(--card);border:1px solid var(--gold);box-shadow:0 0 0 4px var(--bg)}
-.spark{width:9px!important;height:12px!important;border-radius:80% 0 80% 0!important;background:linear-gradient(135deg,var(--blushL),var(--blush))!important;opacity:0;animation:petal 14s linear infinite!important;top:-20px;bottom:auto!important}
-.spark.g{background:linear-gradient(135deg,#efe2c0,#c9b48a)!important;width:6px!important;height:8px!important}
-@keyframes petal{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.85}50%{transform:translate(30px,260px) rotate(200deg)}90%{opacity:.7}100%{transform:translate(-10px,560px) rotate(420deg);opacity:0}}
 .kicker{letter-spacing:.01em}
 h2{font-size:clamp(40px,8vw,56px)!important}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.spark{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -561,32 +541,6 @@ const PLACES=[
  {when:'Ceremony · 2:00 PM',name:'St. Mary Coptic Orthodox Church',addr:'3405 N New Hope Rd',city:'Raleigh, NC 27604'},
  {when:'Reception · from 4:00 PM',name:'The Carolina Manor House',addr:'312 E Mason St',city:'Franklinton, NC 27525'}];
 
-/* hand-drawn florals: leaves, peonies, buds and baby's breath in the palette */
-const leafP=(x,y,a,L,w,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M0 0Q${L/2} ${-w} ${L} 0Q${L/2} ${w} 0 0Z" fill="${c}" stroke="#a08a5c" stroke-width=".6"/><path d="M1 0Q${L/2} ${-w*.15} ${L*.88} 0" fill="none" stroke="#a08a5c" stroke-width=".45" opacity=".75"/></g>`;
-const flowerP=(x,y,R,rot=0)=>{let h=`<g transform="translate(${x} ${y}) rotate(${rot})">`;
- for(let k=0;k<8;k++)h+=`<ellipse cx="0" cy="${-R*.52}" rx="${R*.42}" ry="${R*.58}" transform="rotate(${k*45+10})" fill="#e3bfb0" stroke="#c4907f" stroke-width=".6"/>`;
- for(let k=0;k<6;k++)h+=`<ellipse cx="0" cy="${-R*.32}" rx="${R*.3}" ry="${R*.42}" transform="rotate(${k*60+35})" fill="#f3e2d9" stroke="#c4907f" stroke-width=".5"/>`;
- h+=`<circle r="${R*.26}" fill="#f8ece5" stroke="#c4907f" stroke-width=".5"/><path d="M${-R*.12} 0a${R*.12} ${R*.12} 0 1 1 ${R*.12} ${R*.12}" fill="none" stroke="#c4907f" stroke-width=".6"/>`;
- for(let k=0;k<7;k++){const a=k/7*Math.PI*2;h+=`<circle cx="${(Math.cos(a)*R*.17).toFixed(1)}" cy="${(Math.sin(a)*R*.17).toFixed(1)}" r="${(R*.035+.4).toFixed(1)}" fill="#a08a5c"/>`}
- return h+'</g>'};
-const budP=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#ecd0c4" stroke="#c4907f" stroke-width=".5"/><path d="M${-r} 0Q0 ${-r*1.6} ${r} 0" fill="none" stroke="#c4907f" stroke-width=".5"/></g>`;
-const breath=(x,y,n)=>{let h='';for(let i=0;i<n;i++){const a=i*2.4,r=4+i*1.6;h+=`<circle cx="${(x+Math.cos(a)*r).toFixed(1)}" cy="${(y+Math.sin(a)*r).toFixed(1)}" r="${i%2?1.3:1.8}" fill="#fbf7f0" stroke="#a08a5c" stroke-width=".5"/>`}return h};
-function stemLeaves(P0,P1,P2,n,size,flip){let h=`<path d="M${P0} Q${P1} ${P2}" fill="none" stroke="#a08a5c" stroke-width="1.1"/>`;
- for(let i=1;i<=n;i++){const t=i/(n+1),q=(a,b,c)=>(1-t)**2*a+2*(1-t)*t*b+t*t*c;
-  const x=q(P0[0],P1[0],P2[0]),y=q(P0[1],P1[1],P2[1]),dx=2*(1-t)*(P1[0]-P0[0])+2*t*(P2[0]-P1[0]),dy=2*(1-t)*(P1[1]-P0[1])+2*t*(P2[1]-P1[1]);
-  const ang=Math.atan2(dy,dx)*180/Math.PI,side=i%2?1:-1;h+=leafP(x,y,ang+side*(flip?-38:38),size*(1-t*.45),size*.32,i%3?'#9ba387':'#bfc5ab')}
- return h}
-const SPRAY=(()=>{let h='';
- h+=stemLeaves([0,8],[120,-4],[250,30],9,30);
- h+=stemLeaves([8,0],[-4,120],[28,250],9,30,true);
- h+=stemLeaves([40,40],[110,70],[170,140],5,22);
- h+=breath(196,52,7)+breath(58,196,7)+breath(150,96,5);
- h+=budP(214,24,7)+budP(22,214,7)+budP(132,118,6);
- h+=flowerP(118,30,22,20)+flowerP(30,112,20,-30)+flowerP(58,58,36,0)+flowerP(100,92,15,40);
- return h})();
-
-
-
 /* ornamental dividers */
 {const o=`<path d="M20 17H104M136 17H220" stroke="#a08a5c" stroke-width=".8"/><path d="M120 9l8 8-8 8-8-8z" fill="none" stroke="#a08a5c" stroke-width="1"/><path d="M120 13l4 4-4 4-4-4z" fill="#a08a5c"/><circle cx="108" cy="17" r="1.5" fill="#a08a5c"/><circle cx="132" cy="17" r="1.5" fill="#a08a5c"/><circle cx="20" cy="17" r="1.2" fill="#a08a5c"/><circle cx="220" cy="17" r="1.2" fill="#a08a5c"/>`;
  for(const v of document.querySelectorAll('.orn'))v.innerHTML=o;}
@@ -696,8 +650,7 @@ function tick(){
  let d=Math.max(0,START-t);
  const p=[864e5,36e5,6e4,1e3].map(u=>{const v=Math.floor(d/u);d-=v*u;return v});
  ['#cd','#ch','#cm','#cs'].forEach((s,i)=>$(s).textContent=i?String(p[i]).padStart(2,'0'):p[i]);
- if(t>=START){$('#count').hidden=true;$('#countLabel').textContent=t<END?'Today is the day. We are so glad you are here.':'Thank you for celebrating with us.';
-  if(t>=END+6*36e5){const c=$('.hero .cta');if(c){c.href='#thanks';c.firstChild.textContent='Read our thank-you '}}}
+ if(t>=START){$('#count').hidden=true;$('#countLabel').textContent=t<END?'Today is the day. We are so glad you are here.':'Thank you for celebrating with us.'}
  const onDay=t>=DAY&&t<END+36e5;
  let nextSet=false;
  const rows=EV.map(e=>{let c='',chip='';
@@ -715,7 +668,7 @@ if(location.hostname!=='shaherissa.github.io'){
 }
 
 /* ---------- disposable camera ---------- */
-const CAM={shots:12,key:'cam-used-v1'};
+const CAM={shots:12,key:'cam-used-v1',short:1440,long:1920,q:.88};   /* full-HD photos, sharp but light enough to send fast */
 const FILMS=[
  {id:'none',name:'No filter',css:'none',plain:true},
  {id:'disp',name:'Disposable',css:'contrast(1.08) saturate(1.18) sepia(.18) brightness(1.03)',m:[1.10,.05,0,0,1.0,.02,0,.02,.86],add:[14,6,-8],con:1.10,grain:18,leak:true,vig:.55},
@@ -743,12 +696,12 @@ function camRender(){
 }
 function camShow(on){
  const v=$('#camera-view');v.hidden=!on;document.body.classList.toggle('camopen',on);
- if(!on){if(camPending){const bm=camPending;camDevelopPending().then(camKeep);camStill(null)}camStop();return}
+ if(!on){if(camPending){camDevelopPending().then(camKeep);camStill(null)}camStop();return}
  camRender();const done=!camLeft();if(done)camStop();$('#camDone').hidden=!done;$('#camStart').hidden=done||!!camStream;$('#camLive').hidden=done||!camStream;
 }
 function camStop(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}}
 async function camStart(){
- camStop();
+ camStop();camWake();
  try{
   if(!navigator.mediaDevices?.getUserMedia)throw new Error('none');
   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:camFacing},width:{ideal:1920},height:{ideal:1440}},audio:false});
@@ -782,15 +735,16 @@ async function camSaveBlob(blob){const f=new File([blob],'maria-and-shaher.jpg',
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='maria-and-shaher.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 /* develop: draw the frame, then run the film look pixel by pixel (works the same on iPhone and Android) */
 function camDevelop(src,sw,sh,mirror,vf){
- const W=!vf&&sw>=sh?1600:1200,H=!vf&&sw>=sh?1200:1600,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- const r=Math.max(W/sw,H/sh),dw=sw*r,dh=sh*r;x.save();if(mirror){x.translate(W,0);x.scale(-1,1)}x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);x.restore();
+ const W=!vf&&sw>=sh?CAM.long:CAM.short,H=!vf&&sw>=sh?CAM.short:CAM.long,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const r=Math.max(W/sw,H/sh),dw=sw*r,dh=sh*r;x.imageSmoothingQuality='high';x.save();if(mirror){x.translate(W,0);x.scale(-1,1)}x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);x.restore();
  if(camFilm.plain)return camFrameDraw(c,x,W,H);
- const f=camFilm,img=x.getImageData(0,0,W,H),d=img.data,cx=W/2,cy=H/2,md=Math.hypot(cx,cy),m=f.m,a=f.add||[0,0,0],con=f.con||1,g=f.grain||0,vg=f.vig||0;
- for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=(y*W+X)*4;let R=d[i],G=d[i+1],B=d[i+2];
+ const f=camFilm,img=x.getImageData(0,0,W,H),d=img.data,cx=W/2,cy=H/2,k2=(f.vig||0)/(cx*cx+cy*cy),m=f.m,a=f.add||[0,0,0],con=f.con||1,g=f.grain||0;
+ let seed=12345;const rnd=()=>((seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff)-.5;   /* fast film grain */
+ for(let y=0;y<H;y++){const dy2=(y-cy)*(y-cy);for(let X=0;X<W;X++){const i=(y*W+X)*4;let R=d[i],G=d[i+1],B=d[i+2];
   if(f.bw){const l=.3*R+.59*G+.11*B;R=G=B=l}else if(m){const r0=R,g0=G,b0=B;R=m[0]*r0+m[1]*g0+m[2]*b0;G=m[3]*r0+m[4]*g0+m[5]*b0;B=m[6]*r0+m[7]*g0+m[8]*b0}
   R=(R-128)*con+128+a[0];G=(G-128)*con+128+a[1];B=(B-128)*con+128+a[2];
-  const dist=Math.hypot(X-cx,y-cy)/md,v=1-vg*dist*dist;const n=g?(Math.random()-.5)*g:0;
-  d[i]=R*v+n;d[i+1]=G*v+n;d[i+2]=B*v+n}
+  const v=1-k2*((X-cx)*(X-cx)+dy2),n=g?rnd()*g:0;
+  d[i]=R*v+n;d[i+1]=G*v+n;d[i+2]=B*v+n}}
  x.putImageData(img,0,0);
  if(f.leak){const lx=Math.random()<.5?0:W,ly=Math.random()*H*.6,lg=x.createRadialGradient(lx,ly,0,lx,ly,W*.55);lg.addColorStop(0,'rgba(255,120,40,.55)');lg.addColorStop(.5,'rgba(255,170,60,.18)');lg.addColorStop(1,'rgba(255,170,60,0)');x.globalCompositeOperation='screen';x.fillStyle=lg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
  return camFrameDraw(c,x,W,H);
@@ -807,33 +761,43 @@ async function camFrameDraw(c,x,W,H){
   const cy=H+b+bb/2,es=bb*.72,fs=Math.round(bb*.3);y.font=`400 ${fs}px "Pinyon Script",cursive`;const tw=y.measureText('Maria & Shaher').width,tot=(em?es+fs*.6:0)+tw,x0=(C.width-tot)/2;
   if(em)y.drawImage(em,x0,cy-es/2,es,es);y.fillStyle='#3a2b22';y.textAlign='left';y.textBaseline='middle';y.fillText('Maria & Shaher',x0+(em?es+fs*.6:0),cy-fs*.18);
   y.font=`400 ${Math.round(fs*.32)}px Cinzel,serif`;y.fillStyle='#86704a';y.textAlign='center';y.fillText('0 1  ·  1 0  ·  2 7',x0+(em?es+fs*.6:0)+tw/2,cy+fs*.55);
-  return new Promise(ok=>C.toBlob(ok,'image/jpeg',.86))}
- return new Promise(ok=>c.toBlob(ok,'image/jpeg',.86));
+  return new Promise(ok=>C.toBlob(ok,'image/jpeg',CAM.q))}
+ return new Promise(ok=>c.toBlob(ok,'image/jpeg',CAM.q));
 }
 async function camKeep(blob){
  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),name=($('#camName').value||'').trim();
  try{localStorage.setItem('cam-name',name)}catch(e){}
  camSetUsed(camUsed()+1);camShots.push({id,url:URL.createObjectURL(blob),sent:!UPLOAD_ON()?null:false});camRender();
- if(UPLOAD_ON()){const data=await b64(blob);try{await camDB.put({id,name,data,ts:Date.now()})}catch(e){camQ.push({id,name,data})}camSend()}
+ if(UPLOAD_ON()){const data=await b64(blob);try{await camDB.put({id,name,data,ts:Date.now()})}catch(e){camQ.push({id,name,data})}camHold=0;camSend()}
  if(!camLeft())setTimeout(()=>camShow(true),900);
 }
 const b64=async blob=>{if(!blob)return'';try{const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}catch(e){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ok('');r.readAsDataURL(blob)})}};
 const isJpeg=d=>typeof d==='string'&&d.startsWith('/9j/');
-async function camSend(){
- if(camBusy||!UPLOAD_ON())return;camBusy=true;let sentAny=false;
- try{for(;;){let items=[];try{items=await camDB.all()}catch(e){}items=items.concat(camQ.splice(0));if(!items.length)break;
-  for(const it of items){$('#camStatus').textContent=items.length>1?`Sending ${items.length} photos to the couple… please wait`:'Sending your photo to the couple… please wait';
-   let data=it.data;if(!isJpeg(data))data=await b64(it.blob);
-   if(!isJpeg(data)){console.warn('camera: skipped unreadable photo',it.id);try{await camDB.del(it.id)}catch(e){}if(CAM_TEST)$('#camStatus').textContent='Test info: one older photo could not be read and was skipped.';continue}
-   const body=JSON.stringify({id:it.id,name:it.name,data});let ok=false;
-   let why='';
-   try{const r=await fetch(LINKS.upload,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'}});const j=await r.json().catch(()=>({ok:r.ok}));ok=r.ok&&j.ok!==false;if(!ok)why=j.error||('HTTP '+r.status)}
-   catch(e){why=String(e&&e.message||e);try{await fetch(LINKS.upload,{method:'POST',body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}});ok=true}catch(e2){ok=false;why+=' / '+(e2&&e2.message||e2)}}
-   if(!ok){console.warn('camera upload failed:',why);$('#camStatus').textContent=CAM_TEST?`Upload problem (test info): ${why}`:'No signal right now. Your photos are saved and will send automatically.';camBusy=false;setTimeout(camSend,15000);return}
-   try{await camDB.del(it.id)}catch(e){}sentAny=true;const s=camShots.find(x=>x.id===it.id);if(s)s.sent=true}}
-  if(sentAny)$('#camStatus').textContent='Sent to Maria & Shaher ✓';
- }finally{camBusy=false}
+/* uploads run in the background, up to 3 at once, so guests never wait to keep shooting */
+const camFly=new Set();let camHold=0,camRetryT=0,camSentN=0,camWhy='';
+function camUpStatus(){const n=camFly.size;$('#camRoll').classList.toggle('up',n>0);
+ if(camPending)return;   /* don't talk over the review screen */
+ $('#camStatus').textContent=camWhy?(CAM_TEST?`Upload problem (test info): ${camWhy}`:'No signal right now. Your photos are safe on this phone and will send automatically.')
+  :n?(n>1?`Sending ${n} photos to Maria & Shaher… keep shooting!`:'Sending to Maria & Shaher… keep shooting!')
+  :camSentN?(camSentN>1?`${camSentN} photos sent to Maria & Shaher ✓`:'Sent to Maria & Shaher ✓'):''}
+async function camUp(it){
+ let data=it.data;if(!isJpeg(data))data=await b64(it.blob);
+ if(!isJpeg(data)){console.warn('camera: skipped unreadable photo',it.id);try{await camDB.del(it.id)}catch(e){}return}
+ const body=JSON.stringify({id:it.id,name:it.name,data}),opt={method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'}};let ok=false,why='';
+ try{const r=await fetch(LINKS.upload,opt);const j=await r.json().catch(()=>({ok:r.ok}));ok=r.ok&&j.ok!==false;if(!ok)why=j.error||('HTTP '+r.status)}
+ catch(e){why=String(e&&e.message||e);try{await fetch(LINKS.upload,{...opt,mode:'no-cors'});ok=true}catch(e2){why+=' / '+(e2&&e2.message||e2)}}   /* some browsers block reading the reply: send blind */
+ if(ok){camWhy='';camSentN++;try{await camDB.del(it.id)}catch(e){}const s=camShots.find(x=>x.id===it.id);if(s)s.sent=true}
+ else{console.warn('camera upload failed:',why);camWhy=why;if(it.mem)camQ.push(it);camHold=Date.now()+15000;clearTimeout(camRetryT);camRetryT=setTimeout(camSend,15000)}
 }
+async function camSend(){
+ if(!UPLOAD_ON()||Date.now()<camHold)return;
+ let items=[];try{items=await camDB.all()}catch(e){}
+ items=items.concat(camQ.splice(0).map(it=>({...it,mem:true})));
+ for(const it of items){if(camFly.has(it.id))continue;if(camFly.size>=3){if(it.mem)camQ.push(it);continue}
+  camFly.add(it.id);camUp(it).finally(()=>{camFly.delete(it.id);camUpStatus();camSend()})}
+ camUpStatus();
+}
+let camWarm=false;function camWake(){if(camWarm||!UPLOAD_ON())return;camWarm=true;fetch(LINKS.upload,{mode:'no-cors'}).catch(()=>{})}   /* wakes Google's script so the first photo sends faster */
 function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`<a href="${s.url}" download="maria-shaher-${i+1}.jpg"><img src="${s.url}" alt="Photo ${i+1}">${s.sent===false?'<i>sending</i>':''}</a>`).join(''):'<p>No photos yet. Go take some!</p>'}
 {
  /* test copies only (Claude preview, test.html): a button to reload the roll; never on the guests' site */
@@ -879,12 +843,14 @@ function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`
   if(!camLeft())return;const vd=$('#camVideo');
   if(!camStream||!vd.videoWidth){$('#camFile').click();return}
   const fl=$('#camFlash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');navigator.vibrate?.(25);
-  const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d'),sw=vd.videoWidth,sh=vd.videoHeight,r=Math.max(1200/sw,1600/sh);
-  if(camFacing==='user'){x.translate(1200,0);x.scale(-1,1)}x.drawImage(vd,(1200-sw*r)/2,(1600-sh*r)/2,sw*r,sh*r);
-  const raw=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));const bm=await createImageBitmap(c);camStill(raw,bm);
+  const PW=CAM.short,PH=CAM.long,c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d'),sw=vd.videoWidth,sh=vd.videoHeight,r=Math.max(PW/sw,PH/sh);
+  x.imageSmoothingQuality='high';if(camFacing==='user'){x.translate(PW,0);x.scale(-1,1)}x.drawImage(vd,(PW-sw*r)/2,(PH-sh*r)/2,sw*r,sh*r);
+  const raw=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));camStill(raw,c);
  };
+ /* open a picked photo: createImageBitmap where available, a plain <img> on older phones */
+ const camDecode=f=>(window.createImageBitmap?createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f)):Promise.reject()).catch(()=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>ok(im);im.onerror=no;im.src=u}));
  $('#camFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camLeft())return;
-  try{const bm=await createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f));
+  try{const bm=await camDecode(f);
    if($('#camLive').hidden){$('#camStart').hidden=true;$('#camLive').hidden=false}camStill(f,bm)}
   catch(x){$('#camStatus').textContent='That photo could not be opened. Please try again.'}};
  $('#camKeepBtn').onclick=async()=>{if(!camPending)return;const b=$('#camKeepBtn');b.disabled=true;b.textContent='Developing…';
@@ -897,7 +863,7 @@ function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`
  $('#camRoll').onclick=()=>{camGrid();$('#camSheet').hidden=false};
  $('#camSheetX').onclick=()=>$('#camSheet').hidden=true;
  $('#camSheet').onclick=e=>{if(e.target.id==='camSheet')$('#camSheet').hidden=true};
- addEventListener('online',camSend);document.addEventListener('visibilitychange',()=>{if(document.hidden&&location.hash==='#camera'){}else camSend()});
+ addEventListener('online',()=>{camHold=0;camSend()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)camSend()});
  camSend();
 }
 
@@ -912,13 +878,10 @@ function route(){
  $('#home').hidden=part!=='home';
  document.querySelectorAll('#home-view>section.band').forEach(sec=>sec.hidden=!SHOW.includes(sec.id));
  document.title=({schedule:'Schedule',registry:'Registry',menu:'Menu',extras:'Celebrate',seat:'Find your seat',thanks:'Thank you'}[seat?'seat':thx?'thanks':part]||'')+(part==='home'&&!seat&&!thx?'':' · ')+'Maria & Shaher';
- requestAnimationFrame(()=>window.scrollTo(0,0));
- if(thx){window.scrollTo(0,0)}
+ window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));
  const cur=seat?'seat':thx?'thanks':part;
  document.querySelectorAll('nav a.tab').forEach(a=>{const on=a.dataset.v===cur;a.classList.toggle('on',on);if(on){const t=$('#tabs');t.scrollLeft=a.offsetLeft-t.offsetLeft-t.clientWidth/2+a.offsetWidth/2}});
- if(thx){}
- else if(seat){window.scrollTo(0,0);drawMap(false)}
- else window.scrollTo(0,0);
+ if(seat)drawMap(false);
 }
 addEventListener('hashchange',route);
 
