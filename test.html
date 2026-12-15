@@ -104,10 +104,11 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .cam-ov .nm{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff;font:400 34px/1 "Pinyon Script",cursive;text-shadow:0 2px 10px #0009}
 .cam-ov .nm small{display:block;font:400 11px/1 Cinzel,serif;letter-spacing:.3em;margin-top:6px}
 .cam-ov .em{position:absolute;right:12px;bottom:12px;width:24%;filter:drop-shadow(0 2px 6px #0008)}
-.cam-ov.pol{box-shadow:inset 0 0 0 12px #f8f1e2,inset 0 -64px 0 0 #f8f1e2}
-.cam-ov .pb{position:absolute;left:0;right:0;bottom:8px;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:#3a2b22;font:400 22px/1 "Pinyon Script",cursive}
-.cam-ov .pb img{height:40px}
-.cam-ov .pb small{font:400 10px Cinzel,serif;letter-spacing:.2em;color:#86704a}
+.cam-ov.pol{box-shadow:inset 0 0 0 12px #f8f1e2,inset 0 -86px 0 0 #f8f1e2}
+.cam-ov .pb{position:absolute;left:0;right:0;bottom:6px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#3a2b22;font:400 21px/1 "Pinyon Script",cursive;text-align:center}
+.cam-ov .pb img{height:32px}
+.cam-ov .pb span{display:block;line-height:1.05}
+.cam-ov .pb small{display:block;margin-top:3px;font:400 9px Cinzel,serif;letter-spacing:.2em;color:#86704a}
 .cam-modes{display:flex;justify-content:center;gap:10px;width:100%;flex:none}
 .cam-modes button{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid #a08a5c88;background:#2a201a;color:#f3e6c4;font:400 15px "EB Garamond",serif;cursor:pointer}
 .cam-modes button svg{width:18px;height:18px}
@@ -141,6 +142,9 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .cam-reset{margin-top:10px;background:none;border:1px dashed #a08a5c;border-radius:999px;padding:7px 14px;color:#d9c9a3;font:400 14px "EB Garamond",serif;cursor:pointer}
 .cam-reset[hidden]{display:none}
 .cam-status{min-height:20px;font-size:14px;color:#d9c9a3;text-align:center}
+.cam-up{min-height:20px;font-size:14px;color:#e8c977;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+.cam-up.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #e8c97755;border-top-color:#e8c977;animation:camspin .9s linear infinite;flex:none}
+.cam-up.bad{color:#f0b48a}
 .cam-sheet{position:fixed;inset:0;z-index:101;background:#000a;display:flex;align-items:flex-end;justify-content:center}
 .cam-sheet[hidden]{display:none}
 .cam-sheet-in{width:min(100%,560px);max-height:80svh;overflow:auto;background:#2a201a;border-radius:20px 20px 0 0;padding:16px 16px 26px}
@@ -507,6 +511,7 @@ h2{font-size:clamp(40px,8vw,56px)!important}
    <button class="cam-flip" id="camFlip" type="button" aria-label="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2M14 9v2h-2M10 17v-2h2"/></svg></button>
   </div>
   <div class="cam-status" id="camStatus" aria-live="polite"></div>
+  <div class="cam-up" id="camUp" aria-live="polite"></div>
   <button type="button" class="cam-reset" hidden>Start a new roll (test only)</button>
  </div>
  <div class="cam-done" id="camDone" hidden><h3>That's a wrap!</h3><p>You've used every shot on your roll. Thank you for capturing our day. We can't wait to see them.</p><a class="cam-go" href="#extras">Back to the celebration</a><button type="button" class="cam-reset" hidden>Start a new roll (test only)</button></div>
@@ -677,7 +682,7 @@ const FILMS=[
  {id:'fade',name:'Faded',css:'contrast(.88) saturate(.85) brightness(1.08) sepia(.12)',m:[.96,.04,0,0,1.0,.04,0,.06,.98],add:[22,20,26],con:.86,grain:14,vig:.35}];
 const FRAMES=[{id:'none',name:'None'},{id:'names',name:'Our names'},{id:'emblem',name:'Monogram'},{id:'pol',name:'Instant photo'}];
 let camFrame=FRAMES[0],camMode=null;const camEm=new Image();camEm.src='monogram.webp';
-let camPending=null,camFilm=FILMS[1],camStream=null,camFacing='environment',camQ=[],camBusy=false;const camShots=[];
+let camPending=null,camFilm=FILMS[1],camStream=null,camFacing='environment';const camShots=[];
 const camUsed=()=>{try{return +localStorage.getItem(CAM.key)||0}catch(e){return 0}};
 const camSetUsed=n=>{try{localStorage.setItem(CAM.key,n)}catch(e){}};
 const camLeft=()=>Math.max(0,CAM.shots-camUsed());
@@ -691,12 +696,12 @@ function camRender(){
  const left=camLeft();$('#camLeft').innerHTML=`<b>${left}</b>left`;
  $('#camIntro').textContent=`${CAM.shots} shots on your roll, just like the real thing. Every photo goes straight to Maria & Shaher.`;
  $('#camTest').textContent=UPLOAD_ON()?'':'Test mode: photos stay on this phone until the upload link is connected.';
- const s=camShots[camShots.length-1];$('#camRoll').style.backgroundImage=s?`url(${s.url})`:'';$('#camRoll').textContent=s?'':'Roll';
+ const s=[...camShots].reverse().find(x=>x.url);$('#camRoll').style.backgroundImage=s?`url(${s.url})`:'';$('#camRoll').textContent=s?'':'Roll';
  $('#camShut').disabled=!left;
 }
 function camShow(on){
  const v=$('#camera-view');v.hidden=!on;document.body.classList.toggle('camopen',on);
- if(!on){if(camPending){camDevelopPending().then(camKeep);camStill(null)}camStop();return}
+ if(!on){if(camPending)camKeepNow();camStop();return}
  camRender();const done=!camLeft();if(done)camStop();$('#camDone').hidden=!done;$('#camStart').hidden=done||!!camStream;$('#camLive').hidden=done||!camStream;
 }
 function camStop(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}}
@@ -727,78 +732,99 @@ function camStill(file,bm){const im=$('#camStill');if(im.src)URL.revokeObjectURL
  else{im.removeAttribute('src');im.hidden=true;$('#camPh').hidden=!!camStream}
  $('#camReview').hidden=!on;$('#camBar').hidden=on;
 }
-let camPrepT=0;function camPrep(){clearTimeout(camPrepT);if(!camPending)return;camPrepT=setTimeout(()=>camDevelopPending().catch(()=>{}),250)}
-async function camDevelopPending(){const key=camFilm.id+'|'+camFrame.id;if(camDev&&camDev.key===key)return camDev.blob;const bm=camPending;const blob=await camDevelop(bm,bm.width,bm.height,false);camDev={key,blob};return blob}
-function camDevReady(){const key=camFilm.id+'|'+camFrame.id;return camDev&&camDev.key===key?camDev.blob:null}
+let camPrepT=0;function camPrep(){clearTimeout(camPrepT);if(!camPending)return;camPrepT=setTimeout(()=>camDevelopPending().catch(()=>{}),350)}
+/* each look is developed once and reused; Keep never waits for it */
+function camDevFor(bm,film,frame){const key=film.id+'|'+frame.id;if(camDev&&camDev.bm===bm&&camDev.key===key)return camDev.p;
+ const d={bm,key,blob:null};d.p=camDevelop(bm,film,frame).then(b=>(d.blob=b));camDev=d;return d.p}
+function camDevelopPending(){return camDevFor(camPending,camFilm,camFrame)}
+function camDevReady(){const key=camFilm.id+'|'+camFrame.id;return camDev&&camDev.bm===camPending&&camDev.key===key?camDev.blob:null}
 async function camSaveBlob(blob){const f=new File([blob],'maria-and-shaher.jpg',{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='maria-and-shaher.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-/* develop: draw the frame, then run the film look pixel by pixel (works the same on iPhone and Android) */
-function camDevelop(src,sw,sh,mirror,vf){
- const W=!vf&&sw>=sh?CAM.long:CAM.short,H=!vf&&sw>=sh?CAM.short:CAM.long,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- const r=Math.max(W/sw,H/sh),dw=sw*r,dh=sh*r;x.imageSmoothingQuality='high';x.save();if(mirror){x.translate(W,0);x.scale(-1,1)}x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);x.restore();
- if(camFilm.plain)return camFrameDraw(c,x,W,H);
- const f=camFilm,img=x.getImageData(0,0,W,H),d=img.data,cx=W/2,cy=H/2,k2=(f.vig||0)/(cx*cx+cy*cy),m=f.m,a=f.add||[0,0,0],con=f.con||1,g=f.grain||0;
- let seed=12345;const rnd=()=>((seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff)-.5;   /* fast film grain */
+/* the film look, pixel by pixel (same result on every phone) */
+function camFxRun(d,W,H,f){
+ const cx=W/2,cy=H/2,k2=(f.vig||0)/(cx*cx+cy*cy),m=f.m,a=f.add||[0,0,0],con=f.con||1,g=f.grain||0;
+ let seed=12345;const rnd=()=>((seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff)-.5;
  for(let y=0;y<H;y++){const dy2=(y-cy)*(y-cy);for(let X=0;X<W;X++){const i=(y*W+X)*4;let R=d[i],G=d[i+1],B=d[i+2];
   if(f.bw){const l=.3*R+.59*G+.11*B;R=G=B=l}else if(m){const r0=R,g0=G,b0=B;R=m[0]*r0+m[1]*g0+m[2]*b0;G=m[3]*r0+m[4]*g0+m[5]*b0;B=m[6]*r0+m[7]*g0+m[8]*b0}
   R=(R-128)*con+128+a[0];G=(G-128)*con+128+a[1];B=(B-128)*con+128+a[2];
   const v=1-k2*((X-cx)*(X-cx)+dy2),n=g?rnd()*g:0;
   d[i]=R*v+n;d[i+1]=G*v+n;d[i+2]=B*v+n}}
- x.putImageData(img,0,0);
- if(f.leak){const lx=Math.random()<.5?0:W,ly=Math.random()*H*.6,lg=x.createRadialGradient(lx,ly,0,lx,ly,W*.55);lg.addColorStop(0,'rgba(255,120,40,.55)');lg.addColorStop(.5,'rgba(255,170,60,.18)');lg.addColorStop(1,'rgba(255,170,60,0)');x.globalCompositeOperation='screen';x.fillStyle=lg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
- return camFrameDraw(c,x,W,H);
+ return d}
+/* runs in a background worker so taps never freeze; falls back to the page if a browser has no workers */
+const camFx=(()=>{let w=null,n=0;const wait=new Map();
+ try{w=new Worker(URL.createObjectURL(new Blob(['onmessage=e=>{const{id,d,W,H,f}=e.data;('+camFxRun+')(d,W,H,f);postMessage({id,d},[d.buffer])}'],{type:'text/javascript'})));
+  w.onmessage=e=>{const r=wait.get(e.data.id);if(r){wait.delete(e.data.id);r(e.data.d)}};
+  w.onerror=()=>{w=null;const rs=[...wait.values()];wait.clear();rs.forEach(r=>r(null))}}catch(e){w=null}
+ return(d,W,H,f)=>new Promise(ok=>{const inline=()=>ok(camFxRun(d,W,H,f));if(!w)return inline();
+  const id=++n,t=setTimeout(()=>{if(wait.delete(id))inline()},12000);wait.set(id,r=>{clearTimeout(t);r?ok(r):inline()});
+  try{w.postMessage({id,d,W,H,f:{bw:f.bw,m:f.m,add:f.add,con:f.con,grain:f.grain,vig:f.vig}})}catch(e){wait.delete(id);clearTimeout(t);inline()}})})();
+async function camDevelop(src,film,frame){
+ const sw=src.width,sh=src.height,land=sw>sh,W=land?CAM.long:CAM.short,H=land?CAM.short:CAM.long,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const r=Math.max(W/sw,H/sh),dw=sw*r,dh=sh*r;x.imageSmoothingQuality='high';x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
+ if(!film.plain){const img=x.getImageData(0,0,W,H),out=await camFx(img.data,W,H,film);x.putImageData(new ImageData(new Uint8ClampedArray(out.buffer),W,H),0,0);
+  if(film.leak){const lx=Math.random()<.5?0:W,ly=Math.random()*H*.6,lg=x.createRadialGradient(lx,ly,0,lx,ly,W*.55);lg.addColorStop(0,'rgba(255,120,40,.55)');lg.addColorStop(.5,'rgba(255,170,60,.18)');lg.addColorStop(1,'rgba(255,170,60,0)');x.globalCompositeOperation='screen';x.fillStyle=lg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}}
+ return camFrameDraw(c,x,W,H,frame);
 }
-async function camFrameDraw(c,x,W,H){
- const k=camFrame.id,em=camEm.complete&&camEm.naturalWidth?camEm:null;
- try{await Promise.all([document.fonts.load(`80px "Pinyon Script"`),document.fonts.load(`30px Cinzel`),document.fonts.load(`italic 40px "Instrument Serif"`)])}catch(e){}
+async function camFrameDraw(c,x,W,H,frame){
+ const k=frame.id,em=camEm.complete&&camEm.naturalWidth?camEm:null,D='0 1  ·  1 0  ·  2 7';
+ try{await Promise.all([document.fonts.load(`80px "Pinyon Script"`),document.fonts.load(`30px Cinzel`)])}catch(e){}
  if(k==='names'){const g=x.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=g;x.fillRect(0,H*.72,W,H*.28);
   const fs=Math.round(W*.085);x.textAlign='center';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=fs*.3;x.font=`400 ${fs}px "Pinyon Script",cursive`;x.fillText('Maria & Shaher',W/2,H-fs*.95);
-  x.font=`400 ${Math.round(fs*.3)}px Cinzel,serif`;x.fillText('0 1  ·  1 0  ·  2 7',W/2,H-fs*.42);x.shadowBlur=0}
+  x.font=`400 ${Math.round(fs*.3)}px Cinzel,serif`;x.fillText(D,W/2,H-fs*.42);x.shadowBlur=0}
  else if(k==='emblem'&&em){const s=W*.26;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=s*.06;x.drawImage(em,W-s-W*.035,H-s-W*.035,s,s);x.shadowBlur=0}
- else if(k==='pol'){const b=Math.round(W*.05),bb=Math.round(W*.24),C=document.createElement('canvas');C.width=W+2*b;C.height=H+b+bb;const y=C.getContext('2d');
+ else if(k==='pol'){   /* instant photo: cream border, then monogram, names and date stacked and centered */
+  const b=Math.round(W*.05),bb=Math.round(W*.32),C=document.createElement('canvas');C.width=W+2*b;C.height=H+b+bb;const y=C.getContext('2d'),mid=C.width/2,top=H+b;
   y.fillStyle='#f8f1e2';y.fillRect(0,0,C.width,C.height);y.drawImage(c,b,b);y.strokeStyle='rgba(160,138,92,.45)';y.lineWidth=2;y.strokeRect(b,b,W,H);
-  const cy=H+b+bb/2,es=bb*.72,fs=Math.round(bb*.3);y.font=`400 ${fs}px "Pinyon Script",cursive`;const tw=y.measureText('Maria & Shaher').width,tot=(em?es+fs*.6:0)+tw,x0=(C.width-tot)/2;
-  if(em)y.drawImage(em,x0,cy-es/2,es,es);y.fillStyle='#3a2b22';y.textAlign='left';y.textBaseline='middle';y.fillText('Maria & Shaher',x0+(em?es+fs*.6:0),cy-fs*.18);
-  y.font=`400 ${Math.round(fs*.32)}px Cinzel,serif`;y.fillStyle='#86704a';y.textAlign='center';y.fillText('0 1  ·  1 0  ·  2 7',x0+(em?es+fs*.6:0)+tw/2,cy+fs*.55);
+  const es=bb*.4,fs=Math.round(bb*.19);if(em)y.drawImage(em,mid-es/2,top+bb*.07,es,es);
+  y.textAlign='center';y.textBaseline='middle';y.fillStyle='#3a2b22';y.font=`400 ${fs}px "Pinyon Script",cursive`;y.fillText('Maria & Shaher',mid,top+bb*(em?.62:.45));
+  y.fillStyle='#86704a';y.font=`400 ${Math.round(fs*.4)}px Cinzel,serif`;y.fillText(D,mid,top+bb*(em?.84:.7));
   return new Promise(ok=>C.toBlob(ok,'image/jpeg',CAM.q))}
  return new Promise(ok=>c.toBlob(ok,'image/jpeg',CAM.q));
 }
-async function camKeep(blob){
- const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),name=($('#camName').value||'').trim();
+/* Keep: the shot is counted and the camera is ready again at once; developing and sending happen behind the scenes */
+let camDeveloping=0;
+function camKeepNow(){
+ if(!camPending)return;const p=camDevelopPending(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),name=($('#camName').value||'').trim();
  try{localStorage.setItem('cam-name',name)}catch(e){}
- camSetUsed(camUsed()+1);camShots.push({id,url:URL.createObjectURL(blob),sent:!UPLOAD_ON()?null:false});camRender();
- if(UPLOAD_ON()){const data=await b64(blob);try{await camDB.put({id,name,data,ts:Date.now()})}catch(e){camQ.push({id,name,data})}camHold=0;camSend()}
+ const shot={id,url:'',sent:UPLOAD_ON()?false:null};camShots.push(shot);camSetUsed(camUsed()+1);camStill(null);$('#camStatus').textContent='';camRender();camDeveloping++;camUpStatus();
+ p.then(async blob=>{shot.url=URL.createObjectURL(blob);camRender();if(UPLOAD_ON())camQueue({id,name,data:await b64(blob),ts:Date.now()})})
+  .catch(e=>{console.warn('camera: develop failed',e);camWhy='could not develop the photo'})
+  .finally(()=>{camDeveloping--;camUpStatus()});
  if(!camLeft())setTimeout(()=>camShow(true),900);
 }
 const b64=async blob=>{if(!blob)return'';try{const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}catch(e){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ok('');r.readAsDataURL(blob)})}};
 const isJpeg=d=>typeof d==='string'&&d.startsWith('/9j/');
-/* uploads run in the background, up to 3 at once, so guests never wait to keep shooting */
-const camFly=new Set();let camHold=0,camRetryT=0,camSentN=0,camWhy='';
-function camUpStatus(){const n=camFly.size;$('#camRoll').classList.toggle('up',n>0);
- if(camPending)return;   /* don't talk over the review screen */
- $('#camStatus').textContent=camWhy?(CAM_TEST?`Upload problem (test info): ${camWhy}`:'No signal right now. Your photos are safe on this phone and will send automatically.')
-  :n?(n>1?`Sending ${n} photos to Maria & Shaher… keep shooting!`:'Sending to Maria & Shaher… keep shooting!')
-  :camSentN?(camSentN>1?`${camSentN} photos sent to Maria & Shaher ✓`:'Sent to Maria & Shaher ✓'):''}
+/* sending: photos wait in memory (and in the phone's storage, in case the page closes) and go out 2 at a time */
+const camOut=new Map(),camFly=new Set();let camHold=0,camRetryT=0,camSentN=0,camWhy='';
+const camIDB=fn=>Promise.race([fn(),new Promise((_,no)=>setTimeout(()=>no(new Error('storage timeout')),2500))]).catch(()=>null);
+function camQueue(it){camOut.set(it.id,it);camIDB(()=>camDB.put(it));camHold=0;camSend()}
+function camUpStatus(){
+ const n=camOut.size+camDeveloping,el=$('#camUp');$('#camRoll').classList.toggle('up',n>0);
+ el.classList.toggle('busy',n>0&&!camWhy);el.classList.toggle('bad',!!camWhy&&n>0);
+ el.textContent=camWhy&&n?(CAM_TEST?`Upload problem (test info): ${camWhy}`:'No signal right now. Your photos are safe on this phone and will send automatically.')
+  :n?(n>1?`Sending ${n} photos to Maria & Shaher…`:'Sending your photo to Maria & Shaher…')
+  :camSentN?(camSentN>1?`All ${camSentN} photos sent to Maria & Shaher ✓`:'Sent to Maria & Shaher ✓'):''}
 async function camUp(it){
- let data=it.data;if(!isJpeg(data))data=await b64(it.blob);
- if(!isJpeg(data)){console.warn('camera: skipped unreadable photo',it.id);try{await camDB.del(it.id)}catch(e){}return}
- const body=JSON.stringify({id:it.id,name:it.name,data}),opt={method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'}};let ok=false,why='';
- try{const r=await fetch(LINKS.upload,opt);const j=await r.json().catch(()=>({ok:r.ok}));ok=r.ok&&j.ok!==false;if(!ok)why=j.error||('HTTP '+r.status)}
- catch(e){why=String(e&&e.message||e);try{await fetch(LINKS.upload,{...opt,mode:'no-cors'});ok=true}catch(e2){why+=' / '+(e2&&e2.message||e2)}}   /* some browsers block reading the reply: send blind */
- if(ok){camWhy='';camSentN++;try{await camDB.del(it.id)}catch(e){}const s=camShots.find(x=>x.id===it.id);if(s)s.sent=true}
- else{console.warn('camera upload failed:',why);camWhy=why;if(it.mem)camQ.push(it);camHold=Date.now()+15000;clearTimeout(camRetryT);camRetryT=setTimeout(camSend,15000)}
+ const body=JSON.stringify({id:it.id,name:it.name,data:it.data}),opt={method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'}};let ok=false,why='';
+ const ac=window.AbortController?new AbortController():null,t=ac&&setTimeout(()=>ac.abort(),60000);
+ try{const r=await fetch(LINKS.upload,{...opt,signal:ac&&ac.signal});const j=await r.json().catch(()=>({ok:r.ok}));ok=r.ok&&j.ok!==false;if(!ok)why=j.error||('HTTP '+r.status)}
+ catch(e){why=String(e&&e.name==='AbortError'?'timed out':(e&&e.message||e));
+  if(e&&e.name!=='AbortError'){try{await fetch(LINKS.upload,{...opt,mode:'no-cors'});ok=true}catch(e2){why+=' / '+(e2&&e2.message||e2)}}}   /* some browsers block reading the reply: send blind */
+ clearTimeout(t);
+ if(ok){camWhy='';camSentN++;camOut.delete(it.id);camIDB(()=>camDB.del(it.id));const s=camShots.find(x=>x.id===it.id);if(s)s.sent=true}
+ else{console.warn('camera upload failed:',why);camWhy=why;camHold=Date.now()+10000;clearTimeout(camRetryT);camRetryT=setTimeout(camSend,10000)}
 }
-async function camSend(){
+function camSend(){
  if(!UPLOAD_ON()||Date.now()<camHold)return;
- let items=[];try{items=await camDB.all()}catch(e){}
- items=items.concat(camQ.splice(0).map(it=>({...it,mem:true})));
- for(const it of items){if(camFly.has(it.id))continue;if(camFly.size>=3){if(it.mem)camQ.push(it);continue}
+ for(const it of camOut.values()){if(camFly.size>=2)break;if(camFly.has(it.id))continue;
   camFly.add(it.id);camUp(it).finally(()=>{camFly.delete(it.id);camUpStatus();camSend()})}
  camUpStatus();
 }
+/* photos left over from an earlier visit (page closed before they sent) */
+function camResume(){camIDB(()=>camDB.all()).then(list=>{for(const it of list||[]){if(!isJpeg(it.data)){camIDB(()=>camDB.del(it.id));continue}if(!camOut.has(it.id))camOut.set(it.id,it)}camSend()})}
 let camWarm=false;function camWake(){if(camWarm||!UPLOAD_ON())return;camWarm=true;fetch(LINKS.upload,{mode:'no-cors'}).catch(()=>{})}   /* wakes Google's script so the first photo sends faster */
-function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`<a href="${s.url}" download="maria-shaher-${i+1}.jpg"><img src="${s.url}" alt="Photo ${i+1}">${s.sent===false?'<i>sending</i>':''}</a>`).join(''):'<p>No photos yet. Go take some!</p>'}
+function camGrid(){const S=camShots.filter(s=>s.url);$('#camGrid').innerHTML=S.length?S.map((s,i)=>`<a href="${s.url}" download="maria-shaher-${i+1}.jpg"><img src="${s.url}" alt="Photo ${i+1}">${s.sent===false?'<i>sending</i>':''}</a>`).join(''):'<p>No photos yet. Go take some!</p>'}
 {
  /* test copies only (Claude preview, test.html): a button to reload the roll; never on the guests' site */
  if(location.hostname!=='shaherissa.github.io'||/test\.html$/.test(location.pathname))document.querySelectorAll('.cam-reset').forEach(b=>{b.hidden=false;b.onclick=()=>{camSetUsed(0);$('#camStatus').textContent='New roll loaded: 12 shots.';camShow(true);if(!camStream){$('#camStart').hidden=false;$('#camLive').hidden=true}}});
@@ -816,12 +842,13 @@ function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`
   else{const o2=$('#camOv2');if(drag.n!==n){camPaintOv(o2,L[n]);drag.n=n}o2.hidden=false;$('#camOv').style.transform=`translateX(${dx}px)`;o2.style.transform=`translateX(${dx+(dx<0?W:-W)}px)`}
   drag.target=n}
  function dragEnd(commit,dx){const W=$('.cam-vf').clientWidth,d=dx<0?-1:1,dur=260;
+  if(commit&&drag&&drag.target!=null)setI(drag.target);   /* the choice counts right away, even mid-animation */
   if(camMode==='film'){const g=ghost(),from=g.style.clipPath,to=commit?'inset(0 0 0 0)':(d<0?'inset(0 0 0 100%)':'inset(0 100% 0 0)');
-   const fin=()=>{if(commit){setI(drag2.target);camFilters()}g.classList.remove('on');g.style.clipPath=''};const drag2=drag;
+   const fin=()=>{if(commit)camFilters();g.classList.remove('on');g.style.clipPath=''};
    g.animate([{clipPath:from},{clipPath:to}],{duration:dur,easing:ease}).onfinish=fin}
-  else{const o=$('#camOv'),o2=$('#camOv2'),drag2=drag,end=commit?d*W:0;
+  else{const o=$('#camOv'),o2=$('#camOv2'),end=commit?d*W:0;
    o.animate([{transform:`translateX(${dx}px)`},{transform:`translateX(${end}px)`}],{duration:dur,easing:ease});
-   o2.animate([{transform:`translateX(${dx-d*W}px)`},{transform:`translateX(${end-d*W}px)`}],{duration:dur,easing:ease}).onfinish=()=>{if(commit)setI(drag2.target);camFilters()}}
+   o2.animate([{transform:`translateX(${dx-d*W}px)`},{transform:`translateX(${end-d*W}px)`}],{duration:dur,easing:ease}).onfinish=()=>camFilters()}
  }
  function jump(i){if(!camMode||i===curI())return;const d=i>curI()?-1:1,W=$('.cam-vf').clientWidth;drag={n:null,target:i};
   if(camMode==='film'){const g=ghost();if(g.tagName==='IMG')g.src=$('#camStill').src;g.style.filter=list()[i].css;g.classList.add('on');g.style.clipPath=d<0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'}
@@ -853,8 +880,7 @@ function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`
   try{const bm=await camDecode(f);
    if($('#camLive').hidden){$('#camStart').hidden=true;$('#camLive').hidden=false}camStill(f,bm)}
   catch(x){$('#camStatus').textContent='That photo could not be opened. Please try again.'}};
- $('#camKeepBtn').onclick=async()=>{if(!camPending)return;const b=$('#camKeepBtn');b.disabled=true;b.textContent='Developing…';
-  const blob=await camDevelopPending();camStill(null);b.disabled=false;b.textContent='Keep & take another';camKeep(blob);
+ $('#camKeepBtn').onclick=()=>{camKeepNow();
   if(!camStream&&camLeft())$('#camPh').hidden=false};
  $('#camRetake').onclick=()=>{camStill(null);$('#camStatus').textContent='';if(!camStream)$('#camFile').click()};
  $('#camSave').onclick=async()=>{if(!camPending)return;const ready=camDevReady();
@@ -864,7 +890,7 @@ function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`
  $('#camSheetX').onclick=()=>$('#camSheet').hidden=true;
  $('#camSheet').onclick=e=>{if(e.target.id==='camSheet')$('#camSheet').hidden=true};
  addEventListener('online',()=>{camHold=0;camSend()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)camSend()});
- camSend();
+ camResume();
 }
 
 /* routing */
