@@ -255,6 +255,11 @@ footer a{color:var(--goldL);text-underline-offset:3px}
 .camx .ic{width:84px;height:84px;margin-bottom:12px;background:radial-gradient(circle at 50% 40%,var(--card),var(--mist));transform:rotate(-6deg);animation:camBob 4.5s ease-in-out infinite}
 .camx .ic svg.insta,.tile .ic svg.insta{width:56px;height:56px;overflow:visible}
 .tile .ic svg.insta{width:30px;height:30px}
+.tile .fun{display:flex;gap:10px;justify-content:center;margin-bottom:2px}
+.tile .fun i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--gilt);color:#fff;box-shadow:0 6px 14px #8f7a4f33;animation:funHop 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.tile .fun i:nth-child(even){background:var(--mist);color:var(--goldT);box-shadow:none;outline:1px solid #a08a5c55}
+.tile .fun svg{width:27px;height:27px}
+@keyframes funHop{0%,60%,100%{transform:translateY(0) rotate(0)}70%{transform:translateY(-5px) rotate(-6deg)}80%{transform:translateY(0) rotate(4deg)}}
 .tile .insta rect[fill]{fill:none}
 .insta .pic{transform-box:fill-box;transform-origin:50% 100%;animation:camPic 4.5s ease-in-out infinite}
 .insta .spk{transform-box:fill-box;transform-origin:center;animation:camSpk 4.5s ease-in-out infinite}
@@ -590,9 +595,14 @@ const ic={
  note:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
  camera:'<path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'};
 const INSTA=`<svg class="insta" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pic"><rect x="9.5" y="1.8" width="13" height="10" rx="1" transform="rotate(-7 16 7)" fill="var(--card)"/><rect x="11.3" y="3.4" width="9.4" height="5.6" rx=".4" transform="rotate(-7 16 7)" fill="currentColor" fill-opacity=".18" stroke="none"/></g><rect x="3" y="9" width="26" height="19" rx="4" fill="var(--card)"/><path d="M3 15.2h5.2M24.8 15.2H29" opacity=".55"/><rect x="5.8" y="11.4" width="5" height="2.6" rx=".8"/><rect x="22.6" y="7.4" width="3.4" height="1.6" rx=".6"/><circle cx="16.5" cy="19" r="6.2"/><circle cx="16.5" cy="19" r="3.3"/><path d="M14.9 17.6a2 2 0 0 1 1.6-.9" opacity=".8"/><path class="spk" d="M28.5 2.2v3.2M26.9 3.8h3.2" stroke-width="1.2"/></svg>`;
+const FUN=(()=>{const P={camera:'<path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.3" r="3.3"/>',
+  music:'<path d="M9 17.5V5.5l10-2v12"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="16.6" cy="15.5" r="2.4"/>',
+  dance:'<circle cx="13.5" cy="3.8" r="1.8"/><path d="M13 6.6l-1.2 6 3.2 3-1.2 5.4M11.8 12.6l-3.6 2.2-2.2 4.2M12.8 8.2l3.8-1.6 2.6-2.4M12.8 8.2 8.6 9.4 6.2 7.2"/>',
+  cheers:'<path d="M5.2 3.5 9.6 4.6 8.4 9.4a2.3 2.3 0 0 1-4.4-1.1z"/><path d="M6.2 10.3 4.8 16M3 15.5l3.6.9"/><path d="M18.8 3.5 14.4 4.6l1.2 4.8a2.3 2.3 0 0 0 4.4-1.1z"/><path d="M17.8 10.3 19.2 16M21 15.5l-3.6.9"/><path d="M12 1.5v1.6M10.4 2.6l.8.8M13.6 2.6l-.8.8"/>'};
+ return '<span class="fun">'+['camera','music','dance','cheers'].map((k,i)=>`<i style="--d:${i*.18}s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg></i>`).join('')+'</span>'})();
 const linkBtn=(url,label)=>/^https:\/\//.test(url||'')?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`:`<span class="btn off">Link coming soon</span>`;
 const ex=[
- ['camera','Catch the moment','Snap the night like a disposable camera. Every shot lands in our shared album.','<a class="btn snap" href="#camera">Start snapping</a>'],
+ ['camera','Catch the moment','Snap the night like a disposable camera. Every shot goes straight to the bride and groom to enjoy.','<a class="btn snap" href="#camera">Start snapping</a>'],
  ['song','Request a song','Tell us the song that will get you on the dance floor.',`<form class="inl" data-kind="song" novalidate><label class="sr" for="fSong">Song recommendation</label><input id="fSong" name="s" required maxlength="300" placeholder="Song and artist"><p class="gferr" role="alert"></p><button class="btn" type="submit">Send song</button></form>`],
  ['note','Leave us a note','A wish, a memory or advice for the road ahead. We will treasure every word.',`<form class="inl" data-kind="note" id="noteForm" novalidate><label class="sr" for="fName">Your name</label><input id="fName" name="n" autocomplete="name" required maxlength="120" placeholder="Your name"><label class="sr" for="fNote">Your note</label><textarea id="fNote" name="m" required maxlength="4000" placeholder="Write your note here"></textarea><p class="gferr" role="alert"></p><button class="btn" type="submit">Send note</button></form>`]];
 const exCard=e=>`<div class="extra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`;
@@ -604,7 +614,7 @@ $('#registryCard').innerHTML=regCard;
   seat:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>',
   menu:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 2-3 5-3 8h3v10"/>',extras:ic.camera,thanks:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'};
  const T=[['schedule','Schedule','Times and places'],['seat','Find your seat','Your table and the room'],['extras','Celebrate','Grab the camera, request a song and leave us a note','Join the fun'],['registry','Registry','Gifts for the couple','View our registry'],['menu','Menu','Dinner and dietary notes'],['thanks','Thank you','A note from us']];
- $('#tiles').innerHTML=T.map(([k,h,p,c])=>k==='registry'?regCard:`<a class="tile${c?' big':''}" href="#${k}"><span class="ic">${k==='extras'?INSTA:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`}</span><b>${h}</b><span class="tp">${p}</span>${c?`<span class="tc">${c} →</span>`:''}</a>`).join('')}
+ $('#tiles').innerHTML=T.map(([k,h,p,c])=>k==='registry'?regCard:`<a class="tile${c?' big':''}" href="#${k}">${k==='extras'?FUN:`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></span>`}<b>${h}</b><span class="tp">${p}</span>${c?`<span class="tc">${c} →</span>`:''}</a>`).join('')}
 $('#extrasList').innerHTML=ex.map(e=>`<div class="extra${e[0]==='camera'?' camx':''}"><div class="ic">${e[0]==='camera'?INSTA:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg>`}</div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`).join('');
 
 /* Menu: fill in courses as {course:'Starter',dishes:[{name:'',desc:'',tags:['V','GF']}]} */
