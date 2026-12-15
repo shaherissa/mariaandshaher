@@ -113,14 +113,17 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .cam-modes button svg{width:18px;height:18px}
 .cam-modes button[aria-pressed=true]{background:#f3e6c4;color:#2a201a;border-color:#f3e6c4}
 .cam-vf{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.cam-pick{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#1e1611c7;backdrop-filter:blur(6px);color:#fff8e8;z-index:2}
+.cam-pick{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#1e1611c7;backdrop-filter:blur(6px);color:#fff8e8;z-index:2}
 .cam-pick[hidden],.cam-hint[hidden]{display:none}
-.cam-pick button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:#f3e6c4;font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px}
-.cam-pick div{min-width:120px;text-align:center}
-.cam-pick b{display:block;font:400 19px/1.1 "Instrument Serif",serif}
-.cam-pick span{display:flex;justify-content:center;gap:5px;margin-top:4px}
-.cam-pick span i{width:6px;height:6px;border-radius:50%;background:#f3e6c455}
-.cam-pick span i.on{background:#f3e6c4}
+.cam-pick span{display:flex;justify-content:center;gap:2px}
+.cam-pick button{width:26px;height:26px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.cam-pick button i{width:8px;height:8px;border-radius:50%;background:#f3e6c466;transition:transform .2s,background .2s}
+.cam-pick button[aria-checked=true] i{background:#f3e6c4;transform:scale(1.25)}
+.cam-review{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:min(100%,420px);margin:0 auto;flex:none;min-height:78px}
+.cam-review[hidden],.cam-bar[hidden],.cam-ov[hidden]{display:none}
+.cam-keep{padding:14px 20px;border-radius:999px;border:0;background:var(--gilt);color:#fff;font:500 16px "EB Garamond",serif;cursor:pointer;box-shadow:0 8px 20px #0006;white-space:nowrap}
+.cam-sm{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#f3e6c4;font:400 13px "EB Garamond",serif;cursor:pointer;padding:6px}
+.cam-sm svg{width:24px;height:24px}
 .cam-hint{position:absolute;left:0;right:0;top:50%;text-align:center;color:#fff;font-size:17px;text-shadow:0 2px 10px #000a;animation:hint 1.6s ease forwards;pointer-events:none}
 @keyframes hint{0%,60%{opacity:1}100%{opacity:0}}
 .cam-filters{display:flex;justify-content:safe center;gap:8px;overflow-x:auto;width:100%;max-width:560px;padding:2px 6px;box-sizing:border-box;scrollbar-width:none;flex:none}
@@ -509,11 +512,16 @@ h2{font-size:clamp(40px,8vw,56px)!important}
   <p class="cam-small" id="camTest"></p>
  </div>
  <div class="cam-live" id="camLive" hidden>
-  <div class="cam-vf"><video id="camVideo" playsinline muted autoplay></video><video id="camGhostV" class="ghost" playsinline muted autoplay aria-hidden="true"></video><img id="camStill" alt="Your photo" hidden><img id="camGhostI" class="ghost" alt="" aria-hidden="true"><div class="cam-ph" id="camPh" hidden>Tap the shutter to open your camera</div><div class="cam-vig"></div><div class="cam-ovw"><div class="cam-ov" id="camOv"></div></div><div class="cam-flash" id="camFlash"></div>
-   <div class="cam-pick" id="camPick" hidden><button type="button" data-step="-1" aria-label="Previous">‹</button><div><b id="camPickName"></b><span id="camPickDots"></span></div><button type="button" data-step="1" aria-label="Next">›</button></div>
+  <div class="cam-vf"><video id="camVideo" playsinline muted autoplay></video><video id="camGhostV" class="ghost" playsinline muted autoplay aria-hidden="true"></video><img id="camStill" alt="Your photo" hidden><img id="camGhostI" class="ghost" alt="" aria-hidden="true"><div class="cam-ph" id="camPh" hidden>Tap the shutter to open your camera</div><div class="cam-vig"></div><div class="cam-ovw"><div class="cam-ov" id="camOv"></div><div class="cam-ov" id="camOv2" hidden></div></div><div class="cam-flash" id="camFlash"></div>
+   <div class="cam-pick" id="camPick" hidden><span id="camPickDots" role="radiogroup"></span></div>
    <div class="cam-hint" id="camHint" hidden>Swipe to see more</div></div>
   <div class="cam-modes"><button type="button" data-mode="film" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="10" r="5"/><circle cx="15" cy="10" r="5"/><circle cx="12" cy="15" r="5"/></svg>Add filter</button><button type="button" data-mode="frame" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M8 6v12M16 6v12M4 18h16"/></svg>Add a keepsake touch</button></div>
-  <div class="cam-bar">
+  <div class="cam-review" id="camReview" hidden>
+   <button type="button" class="cam-sm" id="camRetake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg>Retake</button>
+   <button type="button" class="cam-keep" id="camKeepBtn">Keep &amp; take another</button>
+   <button type="button" class="cam-sm" id="camSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save</button>
+  </div>
+  <div class="cam-bar" id="camBar">
    <button class="cam-roll" id="camRoll" type="button" aria-label="Your photos"></button>
    <button class="cam-shut" id="camShut" type="button" aria-label="Take photo"><i></i></button>
    <button class="cam-flip" id="camFlip" type="button" aria-label="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2M14 9v2h-2M10 17v-2h2"/></svg></button>
@@ -734,7 +742,7 @@ function camRender(){
 }
 function camShow(on){
  const v=$('#camera-view');v.hidden=!on;document.body.classList.toggle('camopen',on);
- if(!on){camStop();return}
+ if(!on){if(camPending){const bm=camPending;camDevelopPending().then(camKeep);camStill(null)}camStop();return}
  camRender();const done=!camLeft();if(done)camStop();$('#camDone').hidden=!done;$('#camStart').hidden=done||!!camStream;$('#camLive').hidden=done||!camStream;
 }
 function camStop(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}}
@@ -747,24 +755,27 @@ async function camStart(){
   $('#camStart').hidden=true;$('#camLive').hidden=false;camStill(null);camRender();
  }catch(e){camStream=null;$('#camStart').hidden=true;$('#camLive').hidden=false;camStill(null);camRender();$('#camFile').click()}   /* no live camera (blocked or in-app browser): use the phone's own camera */
 }
-function camFilters(d,what){
- const anim=d&&!still&&Element.prototype.animate,ease='cubic-bezier(.2,.8,.2,1)',dur=380;
- if(anim&&what==='film'){const still2=!$('#camStill').hidden,g=still2?$('#camGhostI'):$('#camGhostV');if(still2)g.src=$('#camStill').src;
-  g.style.filter=camFilm.css;g.classList.add('on');
-  g.animate([{clipPath:d>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:dur,easing:ease}).onfinish=()=>{$('#camVideo').style.filter=camFilm.css;$('#camStill').style.filter=camFilm.css;g.classList.remove('on')}}
- if(anim&&what==='frame'){const old=$('#camOv').cloneNode(true);old.removeAttribute('id');$('#camOv').after(old);
-  old.animate([{transform:'translateX(0)'},{transform:`translateX(${-d*100}%)`}],{duration:dur,easing:ease}).onfinish=()=>old.remove();
-  $('#camOv').animate([{transform:`translateX(${d*100}%)`},{transform:'translateX(0)'}],{duration:dur,easing:ease})}
- if(anim)$('#camPickName').animate([{transform:`translateX(${d*24}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:ease});
+const ovHTML=k=>k==='names'?`<div class="nm">Maria &amp; Shaher<small>01 · 10 · 27</small></div>`:k==='emblem'?`<img class="em" src="monogram.webp" alt="">`:k==='pol'?`<div class="pb"><img src="monogram.webp" alt=""><span>Maria &amp; Shaher<br><small>01 · 10 · 27</small></span></div>`:'';
+function camPaintOv(el,fr){el.className='cam-ov'+(fr.id==='pol'?' pol':'');el.innerHTML=ovHTML(fr.id)}
+function camFilters(){
  document.querySelectorAll('.cam-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===camMode));
  const L=camMode==='film'?FILMS:FRAMES,cur=camMode==='film'?camFilm:camFrame;$('#camPick').hidden=!camMode;
- if(camMode){$('#camPickName').textContent=cur.name;$('#camPickDots').innerHTML=L.map(f=>`<i class="${f===cur?'on':''}"></i>`).join('')}
- const ov=$('#camOv'),k=camFrame.id;ov.className='cam-ov'+(k==='pol'?' pol':'');
- ov.innerHTML=k==='names'?`<div class="nm">Maria &amp; Shaher<small>01 · 10 · 27</small></div>`:k==='emblem'?`<img class="em" src="monogram.webp" alt="">`:k==='pol'?`<div class="pb"><img src="monogram.webp" alt=""><span>Maria &amp; Shaher<br><small>01 · 10 · 27</small></span></div>`:'';if(!(anim&&what==='film')){$('#camVideo').style.filter=camFilm.css;$('#camStill').style.filter=camFilm.css}}
-/* phone-camera mode (no live viewfinder): show the photo, let guests try films, keep with the shutter */
-function camStill(file,bm){const im=$('#camStill');if(im.src)URL.revokeObjectURL(im.src);
- if(file){camPending=bm;im.src=URL.createObjectURL(file);im.hidden=false;$('#camPh').hidden=true;$('#camStatus').textContent='Try a film below, then tap the shutter to keep it.';$('#camFlip').setAttribute('aria-label','Retake')}
- else{camPending=null;im.removeAttribute('src');im.hidden=true;$('#camPh').hidden=!!camStream;$('#camFlip').setAttribute('aria-label',camStream?'Switch camera':'Retake')}}
+ if(camMode)$('#camPickDots').innerHTML=L.map((f,i)=>`<button type="button" role="radio" aria-checked="${f===cur}" aria-label="${esc(f.name)}" data-i="${i}"><i></i></button>`).join('');
+ camPaintOv($('#camOv'),camFrame);$('#camOv').style.transform='';$('#camOv2').hidden=true;
+ $('#camVideo').style.filter=camFilm.css;$('#camStill').style.filter=camFilm.css;
+}
+/* review: the photo just taken (or picked) waits here so guests can try films and touches before keeping it */
+let camDev=null;
+function camStill(file,bm){const im=$('#camStill');if(im.src)URL.revokeObjectURL(im.src);camDev=null;
+ const on=!!file;camPending=on?bm:null;
+ if(on){im.src=URL.createObjectURL(file);im.hidden=false;$('#camPh').hidden=true;$('#camStatus').textContent='Add a filter or keepsake touch, then keep it.'}
+ else{im.removeAttribute('src');im.hidden=true;$('#camPh').hidden=!!camStream}
+ $('#camReview').hidden=!on;$('#camBar').hidden=on;
+}
+async function camDevelopPending(){const key=camFilm.id+'|'+camFrame.id;if(camDev&&camDev.key===key)return camDev.blob;const bm=camPending;const blob=await camDevelop(bm,bm.width,bm.height,false);camDev={key,blob};return blob}
+async function camSaveBlob(blob){const f=new File([blob],'maria-and-shaher.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='maria-and-shaher.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 /* develop: draw the frame, then run the film look pixel by pixel (works the same on iPhone and Android) */
 function camDevelop(src,sw,sh,mirror,vf){
  const W=!vf&&sw>=sh?1600:1200,H=!vf&&sw>=sh?1200:1600,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
@@ -822,26 +833,57 @@ function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`
  try{$('#camName').value=localStorage.getItem('cam-name')||''}catch(e){}
  camFilters();
  $('#camGo').onclick=camStart;
- const step=d=>{if(!camMode)return;if(camMode==='film'){const i=FILMS.indexOf(camFilm);camFilm=FILMS[(i+d+FILMS.length)%FILMS.length]}else{const i=FRAMES.indexOf(camFrame);camFrame=FRAMES[(i+d+FRAMES.length)%FRAMES.length]}camFilters(d,camMode)};
+ const list=()=>camMode==='film'?FILMS:FRAMES,curI=()=>list().indexOf(camMode==='film'?camFilm:camFrame);
+ const setI=i=>{const L=list();if(camMode==='film')camFilm=L[i];else camFrame=L[i]};
+ const ease='cubic-bezier(.2,.8,.2,1)';
+ let drag=null;
+ const ghost=()=>$('#camStill').hidden?$('#camGhostV'):$('#camGhostI');
+ function dragPaint(dx){const vf=$('.cam-vf'),W=vf.clientWidth,L=list(),n=(curI()+(dx<0?1:-1)+L.length)%L.length;
+  if(camMode==='film'){const g=ghost();if(g.tagName==='IMG'&&g.src!==$('#camStill').src)g.src=$('#camStill').src;g.style.filter=L[n].css;g.classList.add('on');
+   g.style.clipPath=dx<0?`inset(0 0 0 ${Math.max(0,W+dx)}px)`:`inset(0 ${Math.max(0,W-dx)}px 0 0)`}
+  else{const o2=$('#camOv2');if(drag.n!==n){camPaintOv(o2,L[n]);drag.n=n}o2.hidden=false;$('#camOv').style.transform=`translateX(${dx}px)`;o2.style.transform=`translateX(${dx+(dx<0?W:-W)}px)`}
+  drag.target=n}
+ function dragEnd(commit,dx){const W=$('.cam-vf').clientWidth,d=dx<0?-1:1,dur=260;
+  if(camMode==='film'){const g=ghost(),from=g.style.clipPath,to=commit?'inset(0 0 0 0)':(d<0?'inset(0 0 0 100%)':'inset(0 100% 0 0)');
+   const fin=()=>{if(commit){setI(drag2.target);camFilters()}g.classList.remove('on');g.style.clipPath=''};const drag2=drag;
+   g.animate([{clipPath:from},{clipPath:to}],{duration:dur,easing:ease}).onfinish=fin}
+  else{const o=$('#camOv'),o2=$('#camOv2'),drag2=drag,end=commit?d*W:0;
+   o.animate([{transform:`translateX(${dx}px)`},{transform:`translateX(${end}px)`}],{duration:dur,easing:ease});
+   o2.animate([{transform:`translateX(${dx-d*W}px)`},{transform:`translateX(${end-d*W}px)`}],{duration:dur,easing:ease}).onfinish=()=>{if(commit)setI(drag2.target);camFilters()}}
+ }
+ function jump(i){if(!camMode||i===curI())return;const d=i>curI()?-1:1,W=$('.cam-vf').clientWidth;drag={n:null,target:i};
+  if(camMode==='film'){const g=ghost();if(g.tagName==='IMG')g.src=$('#camStill').src;g.style.filter=list()[i].css;g.classList.add('on');g.style.clipPath=d<0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'}
+  else{const o2=$('#camOv2');camPaintOv(o2,list()[i]);o2.hidden=false;o2.style.transform=`translateX(${-d*W}px)`}
+  dragEnd(true,d*1)}
  document.querySelector('.cam-modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;camMode=camMode===b.dataset.mode?null:b.dataset.mode;camFilters();
   if(camMode){const h=$('#camHint');h.hidden=false;h.style.animation='none';void h.offsetWidth;h.style.animation=''}};
- $('#camPick').onclick=e=>{const b=e.target.closest('[data-step]');if(b)step(+b.dataset.step)};
- {let sx=null,sy=0;const vf=$('.cam-vf');
-  vf.addEventListener('pointerdown',e=>{if(e.target.closest('.cam-pick'))return;sx=e.clientX;sy=e.clientY});
-  vf.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){if(!camMode){camMode='film';}step(dx<0?1:-1)}});
-  vf.addEventListener('pointercancel',()=>sx=null)}
+ $('#camPick').onclick=e=>{const b=e.target.closest('[data-i]');if(b)jump(+b.dataset.i)};
+ {const vf=$('.cam-vf');let sx=0,sy=0,down=false,t0=0;
+  vf.addEventListener('pointerdown',e=>{if(e.target.closest('.cam-pick'))return;down=true;sx=e.clientX;sy=e.clientY;t0=performance.now();drag=null});
+  vf.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+   if(!drag){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;if(!camMode){camMode='film';camFilters()}drag={n:null,target:null};try{vf.setPointerCapture(e.pointerId)}catch(x){}}
+   e.preventDefault();dragPaint(dx)});
+  const up=e=>{if(!down)return;down=false;if(!drag)return;const dx=e.clientX-sx,W=vf.clientWidth,v=Math.abs(dx)/Math.max(1,performance.now()-t0);
+   dragEnd(e.type==='pointerup'&&(Math.abs(dx)>W*.22||v>.5),dx)};
+  vf.addEventListener('pointerup',up);vf.addEventListener('pointercancel',up)}
  $('#camFlip').onclick=()=>{if(!camStream){camStill(null);$('#camFile').click();return}camFacing=camFacing==='user'?'environment':'user';camStart()};
  $('#camShut').onclick=async()=>{
   if(!camLeft())return;const vd=$('#camVideo');
-  if(camPending){const bm=camPending;$('#camShut').disabled=true;const blob=await camDevelop(bm,bm.width,bm.height,false);$('#camShut').disabled=false;camStill(null);$('#camStatus').textContent='Kept ✓ Tap the shutter for another.';camKeep(blob);return}
   if(!camStream||!vd.videoWidth){$('#camFile').click();return}
   const fl=$('#camFlash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');navigator.vibrate?.(25);
-  $('#camShut').disabled=true;const blob=await camDevelop(vd,vd.videoWidth,vd.videoHeight,camFacing==='user',true);$('#camShut').disabled=false;camKeep(blob);
+  const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d'),sw=vd.videoWidth,sh=vd.videoHeight,r=Math.max(1200/sw,1600/sh);
+  if(camFacing==='user'){x.translate(1200,0);x.scale(-1,1)}x.drawImage(vd,(1200-sw*r)/2,(1600-sh*r)/2,sw*r,sh*r);
+  const raw=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));const bm=await createImageBitmap(c);camStill(raw,bm);
  };
  $('#camFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camLeft())return;
   try{const bm=await createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f));
    if($('#camLive').hidden){$('#camStart').hidden=true;$('#camLive').hidden=false}camStill(f,bm)}
   catch(x){$('#camStatus').textContent='That photo could not be opened. Please try again.'}};
+ $('#camKeepBtn').onclick=async()=>{if(!camPending)return;const b=$('#camKeepBtn');b.disabled=true;b.textContent='Developing…';
+  const blob=await camDevelopPending();camStill(null);b.disabled=false;b.textContent='Keep & take another';camKeep(blob);
+  if(!camStream&&camLeft())$('#camPh').hidden=false};
+ $('#camRetake').onclick=()=>{camStill(null);$('#camStatus').textContent='';if(!camStream)$('#camFile').click()};
+ $('#camSave').onclick=async()=>{if(!camPending)return;const b=$('#camSave');b.disabled=true;try{await camSaveBlob(await camDevelopPending())}finally{b.disabled=false}};
  $('#camRoll').onclick=()=>{camGrid();$('#camSheet').hidden=false};
  $('#camSheetX').onclick=()=>$('#camSheet').hidden=true;
  $('#camSheet').onclick=e=>{if(e.target.id==='camSheet')$('#camSheet').hidden=true};
