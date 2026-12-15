@@ -252,6 +252,21 @@ footer a{color:var(--goldL);text-underline-offset:3px}
 .extra .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--goldT)}
 .extra .ic svg{width:26px;height:26px}
 .extra h3{font-size:27px}
+.camx .ic{width:84px;height:84px;margin-bottom:12px;background:radial-gradient(circle at 50% 40%,var(--card),var(--mist));transform:rotate(-6deg);animation:camBob 4.5s ease-in-out infinite}
+.camx .ic svg.insta,.tile .ic svg.insta{width:56px;height:56px;overflow:visible}
+.tile .ic svg.insta{width:30px;height:30px}
+.tile .insta rect[fill]{fill:none}
+.insta .pic{transform-box:fill-box;transform-origin:50% 100%;animation:camPic 4.5s ease-in-out infinite}
+.insta .spk{transform-box:fill-box;transform-origin:center;animation:camSpk 4.5s ease-in-out infinite}
+@keyframes camBob{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-3px)}}
+@keyframes camPic{0%,55%,100%{transform:translateY(3px)}70%,90%{transform:translateY(-1.5px)}}
+@keyframes camSpk{0%,60%,100%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.15)}82%{opacity:.9;transform:scale(1)}}
+.btn.snap{position:relative;background:var(--gilt);color:#fffdf8;border:0;box-shadow:0 8px 20px #8f7a4f40,inset 0 1px 0 #ffffff55;transition:transform .15s}
+.btn.snap:active{transform:scale(.96)}
+.btn.snap .sh{width:20px;height:20px;border-radius:50%;border:2px solid #fffdf8;display:inline-grid;place-items:center;flex:none}
+.btn.snap .sh::after{content:"";width:10px;height:10px;border-radius:50%;background:#fffdf8;animation:snapPulse 2.4s ease-in-out infinite}
+@keyframes snapPulse{0%,70%,100%{transform:scale(1)}78%{transform:scale(.55)}86%{transform:scale(1.05)}}
+.btn.snap:hover .sh::after{animation-duration:.9s}
 .extra p{color:var(--soft);margin:6px 0 0;font-size:15px}
 .inl{margin-top:14px;display:flex;flex-direction:column;gap:10px;text-align:left}
 .inl input,.inl textarea{display:block;width:100%;padding:12px 14px;border:1px solid #a08a5c7f;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:12px;background:#fffdf8;background:light-dark(#fffdf8,#2a211b);color:var(--ink);font:400 17px/1.4 "EB Garamond",Georgia,serif;box-sizing:border-box}
@@ -574,9 +589,10 @@ const ic={
  song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
  note:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
  camera:'<path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'};
+const INSTA=`<svg class="insta" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pic"><rect x="9.5" y="1.8" width="13" height="10" rx="1" transform="rotate(-7 16 7)" fill="var(--card)"/><rect x="11.3" y="3.4" width="9.4" height="5.6" rx=".4" transform="rotate(-7 16 7)" fill="currentColor" fill-opacity=".18" stroke="none"/></g><rect x="3" y="9" width="26" height="19" rx="4" fill="var(--card)"/><path d="M3 15.2h5.2M24.8 15.2H29" opacity=".55"/><rect x="5.8" y="11.4" width="5" height="2.6" rx=".8"/><rect x="22.6" y="7.4" width="3.4" height="1.6" rx=".6"/><circle cx="16.5" cy="19" r="6.2"/><circle cx="16.5" cy="19" r="3.3"/><path d="M14.9 17.6a2 2 0 0 1 1.6-.9" opacity=".8"/><path class="spk" d="M28.5 2.2v3.2M26.9 3.8h3.2" stroke-width="1.2"/></svg>`;
 const linkBtn=(url,label)=>/^https:\/\//.test(url||'')?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`:`<span class="btn off">Link coming soon</span>`;
 const ex=[
- ['camera','Grab a camera','Snap the night like a disposable camera. Every shot lands in our shared album.',(/^https:/.test(LINKS.camera)?linkBtn(LINKS.camera,'Open the camera'):'<a class="btn" href="#camera">Open the camera</a>')],
+ ['camera','Catch the moment','Snap the night like a disposable camera. Every shot lands in our shared album.','<a class="btn snap" href="#camera">Start snapping</a>'],
  ['song','Request a song','Tell us the song that will get you on the dance floor.',`<form class="inl" data-kind="song" novalidate><label class="sr" for="fSong">Song recommendation</label><input id="fSong" name="s" required maxlength="300" placeholder="Song and artist"><p class="gferr" role="alert"></p><button class="btn" type="submit">Send song</button></form>`],
  ['note','Leave us a note','A wish, a memory or advice for the road ahead. We will treasure every word.',`<form class="inl" data-kind="note" id="noteForm" novalidate><label class="sr" for="fName">Your name</label><input id="fName" name="n" autocomplete="name" required maxlength="120" placeholder="Your name"><label class="sr" for="fNote">Your note</label><textarea id="fNote" name="m" required maxlength="4000" placeholder="Write your note here"></textarea><p class="gferr" role="alert"></p><button class="btn" type="submit">Send note</button></form>`]];
 const exCard=e=>`<div class="extra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`;
@@ -588,8 +604,8 @@ $('#registryCard').innerHTML=regCard;
   seat:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="20.5" cy="12" r="1.3"/>',
   menu:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 2-3 5-3 8h3v10"/>',extras:ic.camera,thanks:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'};
  const T=[['schedule','Schedule','Times and places'],['seat','Find your seat','Your table and the room'],['extras','Celebrate','Grab the camera, request a song and leave us a note','Join the fun'],['registry','Registry','Gifts for the couple','View our registry'],['menu','Menu','Dinner and dietary notes'],['thanks','Thank you','A note from us']];
- $('#tiles').innerHTML=T.map(([k,h,p,c])=>k==='registry'?regCard:`<a class="tile${c?' big':''}" href="#${k}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></span><b>${h}</b><span class="tp">${p}</span>${c?`<span class="tc">${c} →</span>`:''}</a>`).join('')}
-$('#extrasList').innerHTML=ex.map(e=>`<div class="extra"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg></div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`).join('');
+ $('#tiles').innerHTML=T.map(([k,h,p,c])=>k==='registry'?regCard:`<a class="tile${c?' big':''}" href="#${k}"><span class="ic">${k==='extras'?INSTA:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`}</span><b>${h}</b><span class="tp">${p}</span>${c?`<span class="tc">${c} →</span>`:''}</a>`).join('')}
+$('#extrasList').innerHTML=ex.map(e=>`<div class="extra${e[0]==='camera'?' camx':''}"><div class="ic">${e[0]==='camera'?INSTA:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[e[0]]}</svg>`}</div><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`).join('');
 
 /* Menu: fill in courses as {course:'Starter',dishes:[{name:'',desc:'',tags:['V','GF']}]} */
 const MENU=[];
