@@ -104,11 +104,12 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .cam-ov .nm{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff;font:400 34px/1 "Pinyon Script",cursive;text-shadow:0 2px 10px #0009}
 .cam-ov .nm small{display:block;font:400 11px/1 Cinzel,serif;letter-spacing:.3em;margin-top:6px}
 .cam-ov .em{position:absolute;right:12px;bottom:12px;width:24%;filter:drop-shadow(0 2px 6px #0008)}
-.cam-ov.pol{box-shadow:inset 0 0 0 12px #f8f1e2,inset 0 -86px 0 0 #f8f1e2}
-.cam-ov .pb{position:absolute;left:0;right:0;bottom:6px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#3a2b22;font:400 21px/1 "Pinyon Script",cursive;text-align:center}
-.cam-ov .pb img{height:32px}
+.cam-ov.pol{box-shadow:inset 0 0 0 12px #f8f1e2,inset 0 -78px 0 0 #f8f1e2}
+.cam button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cam-ov .pb{position:absolute;left:0;right:0;bottom:4px;height:72px;display:flex;align-items:center;justify-content:center;gap:10px;color:#3a2b22;font:400 31px/1 "Pinyon Script",cursive;text-align:center}
+.cam-ov .pb img{height:62px}
 .cam-ov .pb span{display:block;line-height:1.05}
-.cam-ov .pb small{display:block;margin-top:3px;font:400 9px Cinzel,serif;letter-spacing:.2em;color:#86704a}
+.cam-ov .pb small{display:block;margin-top:5px;font:400 10px Cinzel,serif;letter-spacing:.2em;color:#86704a}
 .cam-modes{display:flex;justify-content:center;gap:10px;width:100%;flex:none}
 .cam-modes button{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid #a08a5c88;background:#2a201a;color:#f3e6c4;font:400 15px "EB Garamond",serif;cursor:pointer}
 .cam-modes button svg{width:18px;height:18px}
@@ -722,18 +723,22 @@ function camFilters(){
  if(camMode)$('#camPickDots').innerHTML=L.map((f,i)=>`<button type="button" role="radio" aria-checked="${f===cur}" aria-label="${esc(f.name)}" data-i="${i}"><i></i></button>`).join('');
  camPaintOv($('#camOv'),camFrame);$('#camOv').style.transform='';$('#camOv2').hidden=true;
  $('#camVideo').style.filter=camFilm.css;$('#camStill').style.filter=camFilm.css;
- camPrep();
+ 
 }
 /* review: the photo just taken (or picked) waits here so guests can try films and touches before keeping it */
 let camDev=null;
-function camStill(file,bm){const im=$('#camStill');if(im.src)URL.revokeObjectURL(im.src);camDev=null;
+function camStill(file,bm,kept){const im=$('#camStill');if(im.src)URL.revokeObjectURL(im.src);if(!kept&&camPending&&camPending!==bm){if(camDev&&camDev.bm===camPending)camDev=null;camFree(camPending)}
  const on=!!file;camPending=on?bm:null;
- if(on){im.src=URL.createObjectURL(file);im.hidden=false;$('#camPh').hidden=true;$('#camStatus').textContent='Add a filter or keepsake touch, then keep it.';camPrep()}
+ if(on){im.src=URL.createObjectURL(file);im.hidden=false;$('#camPh').hidden=true;$('#camStatus').textContent='Add a filter or keepsake touch, then keep it.'}
  else{im.removeAttribute('src');im.hidden=true;$('#camPh').hidden=!!camStream}
  $('#camReview').hidden=!on;$('#camBar').hidden=on;
 }
-let camPrepT=0;function camPrep(){clearTimeout(camPrepT);if(!camPending)return;camPrepT=setTimeout(()=>camDevelopPending().catch(()=>{}),350)}
-/* each look is developed once and reused; Keep never waits for it */
+/* developing (film look, keepsake, JPEG) happens one photo at a time, only while the guest isn't tapping,
+   so the shutter and buttons always answer at once. Canvases are freed right after use: iPhones have a
+   small canvas memory budget and return empty images once it is used up. */
+const camFree=c=>{try{if(c&&c.getContext){c.width=0;c.height=0}else if(c&&c.close)c.close()}catch(e){}};
+const camIdle=()=>new Promise(r=>setTimeout(r,0));
+let camLastTap=0;document.addEventListener('pointerdown',()=>{camLastTap=performance.now()},true);
 function camDevFor(bm,film,frame){const key=film.id+'|'+frame.id;if(camDev&&camDev.bm===bm&&camDev.key===key)return camDev.p;
  const d={bm,key,blob:null};d.p=camDevelop(bm,film,frame).then(b=>(d.blob=b));camDev=d;return d.p}
 function camDevelopPending(){return camDevFor(camPending,camFilm,camFrame)}
@@ -751,47 +756,71 @@ function camFxRun(d,W,H,f){
   const v=1-k2*((X-cx)*(X-cx)+dy2),n=g?rnd()*g:0;
   d[i]=R*v+n;d[i+1]=G*v+n;d[i+2]=B*v+n}}
  return d}
-/* runs in a background worker so taps never freeze; falls back to the page if a browser has no workers */
+/* the pixel work runs in a background worker; falls back to the page if a browser has no workers */
 const camFx=(()=>{let w=null,n=0;const wait=new Map();
  try{w=new Worker(URL.createObjectURL(new Blob(['onmessage=e=>{const{id,d,W,H,f}=e.data;('+camFxRun+')(d,W,H,f);postMessage({id,d},[d.buffer])}'],{type:'text/javascript'})));
   w.onmessage=e=>{const r=wait.get(e.data.id);if(r){wait.delete(e.data.id);r(e.data.d)}};
   w.onerror=()=>{w=null;const rs=[...wait.values()];wait.clear();rs.forEach(r=>r(null))}}catch(e){w=null}
  return(d,W,H,f)=>new Promise(ok=>{const inline=()=>ok(camFxRun(d,W,H,f));if(!w)return inline();
-  const id=++n,t=setTimeout(()=>{if(wait.delete(id))inline()},12000);wait.set(id,r=>{clearTimeout(t);r?ok(r):inline()});
-  try{w.postMessage({id,d,W,H,f:{bw:f.bw,m:f.m,add:f.add,con:f.con,grain:f.grain,vig:f.vig}})}catch(e){wait.delete(id);clearTimeout(t);inline()}})})();
-async function camDevelop(src,film,frame){
- const sw=src.width,sh=src.height,land=sw>sh,W=land?CAM.long:CAM.short,H=land?CAM.short:CAM.long,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const id=++n,t=setTimeout(()=>{if(wait.delete(id))inline()},15000);wait.set(id,r=>{clearTimeout(t);r?ok(r):inline()});
+  try{w.postMessage({id,d,W,H,f:{bw:f.bw,m:f.m,add:f.add,con:f.con,grain:f.grain,vig:f.vig}},[d.buffer])}catch(e){wait.delete(id);clearTimeout(t);inline()}})})();
+/* canvas to JPEG, checked; Safari fallback through toDataURL if toBlob gives nothing usable */
+async function camJpeg(c){
+ let b=await new Promise(ok=>{try{c.toBlob(ok,'image/jpeg',CAM.q)}catch(e){ok(null)}});
+ if(b&&b.size>1000){const h=new Uint8Array(await b.slice(0,2).arrayBuffer());if(h[0]===0xFF&&h[1]===0xD8)return b}
+ try{const u=c.toDataURL('image/jpeg',CAM.q);if(u.startsWith('data:image/jpeg')){const s=atob(u.split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}}catch(e){}
+ return null}
+async function camDevelop(src,film,frame,scale=1){
+ const sw=src.width,sh=src.height,land=sw>sh,W=Math.round((land?CAM.long:CAM.short)*scale),H=Math.round((land?CAM.short:CAM.long)*scale),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ if(!x){camFree(c);throw new Error('no canvas memory')}
  const r=Math.max(W/sw,H/sh),dw=sw*r,dh=sh*r;x.imageSmoothingQuality='high';x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
- if(!film.plain){const img=x.getImageData(0,0,W,H),out=await camFx(img.data,W,H,film);x.putImageData(new ImageData(new Uint8ClampedArray(out.buffer),W,H),0,0);
+ if(!film.plain){await camIdle();const img=x.getImageData(0,0,W,H);const out=await camFx(img.data,W,H,film);await camIdle();
+  x.putImageData(new ImageData(new Uint8ClampedArray(out.buffer),W,H),0,0);
   if(film.leak){const lx=Math.random()<.5?0:W,ly=Math.random()*H*.6,lg=x.createRadialGradient(lx,ly,0,lx,ly,W*.55);lg.addColorStop(0,'rgba(255,120,40,.55)');lg.addColorStop(.5,'rgba(255,170,60,.18)');lg.addColorStop(1,'rgba(255,170,60,0)');x.globalCompositeOperation='screen';x.fillStyle=lg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}}
- return camFrameDraw(c,x,W,H,frame);
-}
+ await camIdle();
+ const out=await camFrameDraw(c,x,W,H,frame);
+ let blob=null;try{blob=await camJpeg(out)}finally{if(out!==c)camFree(out);camFree(c)}
+ if(!blob){if(scale>.6)return camDevelop(src,film,frame,scale*.75);throw new Error('could not make a JPEG')}   /* low on memory: a slightly smaller photo beats no photo */
+ return blob}
 async function camFrameDraw(c,x,W,H,frame){
  const k=frame.id,em=camEm.complete&&camEm.naturalWidth?camEm:null,D='0 1  ·  1 0  ·  2 7';
  try{await Promise.all([document.fonts.load(`80px "Pinyon Script"`),document.fonts.load(`30px Cinzel`)])}catch(e){}
  if(k==='names'){const g=x.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=g;x.fillRect(0,H*.72,W,H*.28);
   const fs=Math.round(W*.085);x.textAlign='center';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=fs*.3;x.font=`400 ${fs}px "Pinyon Script",cursive`;x.fillText('Maria & Shaher',W/2,H-fs*.95);
-  x.font=`400 ${Math.round(fs*.3)}px Cinzel,serif`;x.fillText(D,W/2,H-fs*.42);x.shadowBlur=0}
- else if(k==='emblem'&&em){const s=W*.26;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=s*.06;x.drawImage(em,W-s-W*.035,H-s-W*.035,s,s);x.shadowBlur=0}
- else if(k==='pol'){   /* instant photo: cream border, then monogram, names and date stacked and centered */
-  const b=Math.round(W*.05),bb=Math.round(W*.32),C=document.createElement('canvas');C.width=W+2*b;C.height=H+b+bb;const y=C.getContext('2d'),mid=C.width/2,top=H+b;
+  x.font=`400 ${Math.round(fs*.3)}px Cinzel,serif`;x.fillText(D,W/2,H-fs*.42);x.shadowBlur=0;return c}
+ if(k==='emblem'&&em){const s=W*.26;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=s*.06;x.drawImage(em,W-s-W*.035,H-s-W*.035,s,s);x.shadowBlur=0;return c}
+ if(k==='pol'){   /* instant photo: cream border; big monogram on the left, big names with the date centered under them */
+  const b=Math.round(W*.05),bb=Math.round(W*.26),C=document.createElement('canvas');C.width=W+2*b;C.height=H+b+bb;const y=C.getContext('2d');
   y.fillStyle='#f8f1e2';y.fillRect(0,0,C.width,C.height);y.drawImage(c,b,b);y.strokeStyle='rgba(160,138,92,.45)';y.lineWidth=2;y.strokeRect(b,b,W,H);
-  const es=bb*.4,fs=Math.round(bb*.19);if(em)y.drawImage(em,mid-es/2,top+bb*.07,es,es);
-  y.textAlign='center';y.textBaseline='middle';y.fillStyle='#3a2b22';y.font=`400 ${fs}px "Pinyon Script",cursive`;y.fillText('Maria & Shaher',mid,top+bb*(em?.62:.45));
-  y.fillStyle='#86704a';y.font=`400 ${Math.round(fs*.4)}px Cinzel,serif`;y.fillText(D,mid,top+bb*(em?.84:.7));
-  return new Promise(ok=>C.toBlob(ok,'image/jpeg',CAM.q))}
- return new Promise(ok=>c.toBlob(ok,'image/jpeg',CAM.q));
-}
-/* Keep: the shot is counted and the camera is ready again at once; developing and sending happen behind the scenes */
-let camDeveloping=0;
+  const cy=H+b+bb/2,es=em?bb*.84:0,gap=em?bb*.12:0;let fs=Math.round(bb*.36);y.font=`400 ${fs}px "Pinyon Script",cursive`;let tw=y.measureText('Maria & Shaher').width;
+  const maxW=C.width*.9-es-gap;if(tw>maxW){fs=Math.floor(fs*maxW/tw);y.font=`400 ${fs}px "Pinyon Script",cursive`;tw=y.measureText('Maria & Shaher').width}
+  const x0=(C.width-(es+gap+tw))/2,tx=x0+es+gap+tw/2;
+  if(em)y.drawImage(em,x0,cy-es/2,es,es);
+  y.textAlign='center';y.textBaseline='middle';y.fillStyle='#3a2b22';y.fillText('Maria & Shaher',tx,cy-fs*.22);
+  y.fillStyle='#86704a';y.font=`400 ${Math.round(fs*.34)}px Cinzel,serif`;y.fillText(D,tx,cy+fs*.58);
+  return C}
+ return c}
+/* Keep: counted and ready for the next shot instantly; the photo develops in the queue */
+let camDeveloping=0;const camJobs=[];let camJobOn=false;
 function camKeepNow(){
- if(!camPending)return;const p=camDevelopPending(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),name=($('#camName').value||'').trim();
+ if(!camPending)return;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),name=($('#camName').value||'').trim();
  try{localStorage.setItem('cam-name',name)}catch(e){}
- const shot={id,url:'',sent:UPLOAD_ON()?false:null};camShots.push(shot);camSetUsed(camUsed()+1);camStill(null);$('#camStatus').textContent='';camRender();camDeveloping++;camUpStatus();
- p.then(async blob=>{shot.url=URL.createObjectURL(blob);camRender();if(UPLOAD_ON())camQueue({id,name,data:await b64(blob),ts:Date.now()})})
-  .catch(e=>{console.warn('camera: develop failed',e);camWhy='could not develop the photo'})
-  .finally(()=>{camDeveloping--;camUpStatus()});
+ const shot={id,url:'',sent:UPLOAD_ON()?false:null},ready=camDevReady();
+ camJobs.push({shot,name,bm:camPending,film:camFilm,frame:camFrame,ready});camShots.push(shot);camSetUsed(camUsed()+1);camDeveloping++;
+ camDev=null;camPending=null;camStill(null,null,true);$('#camStatus').textContent='';camRender();camUpStatus();camKeptAt=performance.now();
+ setTimeout(camPump,0);
  if(!camLeft())setTimeout(()=>camShow(true),900);
+}
+let camKeptAt=0;
+async function camPump(){
+ if(camJobOn||!camJobs.length)return;
+ if(performance.now()-camLastTap<900){setTimeout(camPump,350);return}   /* wait for a pause in tapping */
+ camJobOn=true;const j=camJobs.shift();
+ try{const blob=j.ready||await camDevelop(j.bm,j.film,j.frame);
+  j.shot.url=URL.createObjectURL(blob);camRender();
+  if(UPLOAD_ON()){const data=await b64(blob);if(isJpeg(data))camQueue({id:j.shot.id,name:j.name,data,ts:Date.now()});else{camWhy='photo came out empty';console.warn('camera: not a jpeg after develop')}}}
+ catch(e){console.warn('camera: develop failed',e);camWhy=String(e&&e.message||e)}
+ finally{if(camDev&&camDev.bm===j.bm)camDev=null;if(j.bm!==camPending)camFree(j.bm);camDeveloping--;camJobOn=false;camUpStatus();setTimeout(camPump,0)}
 }
 const b64=async blob=>{if(!blob)return'';try{const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}catch(e){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ok('');r.readAsDataURL(blob)})}};
 const isJpeg=d=>typeof d==='string'&&d.startsWith('/9j/');
@@ -867,12 +896,13 @@ function camGrid(){const S=camShots.filter(s=>s.url);$('#camGrid').innerHTML=S.l
   vf.addEventListener('pointerup',up);vf.addEventListener('pointercancel',up)}
  $('#camFlip').onclick=()=>{if(!camStream){camStill(null);$('#camFile').click();return}camFacing=camFacing==='user'?'environment':'user';camStart()};
  $('#camShut').onclick=async()=>{
-  if(!camLeft())return;const vd=$('#camVideo');
+  if(!camLeft()||performance.now()-camKeptAt<250)return;   /* a double-tap on Keep shouldn't fire the shutter */const vd=$('#camVideo');
   if(!camStream||!vd.videoWidth){$('#camFile').click();return}
   const fl=$('#camFlash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');navigator.vibrate?.(25);
   const PW=CAM.short,PH=CAM.long,c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d'),sw=vd.videoWidth,sh=vd.videoHeight,r=Math.max(PW/sw,PH/sh);
   x.imageSmoothingQuality='high';if(camFacing==='user'){x.translate(PW,0);x.scale(-1,1)}x.drawImage(vd,(PW-sw*r)/2,(PH-sh*r)/2,sw*r,sh*r);
-  const raw=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));camStill(raw,c);
+  const pv=document.createElement('canvas');pv.width=540;pv.height=720;pv.getContext('2d').drawImage(c,0,0,540,720);
+  const raw=await new Promise(ok=>pv.toBlob(ok,'image/jpeg',.8));camFree(pv);camStill(raw,c);
  };
  /* open a picked photo: createImageBitmap where available, a plain <img> on older phones */
  const camDecode=f=>(window.createImageBitmap?createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f)):Promise.reject()).catch(()=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>ok(im);im.onerror=no;im.src=u}));
