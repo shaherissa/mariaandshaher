@@ -219,6 +219,10 @@ button.btn{font:inherit;cursor:pointer}
 #map .mixer .dot{fill:#a08a5c}
 #map .mixer{pointer-events:none}
 #map .ft.bf{fill:#5f6e50}
+#map .dishes{pointer-events:none}
+#map .dsh{fill:light-dark(#fbfaf5,#2c3326);stroke:#a9b39a;stroke-width:.08}
+#map .dsh.in{fill:none;stroke:#c3cbb5;stroke-width:.06}
+#map .dk{fill:#a9b39a}
 #map .rest{opacity:.75}
 #map .rest>circle{fill:none;stroke:#cdb98f;stroke-width:.1}
 #map .rest g>*{fill:#b39f74}
@@ -299,8 +303,6 @@ h2{font-size:clamp(40px,8vw,56px)!important}
  <div class="count" id="count" aria-live="polite">
   <div><b id="cd">–</b><span>days</span></div><div><b id="ch">–</b><span>hours</span></div><div><b id="cm">–</b><span>minutes</span></div><div><b id="cs">–</b><span>seconds</span></div>
  </div>
- <a class="cta" href="#seat">Find your seat
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </header>
 
 <section class="band" id="explore">
@@ -532,7 +534,7 @@ function tick(){
  const p=[864e5,36e5,6e4,1e3].map(u=>{const v=Math.floor(d/u);d-=v*u;return v});
  ['#cd','#ch','#cm','#cs'].forEach((s,i)=>$(s).textContent=i?String(p[i]).padStart(2,'0'):p[i]);
  if(t>=START){$('#count').hidden=true;$('#countLabel').textContent=t<END?'Today is the day. We are so glad you are here.':'Thank you for celebrating with us.';
-  if(t>=END+6*36e5){const c=$('.hero .cta');c.href='#thanks';c.firstChild.textContent='Read our thank-you '}}
+  if(t>=END+6*36e5){const c=$('.hero .cta');if(c){c.href='#thanks';c.firstChild.textContent='Read our thank-you '}}}
  const onDay=t>=DAY&&t<END+36e5;
  let nextSet=false;
  const rows=EV.map(e=>{let c='',chip='';
@@ -672,6 +674,13 @@ function drawMap(animate){
   h+=bs.map(b=>rc(b,' style="stroke-width:.4"')).join('')+bs.map(b=>rc(b,' style="stroke:none"')).join('');
   if(dj){const b=bs[0],cx=b.x+b.w/2,cy=b.y+b.h/2,rot=b.h>b.w;
    h+=`<g class="mixer" transform="translate(${f(cx)} ${f(cy)})${rot?' rotate(90)':''}">${[-2.45,2.45].map(x=>`<circle class="pl" cx="${x}" cy="0" r=".95"/><circle class="gv" cx="${x}" cy="0" r=".6"/><circle class="dot" cx="${x}" cy="0" r=".12"/><path class="arm" d="M${x+.85} -.8L${x+.5} .1"/>`).join('')}<rect class="mx" x="-.95" y="-.85" width="1.9" height="1.7" rx=".15"/>${[-.5,0,.5].map(x=>`<path class="fd" d="M${x} -.15V.6"/><rect class="dot" x="${x-.14}" y="${x===0?.05:.25}" width=".28" height=".14" rx=".04"/><circle class="dot" cx="${x}" cy="-.5" r=".12"/>`).join('')}</g>`}
+  else if(/buffet/i.test(ft.name)){h+=`<g class="dishes"><title>${esc(ft.name)}</title>`;let k=0;
+   for(const b of bs){const hor=b.w>=b.h,L=hor?b.w:b.h,n=Math.max(1,Math.floor(L/1.9)),st=L/n;
+    for(let i=0;i<n;i++,k++){const cx=hor?b.x+st*(i+.5):b.x+b.w/2,cy=hor?b.y+b.h/2:b.y+st*(i+.5),t=k%4;
+     if(t===0||t===2){const w=hor?1.45:.95,hh=hor?.95:1.45;h+=`<rect class="dsh" x="${f(cx-w/2)}" y="${f(cy-hh/2)}" width="${f(w)}" height="${f(hh)}" rx=".22"/><rect class="dsh in" x="${f(cx-w/2+.2)}" y="${f(cy-hh/2+.2)}" width="${f(w-.4)}" height="${f(hh-.4)}" rx=".12"/><circle class="dk" cx="${f(cx)}" cy="${f(cy)}" r=".1"/>`}
+     else if(t===1){h+=`<circle class="dsh" cx="${f(cx)}" cy="${f(cy)}" r=".55"/><circle class="dsh in" cx="${f(cx)}" cy="${f(cy)}" r=".33"/>`}
+     else{h+=`<circle class="dsh" cx="${f(cx)}" cy="${f(cy)}" r=".42"/><path class="dsh in" d="M${f(cx-.25)} ${f(cy-.05)}q.25 .3 .5 0"/>`}}}
+   h+='</g>'}
   else h+=label(box(...ft.rects[0]),ft.name,'bf');
  }
  GEO={};
