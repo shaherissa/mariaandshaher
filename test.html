@@ -700,9 +700,10 @@ const camLeft=()=>Math.max(0,CAM.shots-camUsed());
 const CAM_TEST=location.hostname!=='shaherissa.github.io'||/test\.html$/.test(location.pathname);
 const UPLOAD_ON=()=>/^https:\/\/script\.google\.com\//.test(LINKS.upload||'');
 /* tiny IndexedDB queue so photos survive a closed tab until they are sent */
-const camDB=(()=>{let d;const open=()=>d||(d=new Promise((ok,no)=>{const r=indexedDB.open('ms-cam',1);r.onupgradeneeded=()=>r.result.createObjectStore('q',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
- const tx=(mode,fn)=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction('q',mode),st=t.objectStore('q'),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}));
- return{put:v=>tx('readwrite',s=>s.put(v)),del:id=>tx('readwrite',s=>s.delete(id)),all:()=>tx('readonly',s=>s.getAll())}})();
+const camDB=(()=>{let d;const open=()=>d||(d=new Promise((ok,no)=>{const r=indexedDB.open('ms-cam',2);r.onupgradeneeded=()=>{const db=r.result;for(const n of['q','roll'])if(!db.objectStoreNames.contains(n))db.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+ const tx=(mode,fn,n='q')=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction(n,mode),st=t.objectStore(n),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}));
+ return{put:v=>tx('readwrite',s=>s.put(v)),del:id=>tx('readwrite',s=>s.delete(id)),all:()=>tx('readonly',s=>s.getAll()),
+  rollPut:v=>tx('readwrite',s=>s.put(v),'roll'),rollAll:()=>tx('readonly',s=>s.getAll(),'roll')}})();   /* roll = the guest's own photos, kept on their phone so the Roll survives a reload */
 function camRender(){
  const left=camLeft();$('#camLeft').innerHTML=`<b>${left}</b>left`;
  $('#camIntro').textContent=`${CAM.shots} shots on your roll, just like the real thing. Every photo goes straight to Maria & Shaher.`;
@@ -857,7 +858,7 @@ let camDeveloping=0;const camJobs=[];let camJobOn=false;
 function camKeepNow(){
  if(!camPending)return;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),name=($('#camName').value||'').trim();
  try{localStorage.setItem('cam-name',name)}catch(e){}
- const shot={id,url:'',sent:UPLOAD_ON()?false:null},ready=camDevReady();
+ const shot={id,url:'',ts:Date.now(),sent:UPLOAD_ON()?false:null},ready=camDevReady();
  camJobs.push({shot,name,bm:camPending,film:camFilm,frame:camFrame,ready});camShots.push(shot);camSetUsed(camUsed()+1);camDeveloping++;
  camDev=null;camPending=null;camStill(null,null,true);$('#camStatus').textContent='';camRender();camUpStatus();camKeptAt=performance.now();
  setTimeout(camPump,0);
@@ -870,7 +871,9 @@ async function camPump(){
  camJobOn=true;const j=camJobs.shift();
  try{const blob=j.ready||await camDevelop(j.bm,j.film,j.frame);
   j.shot.url=URL.createObjectURL(blob);camRender();
-  if(UPLOAD_ON()){const data=await b64(blob);if(isJpeg(data))camQueue({id:j.shot.id,name:j.name,data,ts:Date.now()});else{camWhy='photo came out empty';console.warn('camera: not a jpeg after develop')}}}
+  const data=await b64(blob);
+  if(isJpeg(data)){camIDB(()=>camDB.rollPut({id:j.shot.id,data,ts:j.shot.ts}));if(UPLOAD_ON())camQueue({id:j.shot.id,name:j.name,data,ts:Date.now()})}
+  else{camWhy='photo came out empty';console.warn('camera: not a jpeg after develop')}}
  catch(e){console.warn('camera: develop failed',e);camWhy=String(e&&e.message||e)}
  finally{if(camDev&&camDev.bm===j.bm)camDev=null;if(j.bm!==camPending)camFree(j.bm);camDeveloping--;camJobOn=false;if(!camJobs.length)camRelease();camUpStatus();setTimeout(camPump,0)}
 }
@@ -903,7 +906,13 @@ function camSend(){
  camUpStatus();
 }
 /* photos left over from an earlier visit (page closed before they sent) */
-function camResume(){camIDB(()=>camDB.all()).then(list=>{for(const it of list||[]){if(!isJpeg(it.data)){camIDB(()=>camDB.del(it.id));continue}if(!camOut.has(it.id))camOut.set(it.id,it)}camSend()})}
+const camB64Blob=d=>{const s=atob(d),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})};
+async function camRollLoad(){
+ const list=(await camIDB(()=>camDB.rollAll()))||[],pend=(await camIDB(()=>camDB.all()))||[],wait=new Set(pend.map(x=>x.id));
+ list.sort((a,b)=>a.ts-b.ts);const old=[];
+ for(const it of list){if(!isJpeg(it.data)||camShots.some(x=>x.id===it.id))continue;old.push({id:it.id,ts:it.ts,url:URL.createObjectURL(camB64Blob(it.data)),sent:UPLOAD_ON()?!wait.has(it.id):null});await camIdle()}
+ camShots.unshift(...old);camRender()}
+function camResume(){camRollLoad().catch(()=>{});camIDB(()=>camDB.all()).then(list=>{for(const it of list||[]){if(!isJpeg(it.data)){camIDB(()=>camDB.del(it.id));continue}if(!camOut.has(it.id))camOut.set(it.id,it)}camSend()})}
 let camWarm=false;function camWake(){if(camWarm||!UPLOAD_ON())return;camWarm=true;fetch(LINKS.upload,{mode:'no-cors'}).catch(()=>{})}   /* wakes Google's script so the first photo sends faster */
 function camGrid(){const S=camShots.filter(s=>s.url);$('#camGrid').innerHTML=S.length?S.map((s,i)=>`<a href="${s.url}" download="maria-shaher-${i+1}.jpg"><img src="${s.url}" alt="Photo ${i+1}">${s.sent===false?'<i>sending</i>':''}</a>`).join(''):'<p>No photos yet. Go take some!</p>'}
 {
