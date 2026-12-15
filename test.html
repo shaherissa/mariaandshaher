@@ -756,50 +756,67 @@ function camFxRun(d,W,H,f){
   const v=1-k2*((X-cx)*(X-cx)+dy2),n=g?rnd()*g:0;
   d[i]=R*v+n;d[i+1]=G*v+n;d[i+2]=B*v+n}}
  return d}
-/* the pixel work runs in a background worker; falls back to the page if a browser has no workers */
-const camFx=(()=>{let w=null,n=0;const wait=new Map();
- try{w=new Worker(URL.createObjectURL(new Blob(['onmessage=e=>{const{id,d,W,H,f}=e.data;('+camFxRun+')(d,W,H,f);postMessage({id,d},[d.buffer])}'],{type:'text/javascript'})));
-  w.onmessage=e=>{const r=wait.get(e.data.id);if(r){wait.delete(e.data.id);r(e.data.d)}};
+/* background worker: film look and, if the browser can't make a JPEG itself, a backup JPEG encoder */
+const camW=(()=>{let w=null,n=0;const wait=new Map(),enc=new URL('cam-jpeg.js',location.href).href;
+ try{w=new Worker(URL.createObjectURL(new Blob([`var Buffer;try{importScripts(${JSON.stringify(enc)})}catch(e){}
+const fx=${camFxRun};
+onmessage=e=>{const m=e.data;try{if(m.op==='fx'){fx(m.d,m.W,m.H,m.f);postMessage({id:m.id,d:m.d},[m.d.buffer])}
+ else{const r=encode({data:m.d,width:m.W,height:m.H},m.q);postMessage({id:m.id,d:r.data},[r.data.buffer])}}catch(err){postMessage({id:m.id,err:String(err)})}}`],{type:'text/javascript'})));
+  w.onmessage=e=>{const r=wait.get(e.data.id);if(r){wait.delete(e.data.id);r(e.data.err?null:e.data.d)}};
   w.onerror=()=>{w=null;const rs=[...wait.values()];wait.clear();rs.forEach(r=>r(null))}}catch(e){w=null}
- return(d,W,H,f)=>new Promise(ok=>{const inline=()=>ok(camFxRun(d,W,H,f));if(!w)return inline();
-  const id=++n,t=setTimeout(()=>{if(wait.delete(id))inline()},15000);wait.set(id,r=>{clearTimeout(t);r?ok(r):inline()});
-  try{w.postMessage({id,d,W,H,f:{bw:f.bw,m:f.m,add:f.add,con:f.con,grain:f.grain,vig:f.vig}},[d.buffer])}catch(e){wait.delete(id);clearTimeout(t);inline()}})})();
-/* canvas to JPEG, checked; Safari fallback through toDataURL if toBlob gives nothing usable */
-async function camJpeg(c){
+ /* resolves with the result, or null if the worker is unavailable or failed (the data sent is then gone) */
+ return(msg)=>new Promise(ok=>{if(!w)return ok(null);const id=++n,t=setTimeout(()=>{if(wait.delete(id))ok(null)},20000);
+  wait.set(id,r=>{clearTimeout(t);ok(r)});try{w.postMessage({...msg,id},[msg.d.buffer])}catch(e){wait.delete(id);clearTimeout(t);ok(null)}})})();
+/* one reusable drawing canvas instead of a new one per photo: iPhones have a small canvas memory budget */
+let camCv=null;
+function camCanvas(W,H){if(!camCv)camCv=document.createElement('canvas');camCv.width=W;camCv.height=H;const x=camCv.getContext('2d');if(!x)throw new Error('canvas unavailable');return[camCv,x]}
+const camRelease=()=>{if(camCv){camCv.width=1;camCv.height=1}};
+const camBad=b=>!b||b.size<1000;
+async function camIsJpeg(b){if(camBad(b))return false;const h=new Uint8Array(await b.slice(0,2).arrayBuffer());return h[0]===0xFF&&h[1]===0xD8}
+/* canvas to checked JPEG: the browser's own encoder first, then toDataURL, then the backup encoder in the worker */
+async function camJpeg(c,x,W,H,steps){
  let b=await new Promise(ok=>{try{c.toBlob(ok,'image/jpeg',CAM.q)}catch(e){ok(null)}});
- if(b&&b.size>1000){const h=new Uint8Array(await b.slice(0,2).arrayBuffer());if(h[0]===0xFF&&h[1]===0xD8)return b}
- try{const u=c.toDataURL('image/jpeg',CAM.q);if(u.startsWith('data:image/jpeg')){const s=atob(u.split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}}catch(e){}
+ if(await camIsJpeg(b))return b;steps.push('toBlob '+(b?b.size+'B':'null'));
+ try{const u=c.toDataURL('image/jpeg',CAM.q);if(u.startsWith('data:image/jpeg')&&u.length>1400){const s=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);b=new Blob([a],{type:'image/jpeg'});if(await camIsJpeg(b))return b}steps.push('toDataURL '+u.length)}catch(e){steps.push('toDataURL '+e.name)}
+ try{const px=x.getImageData(0,0,W,H).data;const out=await camW({op:'enc',d:px,W,H,q:Math.round(CAM.q*100)});if(out){b=new Blob([out],{type:'image/jpeg'});if(await camIsJpeg(b))return b}steps.push('backup encoder failed')}catch(e){steps.push('pixels '+e.name)}
  return null}
-async function camDevelop(src,film,frame,scale=1){
- const sw=src.width,sh=src.height,land=sw>sh,W=Math.round((land?CAM.long:CAM.short)*scale),H=Math.round((land?CAM.short:CAM.long)*scale),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- if(!x){camFree(c);throw new Error('no canvas memory')}
- const r=Math.max(W/sw,H/sh),dw=sw*r,dh=sh*r;x.imageSmoothingQuality='high';x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
- if(!film.plain){await camIdle();const img=x.getImageData(0,0,W,H);const out=await camFx(img.data,W,H,film);await camIdle();
-  x.putImageData(new ImageData(new Uint8ClampedArray(out.buffer),W,H),0,0);
-  if(film.leak){const lx=Math.random()<.5?0:W,ly=Math.random()*H*.6,lg=x.createRadialGradient(lx,ly,0,lx,ly,W*.55);lg.addColorStop(0,'rgba(255,120,40,.55)');lg.addColorStop(.5,'rgba(255,170,60,.18)');lg.addColorStop(1,'rgba(255,170,60,0)');x.globalCompositeOperation='screen';x.fillStyle=lg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}}
- await camIdle();
- const out=await camFrameDraw(c,x,W,H,frame);
- let blob=null;try{blob=await camJpeg(out)}finally{if(out!==c)camFree(out);camFree(c)}
- if(!blob){if(scale>.6)return camDevelop(src,film,frame,scale*.75);throw new Error('could not make a JPEG')}   /* low on memory: a slightly smaller photo beats no photo */
- return blob}
-async function camFrameDraw(c,x,W,H,frame){
+/* one photo at a time on the shared canvas */
+let camLock=Promise.resolve();
+function camDevelop(src,film,frame){const p=camLock.then(()=>camDevelop1(src,film,frame));camLock=p.catch(()=>{});return p}
+async function camDevelop1(src,film,frame,scale=1){
+ const steps=[],sw=src.width,sh=src.height,land=sw>sh,W=Math.round((land?CAM.long:CAM.short)*scale),H=Math.round((land?CAM.short:CAM.long)*scale);
+ if(!sw||!sh)throw new Error('photo source is empty');
+ const pol=frame.id==='pol',b=pol?Math.round(W*.05):0,bb=pol?Math.round(W*.26):0,OW=W+2*b,OH=H+(pol?b+bb:0);
+ const[c,x]=camCanvas(OW,OH);
+ if(pol){x.fillStyle='#f8f1e2';x.fillRect(0,0,OW,OH)}
+ const r=Math.max(W/sw,H/sh),dw=sw*r,dh=sh*r;x.save();x.beginPath();x.rect(b,b,W,H);x.clip();x.imageSmoothingQuality='high';x.drawImage(src,b+(W-dw)/2,b+(H-dh)/2,dw,dh);
+ if(!film.plain){await camIdle();const fp={bw:film.bw,m:film.m,add:film.add,con:film.con,grain:film.grain,vig:film.vig};
+  let px=x.getImageData(b,b,W,H).data,out=await camW({op:'fx',d:px,W,H,f:fp});
+  if(!out){px=x.getImageData(b,b,W,H).data;out=camFxRun(px,W,H,fp)}   /* no worker: do it here */
+  await camIdle();x.putImageData(new ImageData(new Uint8ClampedArray(out.buffer),W,H),b,b);
+  if(film.leak){const lx=b+(Math.random()<.5?0:W),ly=b+Math.random()*H*.6,lg=x.createRadialGradient(lx,ly,0,lx,ly,W*.55);lg.addColorStop(0,'rgba(255,120,40,.55)');lg.addColorStop(.5,'rgba(255,170,60,.18)');lg.addColorStop(1,'rgba(255,170,60,0)');x.globalCompositeOperation='screen';x.fillStyle=lg;x.fillRect(b,b,W,H);x.globalCompositeOperation='source-over'}}
+ x.restore();
+ await camFrameDraw(x,W,H,frame,b,bb,OW);await camIdle();
+ const blob=await camJpeg(c,x,OW,OH,steps);
+ if(blob)return blob;
+ camRelease();if(scale>.55)return camDevelop1(src,film,frame,scale*.7);   /* low on memory: a slightly smaller photo beats no photo */
+ throw new Error('could not make the photo ('+steps.join(', ')+')')}
+async function camFrameDraw(x,W,H,frame,b,bb,OW){
  const k=frame.id,em=camEm.complete&&camEm.naturalWidth?camEm:null,D='0 1  ·  1 0  ·  2 7';
  try{await Promise.all([document.fonts.load(`80px "Pinyon Script"`),document.fonts.load(`30px Cinzel`)])}catch(e){}
  if(k==='names'){const g=x.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=g;x.fillRect(0,H*.72,W,H*.28);
   const fs=Math.round(W*.085);x.textAlign='center';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=fs*.3;x.font=`400 ${fs}px "Pinyon Script",cursive`;x.fillText('Maria & Shaher',W/2,H-fs*.95);
-  x.font=`400 ${Math.round(fs*.3)}px Cinzel,serif`;x.fillText(D,W/2,H-fs*.42);x.shadowBlur=0;return c}
- if(k==='emblem'&&em){const s=W*.26;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=s*.06;x.drawImage(em,W-s-W*.035,H-s-W*.035,s,s);x.shadowBlur=0;return c}
- if(k==='pol'){   /* instant photo: cream border; big monogram on the left, big names with the date centered under them */
-  const b=Math.round(W*.05),bb=Math.round(W*.26),C=document.createElement('canvas');C.width=W+2*b;C.height=H+b+bb;const y=C.getContext('2d');
-  y.fillStyle='#f8f1e2';y.fillRect(0,0,C.width,C.height);y.drawImage(c,b,b);y.strokeStyle='rgba(160,138,92,.45)';y.lineWidth=2;y.strokeRect(b,b,W,H);
-  const cy=H+b+bb/2,es=em?bb*.84:0,gap=em?bb*.12:0;let fs=Math.round(bb*.36);y.font=`400 ${fs}px "Pinyon Script",cursive`;let tw=y.measureText('Maria & Shaher').width;
-  const maxW=C.width*.9-es-gap;if(tw>maxW){fs=Math.floor(fs*maxW/tw);y.font=`400 ${fs}px "Pinyon Script",cursive`;tw=y.measureText('Maria & Shaher').width}
-  const x0=(C.width-(es+gap+tw))/2,tx=x0+es+gap+tw/2;
-  if(em)y.drawImage(em,x0,cy-es/2,es,es);
-  y.textAlign='center';y.textBaseline='middle';y.fillStyle='#3a2b22';y.fillText('Maria & Shaher',tx,cy-fs*.22);
-  y.fillStyle='#86704a';y.font=`400 ${Math.round(fs*.34)}px Cinzel,serif`;y.fillText(D,tx,cy+fs*.58);
-  return C}
- return c}
+  x.font=`400 ${Math.round(fs*.3)}px Cinzel,serif`;x.fillText(D,W/2,H-fs*.42);x.shadowBlur=0}
+ else if(k==='emblem'&&em){const s=W*.26;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=s*.06;x.drawImage(em,W-s-W*.035,H-s-W*.035,s,s);x.shadowBlur=0}
+ else if(k==='pol'){   /* instant photo: big monogram on the left, big names with the date centered under them */
+  x.strokeStyle='rgba(160,138,92,.45)';x.lineWidth=2;x.strokeRect(b,b,W,H);
+  const cy=H+b+bb/2,es=em?bb*.84:0,gap=em?bb*.12:0;let fs=Math.round(bb*.36);x.font=`400 ${fs}px "Pinyon Script",cursive`;let tw=x.measureText('Maria & Shaher').width;
+  const maxW=OW*.9-es-gap;if(tw>maxW){fs=Math.floor(fs*maxW/tw);x.font=`400 ${fs}px "Pinyon Script",cursive`;tw=x.measureText('Maria & Shaher').width}
+  const x0=(OW-(es+gap+tw))/2,tx=x0+es+gap+tw/2;
+  if(em)x.drawImage(em,x0,cy-es/2,es,es);
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#3a2b22';x.fillText('Maria & Shaher',tx,cy-fs*.22);
+  x.fillStyle='#86704a';x.font=`400 ${Math.round(fs*.34)}px Cinzel,serif`;x.fillText(D,tx,cy+fs*.58);x.textBaseline='alphabetic'}
+}
 /* Keep: counted and ready for the next shot instantly; the photo develops in the queue */
 let camDeveloping=0;const camJobs=[];let camJobOn=false;
 function camKeepNow(){
@@ -820,7 +837,7 @@ async function camPump(){
   j.shot.url=URL.createObjectURL(blob);camRender();
   if(UPLOAD_ON()){const data=await b64(blob);if(isJpeg(data))camQueue({id:j.shot.id,name:j.name,data,ts:Date.now()});else{camWhy='photo came out empty';console.warn('camera: not a jpeg after develop')}}}
  catch(e){console.warn('camera: develop failed',e);camWhy=String(e&&e.message||e)}
- finally{if(camDev&&camDev.bm===j.bm)camDev=null;if(j.bm!==camPending)camFree(j.bm);camDeveloping--;camJobOn=false;camUpStatus();setTimeout(camPump,0)}
+ finally{if(camDev&&camDev.bm===j.bm)camDev=null;if(j.bm!==camPending)camFree(j.bm);camDeveloping--;camJobOn=false;if(!camJobs.length)camRelease();camUpStatus();setTimeout(camPump,0)}
 }
 const b64=async blob=>{if(!blob)return'';try{const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}catch(e){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ok('');r.readAsDataURL(blob)})}};
 const isJpeg=d=>typeof d==='string'&&d.startsWith('/9j/');
