@@ -107,6 +107,8 @@ nav a.tab.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--gold);color
 .cam-shut[disabled]{opacity:.4}
 .cam-flip{justify-self:end;width:50px;height:50px;border-radius:50%;border:0;background:#ffffff14;color:#f3e6c4;display:grid;place-items:center;cursor:pointer}
 .cam-flip svg{width:26px;height:26px}
+.cam-reset{margin-top:10px;background:none;border:1px dashed #a08a5c;border-radius:999px;padding:7px 14px;color:#d9c9a3;font:400 14px "EB Garamond",serif;cursor:pointer}
+.cam-reset[hidden]{display:none}
 .cam-status{min-height:20px;font-size:14px;color:#d9c9a3;text-align:center}
 .cam-sheet{position:fixed;inset:0;z-index:101;background:#000a;display:flex;align-items:flex-end;justify-content:center}
 .cam-sheet[hidden]{display:none}
@@ -482,8 +484,9 @@ h2{font-size:clamp(40px,8vw,56px)!important}
    <button class="cam-flip" id="camFlip" type="button" aria-label="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2M14 9v2h-2M10 17v-2h2"/></svg></button>
   </div>
   <div class="cam-status" id="camStatus" aria-live="polite"></div>
+  <button type="button" class="cam-reset" hidden>Start a new roll (test only)</button>
  </div>
- <div class="cam-done" id="camDone" hidden><h3>That's a wrap!</h3><p>You've used every shot on your roll. Thank you for capturing our day. We can't wait to see them.</p><a class="cam-go" href="#extras">Back to the celebration</a></div>
+ <div class="cam-done" id="camDone" hidden><h3>That's a wrap!</h3><p>You've used every shot on your roll. Thank you for capturing our day. We can't wait to see them.</p><a class="cam-go" href="#extras">Back to the celebration</a><button type="button" class="cam-reset" hidden>Start a new roll (test only)</button></div>
  <div class="cam-sheet" id="camSheet" hidden><div class="cam-sheet-in"><div class="cam-sheet-h"><b>Your roll</b><button type="button" id="camSheetX" aria-label="Close">&times;</button></div><div class="cam-grid" id="camGrid"></div><p class="cam-small">Tap a photo to save it to your phone.</p></div></div>
  <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
 </div>
@@ -748,6 +751,8 @@ async function camSend(){
 }
 function camGrid(){$('#camGrid').innerHTML=camShots.length?camShots.map((s,i)=>`<a href="${s.url}" download="maria-shaher-${i+1}.jpg"><img src="${s.url}" alt="Photo ${i+1}">${s.sent===false?'<i>sending</i>':''}</a>`).join(''):'<p>No photos yet. Go take some!</p>'}
 {
+ /* test copies only (Claude preview, test.html): a button to reload the roll; never on the guests' site */
+ if(location.hostname!=='shaherissa.github.io'||/test\.html$/.test(location.pathname))document.querySelectorAll('.cam-reset').forEach(b=>{b.hidden=false;b.onclick=()=>{camSetUsed(0);$('#camStatus').textContent='New roll loaded: 12 shots.';camShow(true);if(!camStream){$('#camStart').hidden=false;$('#camLive').hidden=true}}});
  try{$('#camName').value=localStorage.getItem('cam-name')||''}catch(e){}
  camFilters();
  $('#camGo').onclick=camStart;
