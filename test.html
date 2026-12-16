@@ -703,7 +703,7 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 /* preview-only control to test the wedding day; never shown on the live site */
-if(location.hostname!=='shaherissa.github.io'){
+if(location.hostname!=='shaherissa.github.io'||/test\.html$/.test(location.pathname)){
  const T=[['Real time',0],['Wedding morning, 11:00 AM',U(11,0)],['Ceremony, 2:30 PM',U(14,30)],['Between, 3:45 PM',U(15,45)],['Cocktail hour, 4:20 PM',U(16,20)],['Dinner, 6:00 PM',U(18,0)],['Cake cutting, 6:50 PM',U(18,50)],['Party, 8:00 PM',U(20,0)],['Send-off, 9:05 PM',U(21,5)],['Next morning',U(33,0)]];
  const d=document.createElement('div');d.className='daytest';d.innerHTML=`<span>Test the day</span><select aria-label="Pretend it is">${T.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select>`;
  document.body.appendChild(d);d.querySelector('select').onchange=e=>{const v=T[e.target.value][1];OFF=v?v-Date.now():0;tick()};
