@@ -1106,7 +1106,7 @@ function drawMap(animate){
  const svg=$('#map');if(!svg||$('#seat-view').hidden)return;
  lastW=svg.clientWidth;
  const tall=TALL=svg.clientWidth<640;
- const P=(x,y)=>tall?[y+1,W-x+1]:[x+1,H-y+1];
+ const P=(x,y)=>tall?[H-y+1,W-x+1]:[x+1,H-y+1];
  FULL={x:0,y:0,w:tall?H+2:W+2,h:tall?W+2:H+2};
  const f=v=>v.toFixed(2);
  const pt=(x,y)=>P(x,y).map(f).join(',');
