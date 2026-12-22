@@ -214,28 +214,24 @@ section.band{padding:34px 0 40px}
 .thanks .sig{margin-top:14px;font:italic 400 22px var(--head);color:var(--ink)}
 .thanks .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;margin-top:8px}
 
-/* seating page: search, names on the left and the room on the right share one screen.
-   The room sits in a frame of fixed size, so zooming never moves the page. */
-.seatgrid{--fit:max(190px,calc(100vh - var(--bar) - 166px));max-width:1160px;margin:auto;padding:10px 12px;display:grid;gap:8px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:start;align-content:start;min-height:calc(100vh - var(--bar) - 78px)}
-@supports(height:100svh){.seatgrid{--fit:max(190px,calc(100svh - var(--bar) - env(safe-area-inset-bottom) - 166px))}}
-.maprow{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 4px}
-.maphint{font-size:15px;line-height:1.35}
+/* seating page: search, names on the left and the room on the right share one screen. Nothing moves when a table is picked. */
+.seatgrid{--fit:max(260px,calc(100vh - var(--bar) - 102px));max-width:1160px;margin:auto;padding:10px 12px;display:grid;gap:8px 12px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:start;align-content:start;min-height:calc(100vh - var(--bar) - 78px)}
+@supports(height:100svh){.seatgrid{--fit:max(260px,calc(100svh - var(--bar) - env(safe-area-inset-bottom) - 102px))}}
+.maprow{padding-left:4px}
+.maphint{font-size:14px;line-height:1.35}
 .maphint b{display:block;font:400 29px/1.2 var(--head)}
-.whole{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--soft);background:none;color:var(--ink);font-size:15px;font-weight:500}
-.whole[hidden]{display:none}
-.mapwrap{position:sticky;top:8px;grid-column:1/-1;height:var(--fit)}
-.open .mapwrap{grid-column:2;width:min(58vw,calc(var(--fit)*.56))}
-.panel{display:none}
-.open .panel{display:block;padding-left:4px}
+.mapwrap{grid-column:2;grid-row:1/3;position:sticky;top:8px;width:min(56vw,calc(var(--fit)*.4421))}
+.panel{padding-left:4px}
 .panel p{font-size:14px;line-height:1.4}
 .mates{list-style:none;margin:0;padding:0}
 .mates li{break-inside:avoid;padding:4px 0;font-size:14px;line-height:1.3}
-.mates.many li{padding:3px 0}
+.mates.many li{padding:1.5px 0}
 @media(min-width:640px){.mates li,.mates.many li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.maphint b{font-size:36px}.seatgrid{padding:12px 24px;gap:10px 28px}}
-@media(min-width:900px),(min-width:640px) and (orientation:landscape){.open .mapwrap{width:min(64vw,730px)}}
-@media(min-width:900px){.seatgrid{--fit:clamp(300px,calc(100vh - 400px),440px);min-height:0;padding:18px 24px 30px}.mapwrap{position:relative;top:0}.open .panel{padding:0}.mates{columns:2;column-gap:20px}}
-@media(max-width:359px){.whole{padding:8px 11px;font-size:14px}.maphint b{font-size:26px}}
+@media(min-width:640px) and (max-height:480px){.seatgrid{--fit:max(190px,calc(100vh - var(--bar) - 24px))}}
+@media(min-width:900px),(min-width:640px) and (orientation:landscape){.mapwrap{width:min(64vw,calc(var(--fit)*2.262),760px)}}
+@media(min-width:900px){.seatgrid{--fit:clamp(300px,calc(100vh - 400px),440px);min-height:0;padding:18px 24px 30px}.mapwrap{position:relative;top:0}.panel,.maprow{padding:0}.mates{columns:2;column-gap:20px}}
 .mates li.mine{font-weight:600;color:var(--ink)}
+.mates li.mine span{padding:2px 7px;margin-left:-7px;border-radius:6px;background:#A88A5A3d;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 footer{background:var(--ink);color:var(--bg);text-align:center;padding:38px 22px 34px;font-size:15px}
 footer img{height:84px;width:auto;margin:0 auto 14px}
@@ -352,7 +348,7 @@ footer .daytest{display:flex;justify-content:center;align-items:center;gap:8px;m
 .cam-grid img{width:100%;height:100%;object-fit:cover}
 .cam-grid a i{position:absolute;right:5px;bottom:5px;font-style:normal;font-size:11px;background:#000a;color:#fff;padding:2px 6px;border-radius:999px}
 body.camopen{overflow:hidden}
-#map{display:block;width:100%;height:100%;border-radius:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#map{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #map .hit{fill:transparent}
 #map.tall .tb text{font-size:2.6px}#map.tall .tb text.lg{font-size:1.9px}#map.tall .ft{font-size:2.3px}
 @keyframes fadein{from{opacity:0}}
@@ -534,7 +530,7 @@ body.camopen{overflow:hidden}
  <div class="note" id="note"></div>
 </header>
 <div class="seatgrid" id="room">
- <div class="maprow"><p class="maphint" aria-live="polite"></p><button type="button" id="mapBtn" class="whole" hidden>Whole room</button></div>
+ <div class="maprow"><p class="maphint" aria-live="polite"></p></div>
  <aside class="panel" id="panel" aria-live="polite"></aside>
  <div class="mapwrap"><svg id="map" role="group" aria-label="Reception room map"></svg></div>
 </div>
@@ -1119,56 +1115,36 @@ function answer(){
  $('#seatBtn').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>${t?`You’re at ${t.kind==='love'?'the love table':esc(tname(t))}<small>See it on the map</small>`:'Find your seat'}</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
 }
 function forget(){me=null;try{localStorage.removeItem('seat-me')}catch(e){}answer();roomText();drawMap()}
-function pick(g,quiet){me=g;try{localStorage.setItem('seat-me',g.name)}catch(e){}$('#q').value=g.name;$('#q').blur();answer();showTable(g.table,quiet);if(!quiet)setTimeout(confetti,600)}
+function pick(g,quiet){me=g;try{localStorage.setItem('seat-me',g.name)}catch(e){}$('#q').value=g.name;$('#q').blur();answer();showTable(g.table,quiet);if(!quiet)setTimeout(confetti,450)}
 /* bring the search bar, names and room into view together, past the page heading */
 function toRoom(instant){
- const nav=$('nav.main-nav'),wide=innerWidth>=900,head=wide?nav.offsetHeight:0,y=(innerHeight<420?$('.maprow'):$('#q').form).getBoundingClientRect().top,end=$('.mapwrap').getBoundingClientRect().bottom;
+ const nav=$('nav.main-nav'),wide=innerWidth>=900,head=wide?nav.offsetHeight:0,y=(innerHeight<420?$('.mapwrap'):$('#q').form).getBoundingClientRect().top,end=$('.mapwrap').getBoundingClientRect().bottom;
  if($('#seat-view').hidden||(y>=head&&end<=innerHeight-(wide?0:nav.offsetHeight)))return;
  scrollTo({top:y+scrollY-head-12,behavior:instant||still?'instant':'smooth'});
 }
 function confetti(){if(still)return;const w=$('.mapwrap'),o=me&&GEO[me.table],C=['#8a6a32','#cdb98f','#b0914f','#e3cf9f','#ffffff','#e4d9c6'];
  for(let i=0;i<46;i++){const e=document.createElement('i'),a=Math.random()*Math.PI*2,d=60+Math.random()*150;e.className='confetti';
   e.style.background=C[i%C.length];e.style.setProperty('--dx',(Math.cos(a)*d).toFixed(0)+'px');e.style.setProperty('--dy',(Math.sin(a)*d-40+Math.random()*120).toFixed(0)+'px');e.style.setProperty('--r',(Math.random()*720-360).toFixed(0)+'deg');
-  if(o){e.style.left=(o.cx-VB.x)/VB.w*100+'%';e.style.top=(o.cy-VB.y)/VB.h*100+'%'}
+  if(o){e.style.left=o.cx/FULL.w*100+'%';e.style.top=o.cy/FULL.h*100+'%'}
   e.style.animationDelay=(Math.random()*.15).toFixed(2)+'s';w.appendChild(e);setTimeout(()=>e.remove(),2000)}}
 function showTable(id,instant){
  if(!DATA.tables.some(x=>x.id===id))return;
- const from=VB&&frame();
- sel=id;zoom=true;roomText();drawMap(instant?null:from);toRoom(instant);
+ sel=id;roomText();drawMap();toRoom(instant);
 }
 /* the title above and the names on the left, for whichever table is open */
 function roomText(){
- const t=DATA.tables.find(x=>x.id===sel),mine=t&&me&&me.table===t.id,list=t?byT[t.id]||[]:[],btn=$('#mapBtn');
- $('#room').classList.toggle('open',!!t);btn.hidden=!t;btn.textContent=zoom?'Whole room':'Zoom in';
- $('.maphint').innerHTML=!t?'<b>The room</b>Tap a table to see who is there':`<b>${t.kind==='love'?'Love table':esc(tname(t))}</b>${mine&&t.kind!=='love'?'Sit anywhere at this table':`${t.label&&t.kind!=='love'?esc(t.label)+', ':''}${list.length} guest${list.length===1?'':'s'}`}`;
- $('#panel').innerHTML=!t?'':list.length?`<ul class="mates fade${list.length>14?' many':''}">${list.map(g=>`<li class="${mine&&g===me?'mine':''}">${esc(g.name)}</li>`).join('')}</ul>`:'<p>No one is seated here yet.</p>';
+ const t=DATA.tables.find(x=>x.id===sel),mine=t&&me&&me.table===t.id,list=t?byT[t.id]||[]:[];
+ $('.maphint').innerHTML=!t?'<b>The room</b>':`<b>${t.kind==='love'?'Love table':esc(tname(t))}</b>${mine&&t.kind!=='love'?'Sit anywhere at this table':`${t.label&&t.kind!=='love'?esc(t.label)+', ':''}${list.length} guest${list.length===1?'':'s'}`}`;
+ $('#panel').innerHTML=!t?'<p>Tap a table to see who is sitting there.</p>':list.length?`<ul class="mates fade${list.length>14?' many':''}">${list.map(g=>`<li class="${mine&&g===me?'mine':''}"><span>${esc(g.name)}</span></li>`).join('')}</ul>`:'<p>No one is seated here yet.</p>';
 }
 
 /* map: room is 93 x 40 ft, x from west wall, y from south wall. Phones get it turned upright.
-   Picking a table moves in on it part way, so its neighbours stay visible; the button goes back to the whole room. */
+   The whole room is always in view; picking a table colours it in. */
 const W=93,H=40;
-let lastW=0,zoom=false,VB=null,anim=0;
-const ZOOM=1.7,ease=t=>1-(1-t)**3;
-function setVB(v){VB=v;$('#map').setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`)}
-/* where the frame is on the page and what it shows, so a zoom can start from exactly that picture */
-function frame(){const b=$('#map').getBoundingClientRect(),g=$('#room').getBoundingClientRect();return{l:b.left-g.left,t:b.top-g.top,w:b.width,h:b.height,k:b.width/VB.w,vb:VB,tall:TALL}}
-/* the part of the room to show, always the same shape as the frame */
-function viewFor(){
- const m=$('#map'),a=m.clientWidth/m.clientHeight||1;let w=Math.max(FULL.w,FULL.h*a),h=w/a;const g=zoom&&GEO[sel];
- if(!g)return{x:(FULL.w-w)/2,y:(FULL.h-h)/2,w,h};
- w/=ZOOM;h/=ZOOM;const fit=(c,s,full)=>s>=full?(full-s)/2:Math.max(0,Math.min(full-s,c-s/2));
- return{x:fit(g.cx,w,FULL.w),y:fit(g.cy,h,FULL.h),w,h};
-}
-function show(from){
- cancelAnimationFrame(anim);const t=viewFor();
- if(!from||still||from.tall!==TALL){setVB(t);return}
- const n=(VB=t,frame()),s={x:from.vb.x+(n.l-from.l)/from.k,y:from.vb.y+(n.t-from.t)/from.k,w:n.w/from.k,h:n.h/from.k},t0=performance.now();
- const step=now=>{const k=ease(Math.max(0,Math.min(1,(now-t0)/480)));setVB({x:s.x+(t.x-s.x)*k,y:s.y+(t.y-s.y)*k,w:s.w+(t.w-s.w)*k,h:s.h+(t.h-s.h)*k});if(k<1)anim=requestAnimationFrame(step)};
- step(t0);
-}
+let lastW=0;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let GEO={},FULL=null,TALL=false;
-function drawMap(from){
+function drawMap(){
  const svg=$('#map');if(!svg||$('#seat-view').hidden)return;
  lastW=svg.clientWidth;
  const tall=TALL=innerWidth<900&&innerHeight>innerWidth;
@@ -1247,9 +1223,8 @@ function drawMap(from){
  if(lt)h+=label(box(lt.x-3.2,lt.y,lt.x-.6,lt.y+lt.h),'Love table','lv');
  svg.innerHTML=h;
  svg.classList.toggle('tall',tall);
- show(from);
+ svg.setAttribute('viewBox',`0 0 ${FULL.w} ${FULL.h}`);svg.style.height=svg.clientWidth*FULL.h/FULL.w+'px';
 }
-$('#mapBtn').addEventListener('click',()=>{const from=frame();zoom=!zoom;roomText();drawMap(from)});
 $('#map').addEventListener('click',e=>{const g=e.target.closest('.tb');if(g)showTable(g.dataset.id)});
 $('#map').addEventListener('keydown',e=>{const g=e.target.closest('.tb');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showTable(g.dataset.id)}});
 const ro=new ResizeObserver(()=>{if($('#map').clientWidth!==lastW||TALL!==(innerWidth<900&&innerHeight>innerWidth))drawMap()});ro.observe($('#map'));
