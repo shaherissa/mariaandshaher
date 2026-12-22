@@ -693,14 +693,13 @@ const EV=[
  ['Party','7:00 – 9:00 PM',U(19,0),U(21,0),'music','The dance floor opens.',1],
  ['Send-off','9:00 – 9:15 PM',U(21,0),U(21,15),'star','Help us leave in style.',1]];
 let OFF=0;const NOW=()=>Date.now()+OFF;
-const hhmm=ms=>{const d=new Date(ms-5*36e5),h=d.getUTCHours(),m=d.getUTCMinutes();return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 function dayOf(t){
  const live=$('#live'),mo=$('#moments');
  const show=t>=DAY+8*36e5&&t<END,after=t>=END&&t<END+30*864e5;
  /* the place is named only while people still have to get there: the ceremony and the first stop of the reception */
  if(show){const now=EV.find(e=>t>=e[2]&&t<e[3]),nx=EV.find(e=>t<e[2]),at=e=>e[7]?`<span class="lt">${PLACES[e[6]].name}</span>`:'';
   const h=(now?`<div><span class="lk"><i></i>Happening now</span><b>${now[0]}</b>${now===EV[0]?at(now):''}</div>`:'')
-   +(nx?`<div><span class="lk">Next up at ${hhmm(nx[2])}</span><b>${nx[0]}</b>${at(nx)}</div>`:'');
+   +(nx?`<div><span class="lk">Next up</span><b>${nx[0]}</b>${at(nx)}</div>`:'');
   if(live.dataset.h!==h){live.innerHTML=h;live.dataset.h=h}
   live.hidden=false}
  else live.hidden=true;
@@ -714,13 +713,13 @@ function dayOf(t){
 }
 function tick(){
  const t=NOW();dayOf(t);
- /* counts down to the ceremony, then on the day to whatever comes next */
- const nx=EV.find(e=>t<e[2]),busy=EV.some(e=>t>=e[2]&&t<e[3]),today=t>=DAY+8*36e5;
- $('#count').hidden=!nx;
- const u=!nx?(t<END?'':'Thank you for celebrating with us.'):!today?'':busy?`${nx[0]} starts in`:'Starts in';
+ /* counts down to the ceremony only; once the day is under way the card says what is on and what is next */
+ const start=EV[0][2],before=t<start;
+ $('#count').hidden=!before;
+ const u=before?(t>=DAY+8*36e5?'Starts in':''):t<END?'':'Thank you for celebrating with us.';
  if(tick.u!==u)$('#until').innerHTML=tick.u=u;
  $('#until').hidden=!u;
- if(nx){let d=nx[2]-t;const v=[864e5,36e5,6e4,1e3].map(w=>{const q=Math.floor(d/w);d-=q*w;return q});$('#cdBox').hidden=!v[0];
+ if(before){let d=start-t;const v=[864e5,36e5,6e4,1e3].map(w=>{const q=Math.floor(d/w);d-=q*w;return q});$('#cdBox').hidden=!v[0];
   ['#cd','#ch','#cm','#cs'].forEach((q,i)=>{$(q).textContent=v[i]})}
  $('#bye').textContent=t<END?'We can’t wait to celebrate with you.':'Thank you for celebrating with us.';
  const onDay=t>=DAY&&t<END+36e5;
