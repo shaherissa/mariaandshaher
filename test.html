@@ -12,7 +12,7 @@
 <meta property="og:title" content="Maria & Shaher · January 10, 2027">
 <meta property="og:description" content="Our wedding day: schedule, venues, menu and find your seat.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="preload" as="image" href="photo-kiss.webp">
+<link rel="preload" as="image" href="photo-embrace.webp">
 <meta name="claude:search" content="A wedding guest website opened from a QR code on a phone. Guests see a countdown, the day's schedule with the current event lit up, tap-to-open map links for the church and reception, registry, song request and note links, and a Find your seat page where they search their name to see their table, tablemates and a venue map that zooms onto their table and makes it glow. Warm ivory pages, chocolate brown type and buttons, champagne gold M&amp;S logo and engagement photos in pointed-arch frames.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Montserrat:wght@400;500;600&family=Allura&family=Pinyon+Script&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
@@ -466,7 +466,7 @@ body.camopen{overflow:hidden}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.38C0 .2 .22 .06 .5 0C.78 .06 1 .2 1 .38V1Z"/></clipPath></svg>
 <main id="home-view">
 <header class="hero" id="home">
- <div class="arch"><img src="photo-kiss.webp" alt="Shaher kissing Maria on the forehead under a stone arch" width="840" height="1050" fetchpriority="high" decoding="sync"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M1 499V190C1 100 88 30 200 1C312 30 399 100 399 190V499Z" fill="none" stroke="#A88A5A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+ <div class="arch"><img src="photo-embrace.webp" alt="Shaher holding Maria as they smile at each other" width="900" height="1125" fetchpriority="high" decoding="sync"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M1 499V190C1 100 88 30 200 1C312 30 399 100 399 190V499Z" fill="none" stroke="#A88A5A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
  <div class="say">
  <p class="label hero-extra">Our wedding</p>
  <h1 class="names">Maria &amp; Shaher</h1>
@@ -500,7 +500,7 @@ body.camopen{overflow:hidden}
 </section>
 
 <section class="pair" id="pair" aria-label="Photos of Maria and Shaher">
- <img src="photo-arch.webp" alt="Maria and Shaher facing each other under a tall stone arch" width="854" height="1153" loading="lazy"><img src="photo-bench.webp" alt="Maria and Shaher laughing together on a garden bench" width="640" height="854" loading="lazy">
+ <img src="photo-kiss.webp" alt="Shaher kissing Maria on the forehead under a stone arch" width="840" height="1050" loading="lazy"><img src="photo-bench.webp" alt="Maria and Shaher laughing together on a garden bench" width="640" height="854" loading="lazy">
 </section>
 
 <section class="band" id="registry">
@@ -523,6 +523,10 @@ body.camopen{overflow:hidden}
   <div id="extrasList"></div>
  </div>
 </section>
+
+<section class="pair" id="pair2" aria-label="Photos of Maria and Shaher">
+ <img src="photo-garden.webp" alt="Maria twirling her dress as Shaher watches from the garden" width="854" height="1153" loading="lazy"><img src="photo-lean.webp" alt="Maria leaning on Shaher’s arm, smiling" width="640" height="853" loading="lazy">
+</section>
 </main>
 
 <main id="seat-view" hidden>
@@ -543,15 +547,12 @@ body.camopen{overflow:hidden}
 
 <main id="thanks-view" hidden>
 <header class="thanks" id="thanks">
- <div class="arch"><img src="photo-embrace.webp" alt="Shaher holding Maria as they smile at each other" width="900" height="1125" loading="lazy"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M1 499V190C1 100 88 30 200 1C312 30 399 100 399 190V499Z" fill="none" stroke="#A88A5A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+ <div class="arch"><img src="photo-arch.webp" alt="Maria and Shaher facing each other under a tall stone arch" width="854" height="1153" loading="lazy"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M1 499V190C1 100 88 30 200 1C312 30 399 100 399 190V499Z" fill="none" stroke="#A88A5A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
  <h1>Thank you</h1>
  <p class="msg">From the bottom of our hearts, thank you for celebrating with us. Your love, laughter and prayers made our day more beautiful than we ever imagined, and we are so grateful to share this new beginning with you.</p>
  <div class="sig">With love, Maria &amp; Shaher</div>
  <div class="acts" id="thanksActs"></div>
 </header>
-<section class="pair" aria-label="Photos of Maria and Shaher">
- <img src="photo-garden.webp" alt="Maria twirling her dress as Shaher watches from the garden" width="854" height="1153" loading="lazy"><img src="photo-lean.webp" alt="Maria leaning on Shaher’s arm, smiling" width="640" height="853" loading="lazy">
-</section>
 </main>
 
 <div id="camera-view" class="cam" hidden role="dialog" aria-label="Disposable camera"><div class="cam-sflash" id="camSFlash"></div>
@@ -1074,7 +1075,7 @@ function showPage(){
  $('#home-view').hidden=seat||thx;$('#seat-view').hidden=!seat;$('#thanks-view').hidden=!thx;
  /* each tab is its own page: show only that part of the home view */
  const part=h==='where'?'schedule':h==='camera'?(['schedule','registry','menu','extras'].includes(camShow.from)?camShow.from:'home'):['schedule','registry','menu','extras'].includes(h)?h:'home';
- const SHOW={home:['camHome','explore','pair'],schedule:['schedule'],registry:['registry'],menu:['menu'],extras:['extras']}[part];
+ const SHOW={home:['camHome','explore','pair'],schedule:['schedule'],registry:['registry'],menu:['menu'],extras:['extras','pair2']}[part];
  $('#home').hidden=part!=='home';
  $('#gift').hidden=thx||seat||['home','registry'].includes(part);   /* not on Find seat; home and thank-you have their own registry link */
  document.querySelectorAll('#home-view>section').forEach(sec=>sec.hidden=!SHOW.includes(sec.id));if(NOW()>=END)$('#camHome').hidden=true;
