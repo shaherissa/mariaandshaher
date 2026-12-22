@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#F1EFEA">
 <meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-title" content="Maria & Shaher">
-<meta name="description" content="Maria & Shaher, January 10, 2027. Schedule, venues, menu and find your seat.">
+<meta name="description" content="Maria & Shaher, January 10, 2027. Schedule, directions, camera and find your seat.">
 <meta property="og:title" content="Maria & Shaher · January 10, 2027">
-<meta property="og:description" content="Our wedding day: schedule, venues, menu and find your seat.">
+<meta property="og:description" content="Our wedding day: schedule, directions, camera and find your seat.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preload" as="image" href="photo-embrace.webp">
 <meta name="claude:search" content="A wedding guest website opened from a QR code on a phone. Guests see a countdown, the day's schedule with the current event lit up, tap-to-open map links for the church and reception, registry, song request and note links, and a Find your seat page where they search their name to see their table, tablemates and a venue map that zooms onto their table and makes it glow. Warm ivory pages, chocolate brown type and buttons, champagne gold M&amp;S logo and engagement photos in pointed-arch frames.">
@@ -272,7 +272,7 @@ footer .daytest{display:flex;justify-content:center;align-items:center;gap:8px;m
 .cam-name{display:block;margin-top:14px;font-size:15px;color:#F1EFEA;text-align:left;width:min(320px,100%)}
 .cam-name span{opacity:.7}
 .cam-name input{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid #A88A5A;background:#5A4638;color:#ffffff;font:400 17px Montserrat,serif;box-sizing:border-box}
-.cam-go{margin-top:16px;padding:14px 30px;border-radius:999px;border:0;background:var(--gilt);color:#fff;font:500 18px Montserrat,serif;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px #0006}
+.cam-go{margin-top:16px;padding:14px 30px;border-radius:999px;border:0;font:500 18px Montserrat,serif;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px #0006}
 .cam-small{font-size:14px!important;opacity:.75;margin-top:8px!important}
 .cam-live{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 12px 14px;gap:12px;min-height:0}
 .cam-vf{position:relative;width:min(100%,calc((100svh - 280px)*.75),520px);aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #5A4638,0 0 0 7px #A88A5A55;flex:none}
@@ -320,7 +320,7 @@ footer .daytest{display:flex;justify-content:center;align-items:center;gap:8px;m
 .cam-pick button[aria-checked=true] i{background:#F1EFEA;transform:scale(1.25)}
 .cam-review{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:min(100%,420px);margin:0 auto;flex:none;min-height:78px}
 .cam-review[hidden],.cam-bar[hidden],.cam-ov[hidden]{display:none}
-.cam-keep{padding:14px 20px;border-radius:999px;border:0;background:var(--gilt);color:#fff;font:500 16px Montserrat,serif;cursor:pointer;box-shadow:0 8px 20px #0006;white-space:nowrap}
+.cam-keep{padding:14px 20px;border-radius:999px;border:0;font:500 16px Montserrat,serif;cursor:pointer;box-shadow:0 8px 20px #0006;white-space:nowrap}
 .cam-sm{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#F1EFEA;font:400 13px Montserrat,serif;cursor:pointer;padding:6px}
 .cam-sm svg{width:24px;height:24px}
 .cam-hint{position:absolute;left:0;right:0;top:50%;text-align:center;color:#fff;font-size:17px;text-shadow:0 2px 10px #000a;animation:hint 1.6s ease forwards;pointer-events:none}
@@ -357,70 +357,57 @@ body.camopen{overflow:hidden}
 #map .hit{fill:transparent}
 #map.tall .tb text{font-size:2.6px}#map.tall .tb text.lg{font-size:1.9px}#map.tall .ft{font-size:2.3px}
 @keyframes fadein{from{opacity:0}}
-#map .room{fill:#ffffff;fill:#ffffff;stroke:var(--gold);stroke-width:.3}
-#map .door{stroke:#ffffff;stroke:#ffffff;stroke-width:.5}
+.fade{animation:fadein .25s ease both}
+/* room map: the open table is the only solid brown thing on it */
+#map .room{fill:#fff;stroke:var(--gold);stroke-width:.3}
+#map .door{stroke:#fff;stroke-width:.5}
 #map .swing{fill:none;stroke:var(--gold);stroke-width:.15;stroke-dasharray:.5 .35}
-#map .leaf{stroke:var(--goldT);stroke-width:.3;stroke-linecap:round}
-#map .hinge{fill:var(--goldT)}
-#map .ft.ent{fill:var(--goldT);font-size:1.9px}
+#map .leaf{stroke:var(--gold-d);stroke-width:.3;stroke-linecap:round}
+#map .hinge{fill:var(--gold-d)}
+#map .ft{font:500 1.7px var(--text);fill:var(--soft);text-anchor:middle;dominant-baseline:central}
+#map .ft.ent{fill:var(--ink);font-size:1.8px}
+#map .ft.lv{fill:var(--ink)}
+/* tables */
 #map .tb{cursor:pointer}
-#map .tb .top{fill:#ffffff;fill:#ffffff;stroke:#A88A5A;stroke-width:.28;transition:fill .3s}
-#map .tb .ch{fill:#F1EFEA;transition:fill .3s}
-#map .tb text{fill:var(--ink);font:400 2.3px "Playfair Display",Georgia,serif;text-anchor:middle;font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
-#map .tb.sel .top{fill:url(#gg);stroke:#a8884c;stroke-width:.3}
-#map .tb.sel text{fill:#3a2b22}
-#map .tb.sel .ch{fill:#9c7b3c}
-#map .ripple{fill:none;stroke:#A88A5A;stroke-width:.3;transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-out infinite;pointer-events:none}
-#map .ripple.r2{animation-delay:1.2s}
-@keyframes ripple{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
-#map .tb.love .top{fill:#fff;stroke:#b8323f;stroke-width:.3}
+#map .tb .top{fill:#fff;stroke:var(--gold);stroke-width:.3;transition:fill .3s}
+#map .tb .ch{fill:#A88A5A77;transition:fill .3s}
+#map .tb text{fill:var(--ink);font:600 2.1px var(--text);text-anchor:middle;pointer-events:none}
+@media(hover:hover){#map .tb:hover .top{fill:var(--tint)}#map .tb:hover .ch{fill:var(--gold-l)}}
+#map .tb:focus{outline:none}
+#map .tb:focus-visible .top{fill:var(--tint);stroke-width:.5}
+#map .tb.sel .top{fill:var(--btn);stroke:var(--gold-b);stroke-width:.3}
+#map .tb.sel text{fill:var(--bg)}
+#map .tb.sel .ch{fill:var(--gold)}
+#map .tb.love .top{fill:#fff;stroke:var(--gold);stroke-width:.3}
 #map .tb.love text{fill:#c8102e;font-size:2.6px;font-family:"Segoe UI Symbol","Apple Symbols",sans-serif}
 #map .tb.love .ch{fill:var(--gold)}
 #map .tb.love.sel .top{fill:var(--bg);stroke:var(--soft)}
-#map .ft.lv{fill:#b8323f}
+#map .ripple{fill:none;stroke:var(--gold-b);stroke-width:.3;transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-out infinite;pointer-events:none}
+#map .ripple.r2{animation-delay:1.2s}
+@keyframes ripple{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
 #map .glow{fill:url(#halo);opacity:.7;animation:breathe 2.8s ease-in-out infinite;pointer-events:none}
-#map .spin{fill:none;stroke:#A88A5A;stroke-width:.22;stroke-dasharray:.9 .7;transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite;pointer-events:none}
+#map .spin{fill:none;stroke:var(--gold);stroke-width:.22;stroke-dasharray:.9 .7;transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes breathe{50%{opacity:.85}}
-#map .feat{fill:#F1EFEA;fill:#A88A5A1f;stroke:#A88A5A;stroke-width:.2}
-#map .feat.dj{fill:#ffffff;fill:#ffffff;stroke:#A88A5A}
-#map .mixer .pl,#map .mixer .mx{fill:none;stroke:#A88A5A;stroke-width:.1}
-#map .mixer .gv{fill:none;stroke:#F1EFEA;stroke-width:.06}
-#map .mixer .arm,#map .mixer .fd{stroke:#A88A5A;stroke-width:.08;stroke-linecap:round}
-#map .mixer .dot{fill:#A88A5A}
-#map .mixer{pointer-events:none}
-#map .ft.bf{fill:#5A4638}
-#map .dishes{pointer-events:none}
-#map .dsh{fill:#F1EFEA;fill:#F1EFEA;stroke:#A88A5A;stroke-width:.08}
+/* buffets, DJ, restrooms, dance floor */
+#map .feat{fill:var(--bg);stroke:var(--gold);stroke-width:.2}
+#map .feat.dj{fill:#fff}
+#map .mixer,#map .dishes{pointer-events:none}
+#map .mixer .pl,#map .mixer .mx{fill:none;stroke:var(--gold);stroke-width:.1}
+#map .mixer .gv{fill:none;stroke:var(--bg);stroke-width:.06}
+#map .mixer .arm,#map .mixer .fd{stroke:var(--gold);stroke-width:.08;stroke-linecap:round}
+#map .mixer .dot,#map .dk{fill:var(--gold)}
+#map .dsh{fill:var(--bg);stroke:var(--gold);stroke-width:.08}
 #map .dsh.in{fill:none;stroke:#A88A5A88;stroke-width:.06}
-#map .dk{fill:#A88A5A}
-#map .rest{opacity:.75}
-#map .rest>circle{fill:none;stroke:#A88A5A;stroke-width:.1}
-#map .rest g>*{fill:#A88A5A}
-#map .rest .sep{fill:none;stroke:#A88A5A;stroke-width:.06}
-#map .floor{fill:url(#wood);stroke:#A88A5A;stroke-width:.22}
-#map .floor2{fill:none;stroke:#A88A5A;stroke-opacity:.55;stroke-width:.09}
+#map .rest>circle{fill:none;stroke:var(--gold);stroke-width:.1}
+#map .rest g>*{fill:var(--soft)}
+#map .rest .sep{fill:none;stroke:var(--gold);stroke-width:.06}
+#map .floor{fill:url(#wood);stroke:var(--gold);stroke-width:.22}
+#map .floor2{fill:none;stroke:var(--gold);stroke-opacity:.55;stroke-width:.09}
 #map .spot{fill:url(#spot);animation:breathe 4s ease-in-out infinite}
 .confetti{position:absolute;left:50%;top:45%;width:7px;height:11px;border-radius:2px;pointer-events:none;z-index:3;animation:conf 1.6s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
-@media(prefers-reduced-motion:reduce){#map .ripple,#map .spin,#map .spot{animation:none}#map .ripple{display:none}.confetti{display:none}}
-#map .ft{font:italic 500 1.7px "Playfair Display",serif;fill:var(--soft);text-anchor:middle;dominant-baseline:central}
-#map .ft.big{font-size:2.4px;fill:var(--goldT)}
-.fade{animation:fadein .25s ease both}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
-/* room map colours: your own table is the only solid brown thing on it */
-#map .room{fill:#fff;stroke:#A88A5A}#map .door{stroke:#fff}
-#map .swing{stroke:#A88A5A}#map .leaf{stroke:var(--gold-d)}#map .hinge{fill:var(--gold-d)}
-#map .ft{font:500 1.7px var(--text);fill:var(--soft)}#map .ft.ent{fill:var(--ink);font-size:1.8px}
-#map .tb .top{fill:#fff;stroke:#A88A5A;stroke-width:.3}#map .tb .ch{fill:#A88A5A77}
-#map .tb text{fill:var(--ink);font:600 2.1px var(--text)}
-@media(hover:hover){#map .tb:hover .top{fill:var(--tint)}#map .tb:hover .ch{fill:var(--gold-l)}}#map .tb:focus{outline:none}#map .tb:focus-visible .top{fill:var(--tint);stroke-width:.5}
-#map .tb.sel .top{fill:var(--btn);stroke:var(--gold-b)}#map .tb.sel text{fill:var(--bg)}#map .tb.sel .ch{fill:var(--gold)}
-#map .ripple{stroke:var(--gold-b)}#map .spin{stroke:var(--gold)}
-#map .tb.love .top{fill:#fff;stroke:var(--gold)}#map .tb.love text{fill:#c8102e;font-size:2.6px;font-family:"Segoe UI Symbol","Apple Symbols",sans-serif}#map .tb.love .ch{fill:var(--gold)}#map .tb.love.sel .top{fill:var(--bg);stroke:var(--soft)}
-#map .ft.lv{fill:var(--ink)}
-#map .feat{fill:#F1EFEA;stroke:#A88A5A}#map .feat.dj{fill:#fff;stroke:#A88A5A}
-#map .rest{opacity:1}#map .rest>circle,#map .rest .sep{stroke:#A88A5A}#map .rest g>*{fill:#5A4638}
+@media(prefers-reduced-motion:reduce){#map .ripple,.confetti{display:none}}
 /* camera: ivory start and finish pages; only the viewfinder itself is dark */
 .cam{font-family:var(--text)}
 .cam h3,.cam-t,.cam-sheet-h{font-family:var(--head)}
@@ -637,7 +624,7 @@ const INSTA=`<svg class="insta" viewBox="0 0 32 32" fill="none" stroke="currentC
 const linkBtn=(url,label)=>/^https:\/\//.test(url||'')?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`:`<span class="btn off">Link coming soon</span>`;
 const ex=[
  ['song','Request a song','Tell us the song that will get you on the dance floor.',`<form class="inl" data-kind="song" novalidate><label for="fSong">Song and artist</label><input id="fSong" name="s" required maxlength="300" placeholder="September, Earth Wind &amp; Fire"><p class="gferr" role="alert"></p><button class="btn" type="submit">Send song</button></form>`],
- ['note','Leave us a note','A wish, a memory or advice for the road ahead. We will treasure every word.',`<form class="inl" data-kind="note" id="noteForm" novalidate><label for="fName">Your name</label><input id="fName" name="n" autocomplete="name" required maxlength="120"><label for="fNote">Your note</label><textarea id="fNote" name="m" required maxlength="4000"></textarea><p class="gferr" role="alert"></p><button class="btn" type="submit">Send note</button></form>`]];
+ ['note','Leave us a note','A wish, a memory or advice for the road ahead. We will treasure every word.',`<form class="inl" data-kind="note" novalidate><label for="fName">Your name</label><input id="fName" name="n" autocomplete="name" required maxlength="120"><label for="fNote">Your note</label><textarea id="fNote" name="m" required maxlength="4000"></textarea><p class="gferr" role="alert"></p><button class="btn" type="submit">Send note</button></form>`]];
 const exCard=e=>`<div class="extra"><h3>${e[1]}</h3><p>${e[2]}</p>${e[3]}</div>`;
 $('#giftLink').href=$('#footReg').href=LINKS.registry[0].url;
 $('#registryCard').innerHTML=`<div class="regcard"><img src="photo-steps.webp" alt="Maria and Shaher sitting side by side, smiling" width="640" height="715" loading="lazy"><div><p>Your presence is our biggest gift. If you would still like to give something, our registry is here.</p>${LINKS.registry.map(r=>linkBtn(r.url,r.name)).join('')}</div></div>`;
@@ -686,14 +673,7 @@ $('#thanksActs').innerHTML=[
 
 /* countdown + schedule. Eastern Standard Time = UTC-5 on Jan 10 */
 const U=(h,m)=>Date.UTC(2027,0,10,h+5,m);
-const START=U(14,0),END=U(21,15),DAY=U(0,0);
-const icons={
- church:'<path d="M12 2v4M10 4h4M6 22V11l6-5 6 5v11M4 22h16M10 22v-4a2 2 0 0 1 4 0v4"/>',
- glass:'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v7M8 21h8"/>',
- dinner:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/>',
- cake:'<path d="M4 21h16M5 21v-6h14v6M7 15v-4h10v4M12 11V8M12 5.5a1 1 0 1 0 0 .1"/>',
- music:ic.song,
- star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'};
+const END=U(21,15),DAY=U(0,0);
 const EV=[
  ['Church ceremony','2:00 – 3:30 PM',U(14,0),U(15,30),'church','St. Mary Coptic Orthodox Church, Raleigh',0,1],
  ['Cocktail hour','4:00 – 5:00 PM',U(16,0),U(17,0),'glass','The Carolina Manor House, Franklinton',1,1],
