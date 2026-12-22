@@ -108,7 +108,8 @@ nav a.wide,nav .mono{display:none}
 }
 
 /* top of the seat page */
-.seathead{background:var(--soft-bg);padding:24px 22px 26px}
+.seathead{background:var(--soft-bg);padding:24px 22px 14px}
+@media(min-width:900px){.seathead{padding-bottom:24px}}
 .seathead>*{max-width:676px;margin-left:auto;margin-right:auto}
 .seathead h1{font-size:clamp(33px,9vw,46px)}
 .seathead p{margin-top:4px}
@@ -213,28 +214,26 @@ section.band{padding:34px 0 40px}
 .thanks .sig{margin-top:14px;font:italic 400 22px var(--head);color:var(--ink)}
 .thanks .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;margin-top:8px}
 
-/* seating page: title, whole room and guest list fit one screen together */
-.seatgrid{--fit:calc(100vh - var(--bar) - 92px);max-width:1160px;margin:auto;padding:10px 12px 28px;display:grid;gap:8px 14px;grid-template-columns:auto minmax(0,1fr);align-items:start;align-content:start;min-height:calc(100vh - var(--bar))}
-@supports(height:100svh){.seatgrid{--fit:calc(100svh - var(--bar) - env(safe-area-inset-bottom) - 92px)}}
-.maprow{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 4px}
+/* seating page: search, names on the left and the room on the right share one screen.
+   The room sits in a frame of fixed size, so zooming never moves the page. */
+.seatgrid{--fit:max(190px,calc(100vh - var(--bar) - 166px));max-width:1160px;margin:auto;padding:10px 12px;display:grid;gap:8px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:start;align-content:start;min-height:calc(100vh - var(--bar) - 78px)}
+@supports(height:100svh){.seatgrid{--fit:max(190px,calc(100svh - var(--bar) - env(safe-area-inset-bottom) - 166px))}}
+.maprow{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 4px}
 .maphint{font-size:15px;line-height:1.35}
 .maphint b{display:block;font:400 29px/1.2 var(--head)}
 .whole{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--soft);background:none;color:var(--ink);font-size:15px;font-weight:500}
 .whole[hidden]{display:none}
-.mapwrap{position:sticky;top:8px;width:min(57vw,calc(var(--fit)*.4421))}
+.mapwrap{position:sticky;top:8px;grid-column:1/-1;height:var(--fit)}
+.open .mapwrap{grid-column:2;width:min(58vw,calc(var(--fit)*.56))}
+.panel{display:none}
+.open .panel{display:block;padding-left:4px}
 .panel p{font-size:14px;line-height:1.4}
-.mates{list-style:none;margin:4px 0 0;padding:0}
+.mates{list-style:none;margin:0;padding:0}
 .mates li{break-inside:avoid;padding:4px 0;font-size:14px;line-height:1.3}
-@media(min-width:640px){
- .seatgrid{grid-template-columns:minmax(0,1fr);padding:18px 24px 36px;gap:14px 28px}
- .mapwrap{position:relative;top:0;width:min(100%,calc(var(--fit)*2.262))}
- .panel p{font-size:15px}
- .mates{columns:3;column-gap:24px}
- .mates li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
- .maphint b{font-size:40px}
-}
-@media(min-width:640px) and (orientation:landscape),(min-width:900px){.seatgrid{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}.mates{columns:1}}
-@media(min-width:900px){.mates{columns:2}.seatgrid{--fit:calc(100vh - 220px);min-height:0}}
+.mates.many li{padding:3px 0}
+@media(min-width:640px){.mates li,.mates.many li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.maphint b{font-size:36px}.seatgrid{padding:12px 24px;gap:10px 28px}}
+@media(min-width:900px),(min-width:640px) and (orientation:landscape){.open .mapwrap{width:min(64vw,730px)}}
+@media(min-width:900px){.seatgrid{--fit:clamp(300px,calc(100vh - 400px),440px);min-height:0;padding:18px 24px 30px}.mapwrap{position:relative;top:0}.open .panel{padding:0}.mates{columns:2;column-gap:20px}}
 @media(max-width:359px){.whole{padding:8px 11px;font-size:14px}.maphint b{font-size:26px}}
 .mates li.mine{font-weight:600;color:var(--ink)}
 
@@ -353,7 +352,7 @@ footer .daytest{display:flex;justify-content:center;align-items:center;gap:8px;m
 .cam-grid img{width:100%;height:100%;object-fit:cover}
 .cam-grid a i{position:absolute;right:5px;bottom:5px;font-style:normal;font-size:11px;background:#000a;color:#fff;padding:2px 6px;border-radius:999px}
 body.camopen{overflow:hidden}
-#map{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#map{display:block;width:100%;height:100%;border-radius:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #map .hit{fill:transparent}
 #map.tall .tb text{font-size:2.6px}#map.tall .tb text.lg{font-size:1.9px}#map.tall .ft{font-size:2.3px}
 @keyframes fadein{from{opacity:0}}
@@ -535,9 +534,9 @@ body.camopen{overflow:hidden}
  <div class="note" id="note"></div>
 </header>
 <div class="seatgrid" id="room">
- <div class="maprow"><p class="maphint" aria-live="polite"></p><button type="button" id="mapBtn" class="whole" hidden></button></div>
- <div class="mapwrap"><svg id="map" role="group" aria-label="Reception room map"></svg></div>
+ <div class="maprow"><p class="maphint" aria-live="polite"></p><button type="button" id="mapBtn" class="whole" hidden>Whole room</button></div>
  <aside class="panel" id="panel" aria-live="polite"></aside>
+ <div class="mapwrap"><svg id="map" role="group" aria-label="Reception room map"></svg></div>
 </div>
 </main>
 
@@ -1094,7 +1093,7 @@ function load(){
   for(const k in byT)byT[k].sort((a,b)=>a.name.localeCompare(b.name));
   $('#note').textContent=d.sample?'Preview with sample guest names. Real names go in before the big day. Try “Maria” or “Haddad”.':'';
   roomText();drawMap();
-  try{const last=localStorage.getItem('seat-me');if(last){const g=d.guests.find(x=>x.name===last);if(g)pick(g,true)}}catch(e){}
+  try{const last=localStorage.getItem('seat-me');if(last){const g=d.guests.find(x=>x.name===last);if(g){pick(g,true);setTimeout(()=>toRoom(true),60)}}}catch(e){}
  }).catch(()=>{$('#panel').innerHTML='<p class="empty">The seating chart could not load. Please refresh the page.</p>'});
 }
 const FIND=[['q','res']];
@@ -1108,54 +1107,71 @@ function search(qi,ri){
   :'<span class="none">We can’t find that name. Try only your first or last name.</span>';
 }
 for(const [qi,ri] of FIND){const q=$('#'+qi),box=$('#'+ri);
- q.addEventListener('input',()=>search(qi,ri));
+ q.addEventListener('input',()=>{search(qi,ri);if(!q.value&&me)forget()});
+ q.addEventListener('focus',()=>q.select());
  q.form.addEventListener('submit',e=>{e.preventDefault();search(qi,ri);const b=box.querySelectorAll('button');if(b.length===1)b[0].click();else if(!norm(q.value))q.focus();else q.blur()});
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=DATA.guests[+b.dataset.i];box.innerHTML='';
   pick(g)});
 }
-/* once we know who they are, the search steps aside and the room title gives the answer */
+/* the home button remembers whose table was found */
 function answer(){
  const t=me&&DATA.tables.find(x=>x.id===me.table);
- $('#seat').hidden=!!t;
  $('#seatBtn').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>${t?`You’re at ${t.kind==='love'?'the love table':esc(tname(t))}<small>See it on the map</small>`:'Find your seat'}</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
 }
-function forget(qi){me=null;sel=null;try{localStorage.removeItem('seat-me')}catch(e){}answer();for(const [q] of FIND)$('#'+q).value='';roomText();drawMap();scrollTo({top:0,behavior:'instant'});$('#'+qi).focus()}
-function pick(g,quiet){me=g;try{localStorage.setItem('seat-me',g.name)}catch(e){}if(document.activeElement)document.activeElement.blur();answer();showTable(g.table,quiet);if(!quiet)setTimeout(confetti,450)}
-/* bring title, room and list into view together, past the page header */
+function forget(){me=null;try{localStorage.removeItem('seat-me')}catch(e){}answer();roomText();drawMap()}
+function pick(g,quiet){me=g;try{localStorage.setItem('seat-me',g.name)}catch(e){}$('#q').value=g.name;$('#q').blur();answer();showTable(g.table,quiet);if(!quiet)setTimeout(confetti,600)}
+/* bring the search bar, names and room into view together, past the page heading */
 function toRoom(instant){
- const r=$('#room'),b=r.getBoundingClientRect(),nav=$('nav.main-nav'),wide=innerWidth>=900,head=wide?nav.offsetHeight:0;
- if($('#seat-view').hidden)return;
- if(b.top>=head&&b.bottom<=innerHeight-(wide?0:nav.offsetHeight))return;
- scrollTo({top:b.top+scrollY-head,behavior:instant||still?'instant':'smooth'});
+ const nav=$('nav.main-nav'),wide=innerWidth>=900,head=wide?nav.offsetHeight:0,y=(innerHeight<420?$('.maprow'):$('#q').form).getBoundingClientRect().top,end=$('.mapwrap').getBoundingClientRect().bottom;
+ if($('#seat-view').hidden||(y>=head&&end<=innerHeight-(wide?0:nav.offsetHeight)))return;
+ scrollTo({top:y+scrollY-head-12,behavior:instant||still?'instant':'smooth'});
 }
 function confetti(){if(still)return;const w=$('.mapwrap'),o=me&&GEO[me.table],C=['#8a6a32','#cdb98f','#b0914f','#e3cf9f','#ffffff','#e4d9c6'];
  for(let i=0;i<46;i++){const e=document.createElement('i'),a=Math.random()*Math.PI*2,d=60+Math.random()*150;e.className='confetti';
   e.style.background=C[i%C.length];e.style.setProperty('--dx',(Math.cos(a)*d).toFixed(0)+'px');e.style.setProperty('--dy',(Math.sin(a)*d-40+Math.random()*120).toFixed(0)+'px');e.style.setProperty('--r',(Math.random()*720-360).toFixed(0)+'deg');
-  if(o){e.style.left=o.cx/FULL.w*100+'%';e.style.top=o.cy/FULL.h*100+'%'}
+  if(o){e.style.left=(o.cx-VB.x)/VB.w*100+'%';e.style.top=(o.cy-VB.y)/VB.h*100+'%'}
   e.style.animationDelay=(Math.random()*.15).toFixed(2)+'s';w.appendChild(e);setTimeout(()=>e.remove(),2000)}}
 function showTable(id,instant){
  if(!DATA.tables.some(x=>x.id===id))return;
- sel=id;roomText();drawMap();toRoom(instant);
+ const from=VB&&frame();
+ sel=id;zoom=true;roomText();drawMap(instant?null:from);toRoom(instant);
 }
-/* the title above the room and the names beside it, for whichever table is open */
+/* the title above and the names on the left, for whichever table is open */
 function roomText(){
  const t=DATA.tables.find(x=>x.id===sel),mine=t&&me&&me.table===t.id,list=t?byT[t.id]||[]:[],btn=$('#mapBtn');
- const name=t?(t.kind==='love'?'Love table':esc(tname(t))):'';
- $('.maphint').innerHTML=!t?'<b>The room</b>':mine?`${esc(me.name.split(' ')[0])}, you’re at${t.kind==='love'?' the':''}<b>${name}</b>`:`<b>${name}</b>${t.label&&t.kind!=='love'?esc(t.label)+', ':''}${list.length} guest${list.length===1?'':'s'}`;
- btn.hidden=!t;btn.textContent=me&&!mine?'Back to my table':me?'Find someone else':'Find my name';
- $('#panel').innerHTML=!t?'<p>Tap any table to see who is sitting there.</p>':`<div class="fade">${mine&&t.kind!=='love'?'<p>Sit anywhere at this table, with:</p>':''}${list.length?`<ul class="mates">${list.map(g=>`<li class="${mine&&g===me?'mine':''}">${esc(g.name)}${mine&&g===me?' (you)':''}</li>`).join('')}</ul>`:'<p>No one is seated here yet.</p>'}</div>`;
+ $('#room').classList.toggle('open',!!t);btn.hidden=!t;btn.textContent=zoom?'Whole room':'Zoom in';
+ $('.maphint').innerHTML=!t?'<b>The room</b>Tap a table to see who is there':`<b>${t.kind==='love'?'Love table':esc(tname(t))}</b>${mine&&t.kind!=='love'?'Sit anywhere at this table':`${t.label&&t.kind!=='love'?esc(t.label)+', ':''}${list.length} guest${list.length===1?'':'s'}`}`;
+ $('#panel').innerHTML=!t?'':list.length?`<ul class="mates fade${list.length>14?' many':''}">${list.map(g=>`<li class="${mine&&g===me?'mine':''}">${esc(g.name)}</li>`).join('')}</ul>`:'<p>No one is seated here yet.</p>';
 }
 
 /* map: room is 93 x 40 ft, x from west wall, y from south wall. Phones get it turned upright.
-   The whole room always stays in view; picking a table colours it in and lists its guests beside it. */
+   Picking a table moves in on it part way, so its neighbours stay visible; the button goes back to the whole room. */
 const W=93,H=40;
-let lastW=0;
+let lastW=0,zoom=false,VB=null,anim=0;
+const ZOOM=1.7,ease=t=>1-(1-t)**3;
+function setVB(v){VB=v;$('#map').setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`)}
+/* where the frame is on the page and what it shows, so a zoom can start from exactly that picture */
+function frame(){const b=$('#map').getBoundingClientRect(),g=$('#room').getBoundingClientRect();return{l:b.left-g.left,t:b.top-g.top,w:b.width,h:b.height,k:b.width/VB.w,vb:VB,tall:TALL}}
+/* the part of the room to show, always the same shape as the frame */
+function viewFor(){
+ const m=$('#map'),a=m.clientWidth/m.clientHeight||1;let w=Math.max(FULL.w,FULL.h*a),h=w/a;const g=zoom&&GEO[sel];
+ if(!g)return{x:(FULL.w-w)/2,y:(FULL.h-h)/2,w,h};
+ w/=ZOOM;h/=ZOOM;const fit=(c,s,full)=>s>=full?(full-s)/2:Math.max(0,Math.min(full-s,c-s/2));
+ return{x:fit(g.cx,w,FULL.w),y:fit(g.cy,h,FULL.h),w,h};
+}
+function show(from){
+ cancelAnimationFrame(anim);const t=viewFor();
+ if(!from||still||from.tall!==TALL){setVB(t);return}
+ const n=(VB=t,frame()),s={x:from.vb.x+(n.l-from.l)/from.k,y:from.vb.y+(n.t-from.t)/from.k,w:n.w/from.k,h:n.h/from.k},t0=performance.now();
+ const step=now=>{const k=ease(Math.max(0,Math.min(1,(now-t0)/480)));setVB({x:s.x+(t.x-s.x)*k,y:s.y+(t.y-s.y)*k,w:s.w+(t.w-s.w)*k,h:s.h+(t.h-s.h)*k});if(k<1)anim=requestAnimationFrame(step)};
+ step(t0);
+}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let GEO={},FULL=null,TALL=false;
-function drawMap(){
+function drawMap(from){
  const svg=$('#map');if(!svg||$('#seat-view').hidden)return;
  lastW=svg.clientWidth;
- const tall=TALL=innerWidth<640;
+ const tall=TALL=innerWidth<900&&innerHeight>innerWidth;
  const P=(x,y)=>tall?[H-y+1,W-x+1]:[x+1,H-y+1];
  FULL={x:0,y:0,w:tall?H+2:W+2,h:tall?W+2:H+2};
  const f=v=>v.toFixed(2);
@@ -1231,12 +1247,12 @@ function drawMap(){
  if(lt)h+=label(box(lt.x-3.2,lt.y,lt.x-.6,lt.y+lt.h),'Love table','lv');
  svg.innerHTML=h;
  svg.classList.toggle('tall',tall);
- svg.setAttribute('viewBox',`0 0 ${FULL.w} ${FULL.h}`);svg.style.height=svg.clientWidth*FULL.h/FULL.w+'px';
+ show(from);
 }
-$('#mapBtn').addEventListener('click',()=>{if(me&&me.table!==sel)showTable(me.table);else forget('q')});
+$('#mapBtn').addEventListener('click',()=>{const from=frame();zoom=!zoom;roomText();drawMap(from)});
 $('#map').addEventListener('click',e=>{const g=e.target.closest('.tb');if(g)showTable(g.dataset.id)});
 $('#map').addEventListener('keydown',e=>{const g=e.target.closest('.tb');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showTable(g.dataset.id)}});
-const ro=new ResizeObserver(()=>{if($('#map').clientWidth!==lastW)drawMap()});ro.observe($('#map'));
+const ro=new ResizeObserver(()=>{if($('#map').clientWidth!==lastW||TALL!==(innerWidth<900&&innerHeight>innerWidth))drawMap()});ro.observe($('#map'));
 
 answer();route();load();
 }
