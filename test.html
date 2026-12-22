@@ -37,11 +37,14 @@ p{margin:0}a{color:inherit}button,input,textarea,select{font:inherit}button{curs
 /* menu: along the bottom on phones, along the top on computers */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav .in{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.2fr);max-width:560px;margin:auto;height:var(--bar)}
-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:var(--soft);font-size:12.5px;font-weight:500;line-height:1.2;white-space:nowrap}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:var(--soft);font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap}
 nav a svg{width:25px;height:25px}
-nav a svg{position:relative;padding:4px 0;width:26px;height:33px;transition:color .2s}
-nav a.on{color:var(--ink);font-weight:700}
-.mark{position:absolute;left:0;top:7px;width:58px;height:33px;margin-left:-29px;border-radius:17px;background:var(--btn);opacity:0;transition:transform .32s cubic-bezier(.3,.8,.3,1),opacity .2s}
+nav .in a{margin:5px 2px;border-radius:14px}
+nav a.on{background:#f3e7cc;color:var(--gold-d)}
+@media(max-width:359px){nav a{font-size:11px;letter-spacing:-.01em}nav .in a{margin:5px 1px}}
+/* changing tabs: one plain cross-fade of the whole screen, nothing moves */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease}
 nav a.wide,nav .mono{display:none}
 @media(min-width:900px){
  :root{--bar:0px}
@@ -49,7 +52,8 @@ nav a.wide,nav .mono{display:none}
  nav .in{display:flex;align-items:center;gap:6px;max-width:1160px;height:72px;padding:0 24px}
  nav .mono{display:block;font:400 25px/1 var(--head);color:var(--ink);margin-right:auto}
  nav a,nav a.wide{display:flex;font-size:16px;padding:12px 14px}
- nav a svg,.mark{display:none}
+ nav a svg{display:none}
+ nav .in a{margin:0}nav .in a:not(.main){border-radius:0}nav a.on{background:none}
  nav a.on{box-shadow:inset 0 -3px var(--gold-b)}
  nav a.main{order:9;background:var(--btn);color:var(--ink);border-radius:8px;margin-left:8px;box-shadow:none}
  nav a.main.on{box-shadow:inset 0 0 0 2px var(--gold-d)}
@@ -402,7 +406,6 @@ body.camopen{overflow:hidden}
 </head>
 <body>
 <nav aria-label="Main"><div class="in" id="tabs">
- <span class="mark" id="mark"></span>
  <span class="mono">Maria &amp; Shaher</span>
  <a class="tab" href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
  <a class="tab" href="#schedule" data-v="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Schedule</a>
@@ -415,7 +418,7 @@ body.camopen{overflow:hidden}
 
 <main id="home-view">
 <header class="hero" id="home">
- <img class="crest" id="crest" src="monogram.webp" alt="Maria and Shaher monogram" width="640" height="640" decoding="async" fetchpriority="high">
+ <img class="crest" id="crest" src="monogram.webp" alt="Maria and Shaher monogram" width="640" height="640" decoding="sync" fetchpriority="high">
  <h1 class="sr">Maria and Shaher</h1>
  <p class="date">Sunday, January 10, 2027</p>
  <div class="live" id="live" hidden aria-live="polite"></div>
@@ -995,27 +998,19 @@ function camGrid(){const S=camShots.filter(s=>s.url);$('#camGrid').innerHTML=S.l
 {const paper=()=>$('#camera-view').classList.toggle('paper',$('#camLive').hidden);paper();
  new MutationObserver(paper).observe($('#camLive'),{attributes:true,attributeFilter:['hidden']})}
 
-/* routing. The tab marker moves at once; the old page slides out a little and the new one slides in,
-   from the right when the new tab is further right in the bar, from the left when it is not */
-const PAGES=['#home-view','#seat-view','#thanks-view','#gift','footer','#camera-view'];
+/* routing. A tap on a tab cross-fades the whole screen, menu bar highlight included. Browsers without view
+   transitions fade the new page in. Going back (a swipe on iPhone has its own animation) just switches. */
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const tabOf=h=>h==='where'?'schedule':['seat','thanks','camera','schedule','registry','menu','extras'].includes(h)?h:'home';
-function markTab(cur){
- let on=null;document.querySelectorAll('nav a.tab').forEach(a=>{const y=a.dataset.v===cur;a.classList.toggle('on',y);if(y){on=a;a.setAttribute('aria-current','page')}else a.removeAttribute('aria-current')});
- const m=$('#mark'),show=on&&!on.classList.contains('wide');
- if(show)m.style.transform=`translateX(${on.offsetLeft+on.offsetWidth/2}px)`;m.style.opacity=show?1:0;
-}
-addEventListener('resize',()=>markTab(tabOf(location.hash.slice(1))));
-let turn=0,lastTab=null;
+let lastTab=null,tapped=-1e4;
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))tapped=performance.now()},true);
 function route(){
- const cur=tabOf(location.hash.slice(1)),id=++turn,from=lastTab;lastTab=cur;markTab(cur);
- if(from===null||from===cur||calm.matches||!document.body.animate){showPage();return}
- const tabs=[...document.querySelectorAll('nav a.tab')].map(a=>a.dataset.v),at=v=>{const i=tabs.indexOf(v);return i<0?99:i},d=at(cur)>at(from)?1:-1;
- const x=(e,n)=>e.id==='camera-view'?'none':`translateX(${n*d}px)`;   /* the camera page only fades: sliding a fixed page makes phones resize */
- const seen=()=>PAGES.map(q=>$(q)).filter(e=>!e.hidden);
- const out=seen().map(e=>e.animate([{opacity:1,transform:'none'},{opacity:0,transform:x(e,-16)}],{duration:110,easing:'ease-in',fill:'forwards'}));
- setTimeout(()=>{if(id===turn){showPage();for(const e of seen())e.animate([{opacity:0,transform:x(e,34)},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'})}
-  out.forEach(a=>a.cancel())},110);
+ const cur=tabOf(location.hash.slice(1)),fade=lastTab!==null&&lastTab!==cur&&!calm.matches&&performance.now()-tapped<1000;lastTab=cur;
+ const go=()=>{document.querySelectorAll('nav a.tab').forEach(a=>{const on=a.dataset.v===cur;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});showPage()};
+ if(!fade){go();return}
+ if(document.startViewTransition){const v=document.startViewTransition(go);for(const k of ['ready','finished'])v[k].catch(()=>{});return}
+ go();
+ for(const q of ['#home-view','#seat-view','#thanks-view','#camera-view']){const e=$(q);if(!e.hidden&&e.animate)e.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}
 }
 function showPage(){
  const h=location.hash.slice(1);if(h!=='camera')camShow.from=h||'home';
