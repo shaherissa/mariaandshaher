@@ -26,7 +26,7 @@
 --soft-bg:rgba(168,138,90,.12);--tint:rgba(168,138,90,.2);--line:rgba(90,70,56,.2);--gold-l:rgba(168,138,90,.6);
 --btn:#5A4638;--btn-h:#3B2A20;--gold-b:#5A4638;--gold-d:#5A4638;
 --head:"Playfair Display",Georgia,serif;--text:Montserrat,"Helvetica Neue",Arial,sans-serif;--script:Allura,cursive;
---bar:66px;--top:56px}
+--bar:66px;--top:64px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{overflow-x:clip;scroll-padding-top:90px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -46,7 +46,7 @@ b,strong{color:var(--ink)}.cam b{color:inherit}
 /* logo header on phones; on computers the logo sits in the menu */
 header.top{display:flex;justify-content:center;align-items:center;height:var(--top)}
 
-header.top img{height:42px;width:auto}
+header.top img{height:52px;width:auto}
 
 /* menu: along the bottom on phones, along the top on computers */
 nav.main-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--gold-l);padding-bottom:env(safe-area-inset-bottom)}
@@ -72,7 +72,7 @@ nav a.wide,nav .mono{display:none}
 
 /* home: opens like the invitation */
 .hero{text-align:center;padding:16px 20px 34px}
-.arch{position:relative;height:clamp(150px,100svh - 457px,380px);aspect-ratio:4/5;margin:0 auto 16px}
+.arch{position:relative;height:clamp(160px,100svh - 430px,400px);aspect-ratio:4/5;margin:0 auto 16px}
 .arch img{width:100%;height:100%;object-fit:cover;clip-path:url(#arch)}
 .arch svg{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);overflow:visible;pointer-events:none}
 .names{font-size:clamp(34px,11vw,68px);line-height:1.1}
@@ -91,8 +91,13 @@ nav a.wide,nav .mono{display:none}
 .moments{display:flex;gap:10px;max-width:400px;margin:10px auto 0}
 .moments .btn{flex:1;margin:0;padding:10px 8px;font-size:15px}
 .today .hero-extra{display:none}
-.today .arch{height:clamp(90px,100svh - 647px,240px);margin-bottom:12px}
-@media(max-width:899px) and (max-height:719px){.arch{height:clamp(150px,100svh - 422px,380px)}.hero .rule{display:none}.today .arch{display:none}}
+/* on the day the photo takes whatever height the card leaves; .full = the card is at its tallest */
+.today .arch{height:clamp(100px,100svh - 488px,340px);margin-bottom:14px}.today.full .arch{height:clamp(100px,100svh - 560px,300px)}
+@media(max-width:899px) and (max-height:719px){.arch{height:clamp(150px,100svh - 406px,400px)}.hero .rule{display:none}}
+@media(max-width:899px){.hero .label{display:none}.hero{padding-top:12px}}
+@media(max-width:899px) and (max-height:639px){.today.full .arch{display:none}}
+@media(max-width:899px) and (max-height:579px){.today .arch{height:84px}.today .seatbtn{margin-top:10px}}
+@media(max-width:899px) and (max-height:539px){.today .arch{display:none}}
 .today .names{font-size:clamp(30px,8.6vw,54px)}
 .live{max-width:400px;margin:12px auto 0;border:1px solid var(--gold);border-radius:14px;background:var(--card);text-align:left}
 .live>div{padding:12px 20px 13px}.live>div+div{border-top:1px solid var(--line)}
@@ -103,7 +108,7 @@ nav a.wide,nav .mono{display:none}
 .live .lt{display:block;font-size:15px;margin-top:2px}
 @media(min-width:900px){
  .hero{display:grid;grid-template-columns:auto 420px;justify-content:center;align-items:center;gap:0 90px;padding:44px 24px 60px}
- .hero .arch,.hero.today .arch{height:min(68vh,600px);margin:0}
+ .hero .arch,.hero.today .arch{height:min(74vh,680px);margin:0}
  .names{font-size:60px;white-space:nowrap}.today .names{font-size:48px}
 }
 
@@ -154,6 +159,9 @@ section.band{padding:34px 0 40px}
 .rows li+li{border-top:1px solid var(--line)}
 .rows a{display:grid;grid-template-columns:28px minmax(0,1fr) 18px;gap:18px;align-items:center;min-height:80px;padding:12px 0;text-decoration:none}
 .rows svg{width:28px;height:28px;stroke-width:1.3;color:var(--gold)}.rows svg.go{width:18px;height:18px}
+.rows li.hot,.rows .hot+li{border-top:0}
+.rows .hot a{margin:0 -16px;padding:14px 16px;border-radius:16px;background:var(--gold);color:var(--ink);transition:background .25s}
+.rows .hot svg{color:var(--ink);stroke-width:1.7}.rows .hot a b{font-size:23px;font-weight:500;color:var(--ink)}.rows .hot span{font-weight:500;color:var(--ink)}
 .rows b{display:block;font:400 21px/1.3 var(--head)}
 .rows span{font-size:15px}
 .pair{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:end;max-width:960px;margin:0 auto;padding:0 22px 48px}
@@ -439,7 +447,7 @@ body.camopen{overflow:hidden}
 .cam-vf{width:min(100%,calc((100svh - 290px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.75),520px)}
 .cam.paper .cam-name input{background:#fff;color:var(--ink);border:1.5px solid #5A4638;border-radius:12px}
 .cam.paper .cam-go{background:var(--btn);color:var(--bg)}
-.cam.paper::before{content:"";flex:none;height:var(--top);margin-top:env(safe-area-inset-top);background:url(logo.svg) center/auto 42px no-repeat}
+.cam.paper::before{content:"";flex:none;height:var(--top);margin-top:env(safe-area-inset-top);background:url(logo.svg) center/auto 52px no-repeat}
 .cam.paper .cam-box svg{filter:none;animation:none}
 .cam.paper .cam-name span{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -650,7 +658,7 @@ $('#menuCard').innerHTML=(MENU.length?MENU.map(c=>`<div class="course"><div clas
   ['#schedule','<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>','Directions','To the church and the reception'],
   [LINKS.registry[0].url,ic.gift,'Registry','Your presence is our biggest gift'],
   ['#extras',ic.song,'Request a song','Tell the DJ what gets you dancing','song'],['#extras',ic.note,'Leave us a note','A wish, a memory or some advice','note']];
- $('#tiles').innerHTML=T.map(([u,p,h,d,f])=>`<li><a href="${esc(u)}"${f?` data-form="${f}"`:''}${/^https:/.test(u)?' target="_blank" rel="noopener"':''}>${svg(p)}<div><b>${h}</b><span>${d}</span></div>${svg('<path d="M9 5l7 7-7 7"/>','go')}</a></li>`).join('');
+ $('#tiles').innerHTML=T.map(([u,p,h,d,f])=>`<li${f==='song'?' class="hot"':''}><a href="${esc(u)}"${f?` data-form="${f}"`:''}${/^https:/.test(u)?' target="_blank" rel="noopener"':''}>${svg(p)}<div><b>${h}</b><span>${d}</span></div>${svg('<path d="M9 5l7 7-7 7"/>','go')}</a></li>`).join('');
  $('#menuTab').hidden=!MENU.length}
 const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 $('#thanksActs').innerHTML=[
@@ -703,13 +711,12 @@ function dayOf(t){
   if(live.dataset.h!==h){live.innerHTML=h;live.dataset.h=h}
   live.hidden=false}
  else live.hidden=true;
- const cam=/^https:/.test(LINKS.camera)?LINKS.camera:'#camera',pho=LINKS.photos||LINKS.camera,ext=u=>/^https:/.test(u)?' target="_blank" rel="noopener"':'';
+ const pho=LINKS.photos||LINKS.camera,ext=u=>/^https:/.test(u)?' target="_blank" rel="noopener"':'';
  let b=[];
- if(show&&t>=EV[0][3])b=[[cam,'Open the camera'],['#extras','Request a song','song']];
- else if(after)b=[...(/^https:/.test(pho)?[[pho,'See the photos']]:[]),['#thanks','Read our thank-you'],['#extras','Leave us a note']];
+ if(after)b=[...(/^https:/.test(pho)?[[pho,'See the photos']]:[]),['#thanks','Read our thank-you'],['#extras','Leave us a note']];
  const mh=b.map(([u,l,f])=>`<a class="btn line" href="${esc(u)}"${f?` data-form="${f}"`:''}${ext(u)}>${l}</a>`).join('');
  if(mo.dataset.h!==mh){mo.innerHTML=mh;mo.dataset.h=mh}
- mo.hidden=!b.length;$('#home').classList.toggle('today',show);$('#seatBtn').hidden=t>=END;if(t>=END)$('#camHome').hidden=true;
+ mo.hidden=!b.length;$('#home').classList.toggle('today',show);$('#home').classList.toggle('full',show&&t<EV[0][3]);$('#seatBtn').hidden=t>=END;if(t>=END)$('#camHome').hidden=true;
 }
 function tick(){
  const t=NOW();dayOf(t);
