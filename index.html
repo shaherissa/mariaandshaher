@@ -7,9 +7,18 @@
 <meta name="theme-color" content="#F1EFEA">
 <meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-title" content="Maria & Shaher">
-<meta name="description" content="Maria & Shaher, January 10, 2027. Schedule, directions, camera and find your seat.">
+<meta name="description" content="Maria & Shaher, January 10, 2027. We can’t wait to celebrate with you.">
 <meta property="og:title" content="Maria & Shaher · January 10, 2027">
-<meta property="og:description" content="Our wedding day: schedule, directions, camera and find your seat.">
+<meta property="og:description" content="We can’t wait to celebrate with you.">
+<meta property="og:image" content="https://shaherissa.github.io/mariaandshaher/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Until this moment guests see only the reminder page; then the whole site opens by itself.
+   16 = 4 PM on January 10, 2027 in North Carolina (UTC-5), whatever the phone's own time zone. */
+const OPEN=Date.UTC(2027,0,10,16+5,0);
+if(Date.now()<OPEN)document.documentElement.classList.add('gate');
+</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preload" as="image" href="photo-embrace.webp">
 <meta name="claude:search" content="A wedding guest website opened from a QR code on a phone. Guests see a countdown, the day's schedule with the current event lit up, tap-to-open map links for the church and reception, registry, song request and note links, and a Find your seat page where they search their name to see their table, tablemates and a venue map that zooms onto their table and makes it glow. Warm ivory pages, chocolate brown type and buttons, champagne gold M&amp;S logo and engagement photos in pointed-arch frames.">
@@ -110,6 +119,22 @@ nav a.wide,nav .mono{display:none}
  .hero .arch,.hero.today .arch{height:min(74vh,680px);margin:0}
  .names{font-size:60px;white-space:nowrap}.today .names{font-size:48px}
 }
+
+/* the reminder page: what guests see until the site opens (.gate on <html>) */
+.wait{display:none;font:400 clamp(31px,9vw,40px)/1.2 var(--script);color:var(--ink);margin-top:14px;text-wrap:balance}
+.gate{--bar:0px;--top:72px}
+.gate header.top{display:flex}
+.gate nav.main-nav,.gate footer nav,.gate .seatbtn,.gate .moments,.gate #bye{display:none}
+.gate .hero:not(.today) .wait{display:block}
+.gate .hero:not(.today) .arch{height:clamp(200px,100svh - 404px,460px)}
+.gate #remind .wide-photo{margin-top:0}
+#stops .dir{padding:8px 16px;white-space:nowrap}
+.gate #extras{padding-top:12px}
+.gate .camblock h2+p{display:none}.soon{grid-column:1/-1;margin-top:16px;padding:18px 22px 20px;border-radius:14px;background:var(--card)}.soon:empty,html:not(.gate) .soon{display:none}
+.soon b{display:block;font:400 25px/1.2 var(--head)}.camblock .soon p{margin-top:5px}
+.later{margin-top:22px;padding:22px 24px 24px;border-radius:14px;background:var(--tint)}
+.later h3{font-size:25px}.later p{margin-top:5px}
+@media(min-width:900px){.gate .hero{padding-top:20px}.gate .hero:not(.today) .arch{height:min(70vh,640px)}}
 
 /* top of the seat page */
 .seathead{background:var(--soft-bg);padding:24px 22px 14px}
@@ -238,6 +263,8 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}
 footer nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;transition:color .25s}
 @media(hover:hover){footer nav a:hover{color:var(--gold)}}
 #bye{font:400 clamp(24px,7.2vw,33px)/1.3 var(--script);margin-top:8px}
+body>.daytest{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;padding:8px 12px;font-size:14px;background:var(--tint)}
+.daytest button{min-height:40px;padding:0 14px;border:1px solid var(--soft);border-radius:999px;background:none;color:var(--ink)}.gate .daytest button:nth-of-type(1),html:not(.gate) .daytest button:nth-of-type(2){background:var(--btn);color:var(--bg)}
 footer .daytest{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;font-size:14px}
 .daytest select{font-size:16px;padding:8px;border:1px solid var(--gold);border-radius:8px;background:var(--ink);color:var(--bg)}
 
@@ -455,10 +482,21 @@ body.camopen{overflow:hidden}
  <div class="count" id="count" role="timer">
   <div id="cdBox"><b id="cd">0</b><span>days</span></div><div><b id="ch">0</b><span>hours</span></div><div><b id="cm">0</b><span>minutes</span></div><div><b id="cs">0</b><span>seconds</span></div>
  </div>
- <a class="seatbtn" id="seatBtn" href="#seat"></a>
+ <p class="wait">We can’t wait to celebrate with you</p>
+  <a class="seatbtn" id="seatBtn" href="#seat"></a>
  <div class="moments" id="moments" hidden></div>
  </div>
 </header>
+
+<section class="band" id="remind" style="padding-top:0" hidden>
+ <img class="wide-photo" src="photo-stroll.webp" alt="Maria and Shaher walking hand in hand, seen through a stone archway" width="1068" height="534" loading="lazy">
+ <div class="wrap" style="padding-top:28px">
+  <h2>When and where</h2>
+  <p class="lead">Sunday, January 10. All times are Eastern.</p>
+  <ol class="tl" id="stops"></ol>
+  <div class="later"><h3>Keep this link</h3><p id="later"></p></div>
+ </div>
+</section>
 
 <section class="band" id="schedule" style="padding-top:0">
  <img class="wide-photo" src="photo-stroll.webp" alt="Maria and Shaher walking hand in hand, seen through a stone archway" width="1068" height="534" loading="lazy">
@@ -470,7 +508,7 @@ body.camopen{overflow:hidden}
 </section>
 
 <section class="band camblock" id="camHome">
- <div class="wrap"><div><h2>Take photos for us</h2><p>You get 12 shots, like a disposable camera. They go straight to Maria and Shaher.</p></div><span id="camPic"></span><a class="btn gold" href="#camera">Open the camera</a></div>
+ <div class="wrap"><div><h2>Take photos for us</h2><p>You get 12 shots, like a disposable camera. They go straight to Maria and Shaher.</p></div><span id="camPic"></span><a class="btn gold" href="#camera">Open the camera</a><div class="soon" id="camSoon" role="status"></div></div>
 </section>
 
 <section class="band" id="explore">
@@ -656,7 +694,18 @@ const EV=[
  ['Cake cutting','6:45 – 7:00 PM',U(18,45),U(19,0),'cake','Gather round for the first slice.',1],
  ['Party','7:00 – 9:00 PM',U(19,0),U(21,0),'music','The dance floor opens.',1],
  ['Send-off','9:00 – 9:15 PM',U(21,0),U(21,15),'star','Help us leave in style.',1]];
-let OFF=0;const NOW=()=>Date.now()+OFF;
+let OFF=0,ready=false;const NOW=()=>Date.now()+OFF;
+/* the reminder page: three stops, each with its map link */
+const gated=()=>document.documentElement.classList.contains('gate');
+$('#stops').innerHTML=[['2:00 PM','Church ceremony',0],['4:00 PM','Cocktail hour',1],['5:30 PM','Reception',1,'Dinner, cake and dancing.']].map(([t,n,i,d])=>{const p=PLACES[i];
+ return `<li class="ev"><div class="t">${t}</div><div><h3>${n}</h3>${d?`<p>${d}</p>`:''}<p>${p.name}<br>${p.addr}<br>${p.city}</p><a class="btn line dir" href="${mapUrl(p)}" target="_blank" rel="noopener" aria-label="Directions to the ${n.toLowerCase()} at ${p.name}">${pin}Get directions</a></div></li>`}).join('');
+const OPENS=new Date(OPEN).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+$('#later').textContent=`At ${OPENS} on the day, this page becomes our full wedding website. You can find your table and take photos for us.`;
+/* before then the camera button answers with a message */
+$('#camHome a').addEventListener('click',e=>{if(!gated())return;e.preventDefault();
+ $('#camSoon').innerHTML='<b>Your camera is waiting</b><p>On our wedding day, this page turns into your own disposable camera. You’ll have 12 shots to capture the celebration through your eyes. It opens at cocktail hour, and we can’t wait to see what you take!</p>';$('#camSoon').scrollIntoView({block:'nearest'})});
+/* opens the site at OPEN, also on a phone that already has the page open */
+function gate(t){const g=t<OPEN;if(!ready||g===gated()||(!g&&document.activeElement.closest('form.inl')))return;   /* never while someone is typing */document.documentElement.classList.toggle('gate',g);route();if(!g&&!DATA.tables.length)load()}
 function dayOf(t){
  const live=$('#live'),mo=$('#moments');
  const show=t>=DAY+8*36e5&&t<END,after=t>=END&&t<END+30*864e5;
@@ -675,7 +724,7 @@ function dayOf(t){
  mo.hidden=!b.length;$('#home').classList.toggle('today',show);$('#home').classList.toggle('full',show&&t<EV[0][3]);$('#seatBtn').hidden=t>=END;if(t>=END)$('#camHome').hidden=true;
 }
 function tick(){
- const t=NOW();dayOf(t);
+ const t=NOW();gate(t);dayOf(t);
  /* counts down to the ceremony only; once the day is under way the card says what is on and what is next */
  const start=EV[0][2],before=t<start;
  $('#count').hidden=!before;
@@ -698,6 +747,8 @@ tick();setInterval(tick,1000);
 /* preview-only control to test the wedding day; never shown on the live site */
 if(location.hostname!=='shaherissa.github.io'||/test\.html$/.test(location.pathname)){
  const T=[['Real time',0],['Wedding morning, 11:00 AM',U(11,0)],['Ceremony, 2:30 PM',U(14,30)],['Between, 3:45 PM',U(15,45)],['Cocktail hour, 4:20 PM',U(16,20)],['Dinner, 6:00 PM',U(18,0)],['Cake cutting, 6:50 PM',U(18,50)],['Party, 8:00 PM',U(20,0)],['Send-off, 9:05 PM',U(21,5)],['Next morning',U(33,0)]];
+ const s=document.createElement('div');s.className='daytest';s.innerHTML=`<span>Test page</span><button type="button">Before ${OPENS}</button><button type="button">After ${OPENS}</button>`;document.body.prepend(s);
+ s.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{OFF=i?OPEN+3e5-Date.now():0;d.querySelector('select').value=0;tick();scrollTo(0,0)});
  const d=document.createElement('div');d.className='daytest';d.innerHTML=`<span>Test the day</span><select aria-label="Pretend it is">${T.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select>`;
  document.querySelector('footer').appendChild(d);d.querySelector('select').onchange=e=>{const v=T[e.target.value][1];OFF=v?v-Date.now():0;tick()};
 }
@@ -1016,8 +1067,9 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const tabOf=h=>h==='where'?'schedule':['seat','thanks','camera','schedule','registry','extras'].includes(h)?h:'home';
 let lastTab=null,tapped=-1e4;
 document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))tapped=performance.now()},true);
+const page=()=>gated()?'home':location.hash.slice(1);   /* before the site opens, every link leads to the reminder page */
 function route(){
- const cur=tabOf(location.hash.slice(1)),fade=lastTab!==null&&lastTab!==cur&&!calm.matches&&performance.now()-tapped<1000;lastTab=cur;
+ const cur=tabOf(page()),fade=lastTab!==null&&lastTab!==cur&&!calm.matches&&performance.now()-tapped<1000;lastTab=cur;
  const go=()=>{document.querySelectorAll('nav a.tab').forEach(a=>{const on=a.dataset.v===cur;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});showPage()};
  if(!fade){go();return}
  if(document.startViewTransition){const v=document.startViewTransition(go);for(const k of ['ready','finished'])v[k].catch(()=>{});return}
@@ -1025,14 +1077,14 @@ function route(){
  for(const q of ['#home-view','#seat-view','#thanks-view','#camera-view']){const e=$(q);if(!e.hidden&&e.animate)e.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}
 }
 function showPage(){
- const h=location.hash.slice(1);if(h!=='camera')camShow.from=h||'home';
+ const h=page();if(h!=='camera')camShow.from=h||'home';
  const seat=h==='seat',thx=h==='thanks';camShow(h==='camera');
  $('#home-view').hidden=seat||thx;$('#seat-view').hidden=!seat;$('#thanks-view').hidden=!thx;
  /* each tab is its own page: show only that part of the home view */
  const part=h==='where'?'schedule':h==='camera'?(['schedule','registry','extras'].includes(camShow.from)?camShow.from:'home'):['schedule','registry','extras'].includes(h)?h:'home';
- const SHOW={home:['camHome','explore','pair'],schedule:['schedule'],registry:['registry'],extras:['extras','pair2']}[part];
+ const SHOW=gated()?['remind','camHome','extras','pair2']:{home:['camHome','explore','pair'],schedule:['schedule'],registry:['registry'],extras:['extras','pair2']}[part];
  $('#home').hidden=part!=='home';
- $('#gift').hidden=thx||seat||['home','registry'].includes(part);   /* not on Find seat; home and thank-you have their own registry link */
+ $('#gift').hidden=!gated()&&(thx||seat||['home','registry'].includes(part));   /* not on Find seat; home and thank-you have their own registry link */
  document.querySelectorAll('#home-view>section').forEach(sec=>sec.hidden=!SHOW.includes(sec.id));if(NOW()>=END)$('#camHome').hidden=true;
  document.title=({schedule:'Schedule',registry:'Registry',extras:'Song and note',seat:'Find your seat',thanks:'Thank you'}[seat?'seat':thx?'thanks':part]||'')+(part==='home'&&!seat&&!thx?'':' · ')+'Maria & Shaher';
  const top=()=>window.scrollTo({top:0,behavior:'instant'});top();requestAnimationFrame(top);
@@ -1191,7 +1243,7 @@ $('#map').addEventListener('click',e=>{const g=e.target.closest('.tb');if(g)show
 $('#map').addEventListener('keydown',e=>{const g=e.target.closest('.tb');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showTable(g.dataset.id)}});
 const ro=new ResizeObserver(()=>{if($('#map').clientWidth!==lastW||TALL!==(innerWidth<900&&innerHeight>innerWidth))drawMap()});ro.observe($('#map'));
 
-answer();route();load();
+answer();route();ready=true;if(!gated())load();
 }
 </script>
 </body>
