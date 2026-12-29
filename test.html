@@ -131,8 +131,7 @@ nav a.wide,nav .mono{display:none}
 .gate #remind .wide-photo{margin-top:0}
 #stops .dir{padding:8px 16px;white-space:nowrap}
 .gate #extras{padding-top:12px}
-.gate .camblock h2+p{display:none}.soon{grid-column:1/-1;margin-top:16px;padding:18px 22px 20px;border-radius:14px;background:var(--card)}.soon:empty,html:not(.gate) .soon{display:none}
-.soon b{display:block;font:400 25px/1.2 var(--head)}.camblock .soon p{margin-top:5px}
+.gate .camblock .open,.gate .camblock .btn,html:not(.gate) .camblock .soon{display:none}
 .later{margin-top:22px;padding:22px 24px 24px;border-radius:14px;background:var(--tint)}
 .later h3{font-size:25px}.later p{margin-top:5px}
 @media(min-width:900px){.gate .hero{padding-top:20px}.gate .hero:not(.today) .arch{height:min(70vh,640px)}}
@@ -509,7 +508,7 @@ body.camopen{overflow:hidden}
 </section>
 
 <section class="band camblock" id="camHome">
- <div class="wrap"><div><h2>Take photos for us</h2><p>You get 12 shots, like a disposable camera. They go straight to Maria and Shaher.</p></div><span id="camPic"></span><a class="btn gold" href="#camera">Open the camera</a><div class="soon" id="camSoon" role="status"></div></div>
+ <div class="wrap"><div class="soon"><h2>Your camera is waiting</h2><p>On our wedding day, this page turns into your own disposable camera. You’ll have 12 shots to capture the celebration through your eyes. It opens at cocktail hour, and we can’t wait to see what you take!</p></div><div class="open"><h2>Take photos for us</h2><p>You get 12 shots, like a disposable camera. They go straight to Maria and Shaher.</p></div><span id="camPic"></span><a class="btn gold" href="#camera">Open the camera</a></div>
 </section>
 
 <section class="band" id="explore">
@@ -702,9 +701,6 @@ $('#stops').innerHTML=[['2:00 PM','Church ceremony',0],['4:00 PM','Cocktail hour
  return `<li class="ev"><div class="t">${t}</div><div><h3>${n}</h3>${d?`<p>${d}</p>`:''}<p>${p.name}<br>${p.addr}<br>${p.city}</p><a class="btn line dir" href="${mapUrl(p)}" target="_blank" rel="noopener" aria-label="Directions to the ${n.toLowerCase()} at ${p.name}">${pin}Get directions</a></div></li>`}).join('');
 const OPENS=new Date(OPEN).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
 $('#later').textContent=`At ${OPENS} on the day, this page becomes our full wedding website. You can find your table and take photos for us.`;
-/* before then the camera button answers with a message */
-$('#camHome a').addEventListener('click',e=>{if(!gated())return;e.preventDefault();
- $('#camSoon').innerHTML='<b>Your camera is waiting</b><p>On our wedding day, this page turns into your own disposable camera. You’ll have 12 shots to capture the celebration through your eyes. It opens at cocktail hour, and we can’t wait to see what you take!</p>';$('#camSoon').scrollIntoView({block:'nearest'})});
 /* opens the site at OPEN, also on a phone that already has the page open */
 function gate(t){const g=t<OPEN;if(!ready||g===gated()||(!g&&document.activeElement.closest('form.inl')))return;   /* never while someone is typing */document.documentElement.classList.toggle('gate',g);route();if(!g&&!DATA.tables.length)load()}
 function dayOf(t){
