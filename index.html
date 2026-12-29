@@ -203,13 +203,6 @@ section.band{padding:34px 0 40px}
 .regcard img{width:100%;max-height:440px;object-fit:cover;object-position:50% 35%}
 @media(min-width:640px){.giftin{grid-template-columns:170px minmax(0,1fr);gap:34px}.regcard{grid-template-columns:1fr 1fr;align-items:center;gap:40px}}
 
-/* menu */
-.course{padding:18px 0;border-top:1px solid var(--gold-l)}
-.course .cn{font-weight:500}
-.dish{margin-top:8px}.dish b{display:block;font:400 23px/1.25 var(--head)}
-.dish .tag,.legend .tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--ink);font:500 13px/1.4 var(--text);vertical-align:3px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:15px}.legend .tag{margin:0 5px 0 0;vertical-align:0}
-.menu .soon{margin-top:14px;font-size:18px}.menu .care{margin-top:12px}
 
 .thanks{max-width:1000px;margin:auto;padding:14px 22px 50px;text-align:center}
 .thanks .arch{height:min(52svh,440px)}
@@ -446,7 +439,6 @@ body.camopen{overflow:hidden}
  <a class="tab" href="#camera" data-v="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Camera</a>
  <a class="tab" href="#extras" data-v="extras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Song &amp; note</a>
  <a class="tab wide" href="#registry" data-v="registry">Registry</a>
- <a class="tab wide" id="menuTab" href="#menu" data-v="menu">Menu</a>
 </div></nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.38C0 .2 .22 .06 .5 0C.78 .06 1 .2 1 .38V1Z"/></clipPath></svg>
@@ -496,12 +488,6 @@ body.camopen{overflow:hidden}
  </div>
 </section>
 
-<section class="band" id="menu">
- <div class="wrap">
-  <h2>Dinner menu</h2>
-  <div class="menu" id="menuCard"></div>
- </div>
-</section>
 
 <section class="band" id="extras">
  <div class="wrap">
@@ -631,22 +617,12 @@ $('#camPic').innerHTML=INSTA;
 $('#extrasList').innerHTML=ex.map(exCard).join('');
 
 
-/* Menu: fill in courses as {course:'Starter',dishes:[{name:'',desc:'',tags:['V','GF']}]} */
-const MENU=[];
-const DIET={V:'Vegetarian',VG:'Vegan',GF:'Gluten-free',DF:'Dairy-free',N:'Contains nuts'};
-const tags=t=>(t||[]).map(k=>`<span class="tag" title="${esc(DIET[k]||k)}">${esc(k)}</span>`).join('');
-$('#menuCard').innerHTML=(MENU.length?MENU.map(c=>`<div class="course"><div class="cn">${esc(c.course)}</div>${c.dishes.map(d=>`<div class="dish"><b>${esc(d.name)}${tags(d.tags)}</b>${d.desc?`<span>${esc(d.desc)}</span>`:''}</div>`).join('')}</div>`).join('')
- :'<p class="soon">Our dinner menu will be posted here soon.</p>')
- +(MENU.length?`<div class="legend">${Object.entries(DIET).map(([k,v])=>`<span><span class="tag">${k}</span>${v}</span>`).join('')}</div>`:'')
- +`<p class="care">Have an allergy or dietary need? Please let us know before the day so the kitchen can take care of you.</p>`;
-/* home page list. The menu row and tab appear by themselves once MENU is filled in */
+/* home page list */
 {const svg=(p,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
- const T=[...(MENU.length?[['#menu','<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 2-3 5-3 8h3v10"/>','Dinner menu','What we are serving']]:[]),
-  ['#schedule','<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>','Directions','To the church and the reception'],
+ const T=[['#schedule','<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>','Directions','To the church and the reception'],
   [LINKS.registry[0].url,ic.gift,'Registry','Your presence is our biggest gift'],
   ['#extras',ic.song,'Request a song','Tell the DJ what gets you dancing','song'],['#extras',ic.note,'Leave us a note','A wish, a memory or some advice','note']];
- $('#tiles').innerHTML=T.map(([u,p,h,d,f])=>`<li><a href="${esc(u)}"${f?` data-form="${f}"`:''}${/^https:/.test(u)?' target="_blank" rel="noopener"':''}>${svg(p)}<div><b>${h}</b><span>${d}</span></div>${svg('<path d="M9 5l7 7-7 7"/>','go')}</a></li>`).join('');
- $('#menuTab').hidden=!MENU.length}
+ $('#tiles').innerHTML=T.map(([u,p,h,d,f])=>`<li><a href="${esc(u)}"${f?` data-form="${f}"`:''}${/^https:/.test(u)?' target="_blank" rel="noopener"':''}>${svg(p)}<div><b>${h}</b><span>${d}</span></div>${svg('<path d="M9 5l7 7-7 7"/>','go')}</a></li>`).join('');}
 const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 $('#thanksActs').innerHTML=[
  /^https:/.test(LINKS.photos||LINKS.camera)?`<a class="btn" href="${esc(LINKS.photos||LINKS.camera)}" target="_blank" rel="noopener">${cam}See the photos</a>`:'<span class="btn off">Photos coming soon</span>',
@@ -1037,7 +1013,7 @@ function camGrid(){const S=camShots.filter(s=>s.url);$('#camGrid').innerHTML=S.l
 /* routing. A tap on a tab cross-fades the whole screen, menu bar highlight included. Browsers without view
    transitions fade the new page in. Going back (a swipe on iPhone has its own animation) just switches. */
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
-const tabOf=h=>h==='where'?'schedule':['seat','thanks','camera','schedule','registry','menu','extras'].includes(h)?h:'home';
+const tabOf=h=>h==='where'?'schedule':['seat','thanks','camera','schedule','registry','extras'].includes(h)?h:'home';
 let lastTab=null,tapped=-1e4;
 document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))tapped=performance.now()},true);
 function route(){
@@ -1053,12 +1029,12 @@ function showPage(){
  const seat=h==='seat',thx=h==='thanks';camShow(h==='camera');
  $('#home-view').hidden=seat||thx;$('#seat-view').hidden=!seat;$('#thanks-view').hidden=!thx;
  /* each tab is its own page: show only that part of the home view */
- const part=h==='where'?'schedule':h==='camera'?(['schedule','registry','menu','extras'].includes(camShow.from)?camShow.from:'home'):['schedule','registry','menu','extras'].includes(h)?h:'home';
- const SHOW={home:['camHome','explore','pair'],schedule:['schedule'],registry:['registry'],menu:['menu'],extras:['extras','pair2']}[part];
+ const part=h==='where'?'schedule':h==='camera'?(['schedule','registry','extras'].includes(camShow.from)?camShow.from:'home'):['schedule','registry','extras'].includes(h)?h:'home';
+ const SHOW={home:['camHome','explore','pair'],schedule:['schedule'],registry:['registry'],extras:['extras','pair2']}[part];
  $('#home').hidden=part!=='home';
  $('#gift').hidden=thx||seat||['home','registry'].includes(part);   /* not on Find seat; home and thank-you have their own registry link */
  document.querySelectorAll('#home-view>section').forEach(sec=>sec.hidden=!SHOW.includes(sec.id));if(NOW()>=END)$('#camHome').hidden=true;
- document.title=({schedule:'Schedule',registry:'Registry',menu:'Menu',extras:'Song and note',seat:'Find your seat',thanks:'Thank you'}[seat?'seat':thx?'thanks':part]||'')+(part==='home'&&!seat&&!thx?'':' · ')+'Maria & Shaher';
+ document.title=({schedule:'Schedule',registry:'Registry',extras:'Song and note',seat:'Find your seat',thanks:'Thank you'}[seat?'seat':thx?'thanks':part]||'')+(part==='home'&&!seat&&!thx?'':' · ')+'Maria & Shaher';
  const top=()=>window.scrollTo({top:0,behavior:'instant'});top();requestAnimationFrame(top);
  if(seat){drawMap();if(me){top();requestAnimationFrame(()=>requestAnimationFrame(()=>toRoom(true)))}}
 }
