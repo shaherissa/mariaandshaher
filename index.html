@@ -17,9 +17,7 @@
 /* Until this moment guests see only the reminder page; then the whole site opens by itself.
    16 = 4 PM on January 10, 2027 in North Carolina (UTC-5), whatever the phone's own time zone. */
 const OPEN=Date.UTC(2027,0,10,16+5,0);
-/* temporary: full site open for the couple's own test until 9:30 PM Eastern, Dec 30, 2026, then the reminder page returns by itself */
-const TRY=Date.UTC(2026,11,31,2,30);
-if(Date.now()<OPEN&&Date.now()>=TRY)document.documentElement.classList.add('gate');
+if(Date.now()<OPEN)document.documentElement.classList.add('gate');
 </script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preload" as="image" href="photo-embrace.webp">
@@ -703,7 +701,7 @@ $('#stops').innerHTML=[['2:00 PM','Church ceremony',0],['4:00 PM','Cocktail hour
 const OPENS=new Date(OPEN).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
 $('#later').textContent=`At ${OPENS} on the day, this page becomes our full wedding website. You can find your table and take photos for us.`;
 /* opens the site at OPEN, also on a phone that already has the page open */
-function gate(t){const g=t<OPEN&&Date.now()>=TRY;if(!ready||g===gated()||(!g&&document.activeElement.closest('form.inl')))return;   /* never while someone is typing */document.documentElement.classList.toggle('gate',g);route();if(!g&&!DATA.tables.length)load()}
+function gate(t){const g=t<OPEN;if(!ready||g===gated()||(!g&&document.activeElement.closest('form.inl')))return;   /* never while someone is typing */document.documentElement.classList.toggle('gate',g);route();if(!g&&!DATA.tables.length)load()}
 function dayOf(t){
  const live=$('#live'),mo=$('#moments');
  const show=t>=DAY+8*36e5&&t<END,after=t>=END&&t<END+30*864e5;
