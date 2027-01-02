@@ -627,8 +627,8 @@ const FORMS={
   song:'entry.145837084'}  /* "Song recommendation" */
 };
 const PLACES=[
- {when:'Ceremony, 2:00 PM',name:'St. Mary Coptic Orthodox Church',addr:'3405 N New Hope Rd',city:'Raleigh, NC 27604'},
- {when:'Reception, from 4:00 PM',name:'The Carolina Manor House',addr:'312 E Mason St',city:'Franklinton, NC 27525'}];
+ {name:'St. Mary Coptic Orthodox Church',addr:'3405 N New Hope Rd',city:'Raleigh, NC 27604'},
+ {name:'The Carolina Manor House',addr:'312 E Mason St',city:'Franklinton, NC 27525'}];
 
 
 
@@ -690,14 +690,14 @@ const END=U(21,15),DAY=U(0,0);
 const EV=[
  ['Church ceremony','2:00 – 3:30 PM',U(14,0),U(15,30),'church','St. Mary Coptic Orthodox Church, Raleigh',0,1],
  ['Cocktail hour','4:00 – 5:00 PM',U(16,0),U(17,0),'glass','The Carolina Manor House, Franklinton',1,1],
- ['Dinner','5:30 – 6:45 PM',U(17,30),U(18,45),'dinner','Find your seat and enjoy the feast.',1],
+ ['Dinner','5:00 – 6:45 PM',U(17,0),U(18,45),'dinner','Find your seat and enjoy the feast.',1],
  ['Cake cutting','6:45 – 7:00 PM',U(18,45),U(19,0),'cake','Gather round for the first slice.',1],
  ['Party','7:00 – 9:00 PM',U(19,0),U(21,0),'music','The dance floor opens.',1],
  ['Send-off','9:00 – 9:15 PM',U(21,0),U(21,15),'star','Help us leave in style.',1]];
 let OFF=0,ready=false;const NOW=()=>Date.now()+OFF;
 /* the reminder page: three stops, each with its map link */
 const gated=()=>document.documentElement.classList.contains('gate');
-$('#stops').innerHTML=[['2:00 PM','Church ceremony',0],['4:00 PM','Cocktail hour',1],['5:30 PM','Reception',1,'Dinner, cake and dancing.']].map(([t,n,i,d])=>{const p=PLACES[i];
+$('#stops').innerHTML=[['2:00 PM','Church ceremony',0],['4:00 PM','Cocktail hour',1],['5:00 PM','Reception',1,'Dinner, cake and dancing.']].map(([t,n,i,d])=>{const p=PLACES[i];
  return `<li class="ev"><div class="t">${t}</div><div><h3>${n}</h3>${d?`<p>${d}</p>`:''}<p>${p.name}<br>${p.addr}<br>${p.city}</p><a class="btn line dir" href="${mapUrl(p)}" target="_blank" rel="noopener" aria-label="Directions to the ${n.toLowerCase()} at ${p.name}">${pin}Get directions</a></div></li>`}).join('');
 const OPENS=new Date(OPEN).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
 $('#later').textContent=`At ${OPENS} on the day, this page becomes our full wedding website. You can find your table and take photos for us.`;
